@@ -5,12 +5,18 @@ body:
   - type: markdown
     attributes:
       value: |
-        这里的反馈公开可见。请用虚构内容，不要上传真实报价、送审包、回执、账号信息或私有订阅链接。
+        这里的反馈公开可见。请用虚构内容，不要上传财务明细、客户资料、真实报价、送审包、回执、账号信息或私有订阅链接。
   - type: dropdown
     id: product
     attributes:
       label: 你在用哪个产品？
       options:
+        - 企业软件试用手册
+        - 制度问答验收包
+        - 客服工单周报
+        - IT 申请分流
+        - Pilot Ledger 试点评估
+        - CashWeek 资金日历
         - ScopeDelta 变更单
         - Signal Desk 选题工作台
         - 其他工具
@@ -21,7 +27,7 @@ body:
     id: situation
     attributes:
       label: 上次发生了什么？
-      placeholder: 例如，客户要保留英文界面，却取消了提供术语表的工作。
+      placeholder: 例如，客服新单全部按时回复，为什么仍有客户等了三天？
     validations:
       required: true
   - type: textarea

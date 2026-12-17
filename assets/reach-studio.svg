@@ -1,91 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="310" viewBox="0 0 1152 310" role="img" aria-labelledby="title description">
-  <title id="title">Reach Studio · ScopeDelta and Signal Desk</title>
-  <desc id="description">ScopeDelta compares scope revisions to show cost and time changes. Signal Desk turns 30 days of topic trends into an editorial draft.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="348" viewBox="0 0 1240 348" role="img" aria-labelledby="title description">
+  <title id="title">Reach Studio</title>
+  <desc id="description">Tools for business decisions. A ribbon of mint and blue lines rises towards a guiding star over a midnight blue field.</desc>
   <defs>
-    <linearGradient id="pine" x2="0" y2="1">
-      <stop stop-color="#153d34"/><stop offset="1" stop-color="#102e28"/>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2=".5">
+      <stop stop-color="#091924"/>
+      <stop offset=".62" stop-color="#0a1d2f"/>
+      <stop offset="1" stop-color="#071524"/>
     </linearGradient>
-    <linearGradient id="ink" x2="0" y2="1">
-      <stop stop-color="#322421"/><stop offset="1" stop-color="#241d1c"/>
+    <radialGradient id="aurora">
+      <stop stop-color="#194f61" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#0e343d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="615" x2="765">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
     </linearGradient>
-    <path id="arrow" d="M0 0h38m-11-11L38 0 27 11" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path id="cross" d="M-7 0H7M0-7V7" fill="none" stroke="#ebece3" stroke-width="1.5"/>
+    <mask id="dissolve" maskUnits="userSpaceOnUse" x="0" y="0" width="1240" height="348">
+      <rect width="1240" height="348" fill="url(#fade)"/>
+    </mask>
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="600" x2="1215" y1="285" y2="100">
+      <stop stop-color="#2369c9" stop-opacity=".05"/>
+      <stop offset=".23" stop-color="#458ffe"/>
+      <stop offset=".42" stop-color="#539be8"/>
+      <stop offset=".68" stop-color="#76ead1"/>
+      <stop offset=".85" stop-color="#afffe4"/>
+      <stop offset="1" stop-color="#59cbaa"/>
+    </linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="605" x2="1165" y1="280" y2="280">
+      <stop stop-color="#5798fa" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#68b4ff"/>
+      <stop offset=".83" stop-color="#7cf2d1"/>
+      <stop offset="1" stop-color="#7cf2d1" stop-opacity="0"/>
+    </linearGradient>
+    <path id="sail" d="M588 370C760 365 748 140 873 173S1059 345 1229-53"/>
+    <path id="glint" d="M0-25C3-5 5-3 25 0 5 3 3 5 0 25-3 5-5 3-25 0-5-3-3-5 0-25Z"/>
   </defs>
+  <rect width="1240" height="348" fill="url(#night)"/>
+  <ellipse cx="1007" cy="186" rx="443" ry="325" fill="url(#aurora)"/>
 
-  <path fill="#131919" d="M0 0h1152v310H0z"/>
-  <path fill="url(#pine)" d="M314 0h419v310H314z"/>
-  <path fill="url(#ink)" d="M733 0h419v310H733z"/>
-  <path d="M314 0v310M733 0v310" stroke="#f6f4ef" opacity=".19"/>
-  <path d="M344 87h359m60 0h359" stroke="#f6f4ef" opacity=".22"/>
-  <g opacity=".62"><use href="#cross" x="314" y="87"/><use href="#cross" x="733" y="87"/></g>
-
-  <!-- Reach Studio -->
-  <g transform="translate(36 32)">
-    <path fill="#f5f3e9" d="M0 0h41L30 13H0zm0 20h24L13 33H0z"/>
-    <path fill="#fa8b53" d="M29 20h15l14 17H43L29 20z"/>
-    <path stroke="#5c6561" d="M78 18h159"/>
-    <circle fill="#fa8b53" cx="237" cy="18" r="3.5"/>
+  <!-- A navigational arc behind the rising folds. -->
+  <g fill="none" stroke="#92d8e7">
+    <circle cx="969" cy="277" r="236" opacity=".2"/>
+    <circle cx="969" cy="277" r="252" stroke-dasharray="1 8" opacity=".29"/>
+    <path d="M969 16v50M944 41h50M715 277h36M733 259v36" opacity=".42"/>
   </g>
-  <g fill="#f5f3e9" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="700" letter-spacing="-4">
-    <text x="30" y="165">Reach</text>
-    <text x="30" y="242">Studio<tspan fill="#fa8b53">.</tspan></text>
+  <g fill="#8df3d6">
+    <circle cx="969" cy="41" r="3"/>
+    <circle cx="733" cy="277" r="3"/>
   </g>
-  <g stroke="#69726c" stroke-width="1.6">
-    <path d="M36 280h241M36 274v12m241-12v12m-120-12v12"/>
+  <g fill="none" stroke="url(#ribbon)" stroke-width="2.1" mask="url(#dissolve)">
+    <use href="#sail" transform="rotate(-17 911 218)" opacity=".24"/>
+    <use href="#sail" transform="rotate(-15 911 218)" opacity=".31"/>
+    <use href="#sail" transform="rotate(-13 911 218)" opacity=".38"/>
+    <use href="#sail" transform="rotate(-11 911 218)" opacity=".46"/>
+    <use href="#sail" transform="rotate(-9 911 218)" opacity=".52"/>
+    <use href="#sail" transform="rotate(-7 911 218)" opacity=".59"/>
+    <use href="#sail" transform="rotate(-5 911 218)" opacity=".66"/>
+    <use href="#sail" transform="rotate(-3 911 218)" opacity=".73"/>
+    <use href="#sail" transform="rotate(-1 911 218)" opacity=".8"/>
+    <use href="#sail" transform="rotate(1 911 218)" opacity=".87"/>
+    <use href="#sail" transform="rotate(3 911 218)" opacity=".94"/>
+    <use href="#sail" transform="rotate(5 911 218)"/>
+    <use href="#sail" transform="rotate(7 911 218)"/>
+    <use href="#sail" transform="rotate(9 911 218)"/>
+    <use href="#sail" transform="rotate(11 911 218)"/>
+    <use href="#sail" transform="rotate(13 911 218)"/>
+    <use href="#sail" transform="rotate(15 911 218)"/>
+    <use href="#sail" transform="rotate(17 911 218)"/>
+    <use href="#sail" transform="rotate(19 911 218)"/>
+    <use href="#sail" transform="rotate(21 911 218)"/>
+    <use href="#sail" transform="rotate(23 911 218)"/>
+    <use href="#sail" transform="rotate(25 911 218)"/>
+    <use href="#sail" transform="rotate(27 911 218)"/>
   </g>
-
-  <!-- ScopeDelta: revisions to a cost and schedule comparison -->
-  <g transform="translate(344 29)">
-    <path d="M20 2 39 36H30L15.6 10Z" fill="#fa8b53"/>
-    <path d="m2 36 11.3-21 4.2 7.6-3.2 6.1h9.2l4 7.3Z" fill="#f6f6f0"/>
+  <path d="M601 299C839 306 900 188 1083 70" fill="none" stroke="url(#trail)" stroke-width="2"/>
+  <use href="#glint" x="1083" y="70" fill="#bcffe8"/>
+  <g transform="translate(62 59)">
+    <path fill="#80f0ce" d="M0 0h51L38 16H0zm0 24h31L18 40H0z"/>
+    <path fill="#65a4ff" d="M37 24h18l17 21H54z"/>
   </g>
-  <text x="396" y="61" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" letter-spacing="-1" fill="#f6f6f0">ScopeDelta</text>
-  <g transform="translate(364 113)">
-    <rect width="87" height="104" rx="4" fill="#256151" stroke="#84ad98" stroke-width="2"/>
-    <path d="M12 17h52m-52 14h45m-45 14h55m-55 14h36m-36 14h49" stroke="#9bbdac" stroke-width="3"/>
-    <rect x="23" y="14" width="90" height="106" rx="4" fill="#f6f6f0"/>
-    <path d="M36 30h39" stroke="#123d33" stroke-width="6"/>
-    <path d="M36 48h64M36 97h49" stroke="#78978b" stroke-width="3.5"/>
-    <path d="M37 64h52" stroke="#cd8462" stroke-width="4"/>
-    <path d="M33 59l62 10" stroke="#a8371c" stroke-width="2"/>
-    <path d="M35 81h10m-5-5v10m10-5h51" stroke="#146658" stroke-width="3.5"/>
-  </g>
-  <use href="#arrow" x="505" y="173" stroke="#fa8b53"/>
-  <g transform="translate(572 116)">
-    <rect width="115" height="113" rx="6" fill="#0d2722" stroke="#729987" stroke-width="2"/>
-    <path d="M0 56.5h115" stroke="#486e62" stroke-width="1.5"/>
-    <g stroke="#eff3e9" stroke-width="3" fill="none" stroke-linecap="round">
-      <path d="M39 19c-2-5-17-6-17 2 0 9 18 3 18 13 0 8-15 8-19 2m9-25v34"/>
-      <circle cx="30" cy="84" r="15"/><path d="M30 75v10l7 4"/>
-    </g>
-    <path d="M70 23h22m-11-11v22M70 42h22M70 79h22m-11-11v22M70 98h22" stroke="#fa8b53" stroke-width="3.5"/>
-  </g>
-
-  <!-- Signal Desk: a topic trend becomes a draft -->
-  <g transform="translate(764 31) scale(1.08)">
-    <rect width="34" height="34" rx="3" fill="#c64630"/>
-    <path d="M7 25h4v-9H7zm8 0h4V7h-4zm8 0h4V12h-4z" fill="#fffaf3"/>
-  </g>
-  <text x="817" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#fffaf3">Signal Desk</text>
-  <g transform="translate(777 118)">
-    <rect width="126" height="108" rx="5" stroke="#9c7770" stroke-width="2" fill="#251b19"/>
-    <path d="M0 27h126M0 54h126M0 81h126M31.5 0v108M63 0v108M94.5 0v108" stroke="#553934"/>
-    <path d="M11 80 31 58 49 68 71 29 91 49 114 21" fill="none" stroke="#ee6e54" stroke-linejoin="round" stroke-width="4"/>
-    <circle cx="71" cy="29" r="6" fill="#fffaf3"/>
-    <circle cx="114" cy="21" r="5" fill="#ee6e54"/>
-  </g>
-  <use href="#arrow" x="925" y="173" stroke="#ee6e54"/>
-  <g transform="translate(1000 115)">
-    <rect width="94" height="116" rx="4" fill="#f6f4ef"/>
-    <path d="M12 17h48" stroke="#b73e29" stroke-width="7"/>
-    <path d="M12 31h70M12 40h56" stroke="#362926" stroke-width="4"/>
-    <path d="M12 58h64M12 68h49M12 78h37M12 88h29" stroke="#9d8e88" stroke-width="3"/>
-    <path d="m50 106 4-17 46-46 13 13-46 46z" fill="#be412f" stroke="#241d1c" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="m54 89 13 13-17 4z" fill="#fffaf3" stroke="#241d1c" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="m91 52 13 13" stroke="#fffaf3" stroke-width="3"/>
-  </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" text-anchor="middle" letter-spacing="-.4">
-    <g fill="#d4e6dc"><text x="420" y="277">Scope edits</text><text x="630" y="277">Cost &amp; time</text></g>
-    <g fill="#f2ded4"><text x="840" y="277">30-day trends</text><text x="1049" y="277">Story draft</text></g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="56" y="207" fill="#f2f8f8" font-size="92" font-weight="700" letter-spacing="-4.5">Reach Studio</text>
+    <text x="62" y="270" fill="#b4d1dc" font-size="35" letter-spacing=".2">Tools for business decisions</text>
   </g>
 </svg>
