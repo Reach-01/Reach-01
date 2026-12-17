@@ -1,0 +1,77 @@
+published_at,source,title,url,engagement
+2026-11-19,虚构·松果论坛,AI 编程如何接手没有文档的旧项目,https://example.com/discussions/1-1,6
+2026-11-19,虚构·蓝鲸周刊,旧电脑运行本地模型的散热记录,https://example.com/discussions/2-1,37
+2026-11-19,虚构·折页社区,独立开发怎样记录首批访谈,https://example.com/discussions/3-1,68
+2026-11-19,虚构·灯塔问答,工作流自动化的第一步应该从哪找,https://example.com/discussions/4-1,99
+2026-11-19,虚构·松果论坛,知识库中同名文件如何区分,https://example.com/discussions/5-1,130
+2026-11-21,虚构·灯塔问答,一人公司如何做版本备份,https://example.com/discussions/3-2,91
+2026-11-22,虚构·蓝鲸周刊,把接口样例交给代码助手之后发生了什么,https://example.com/discussions/1-2,29
+2026-11-22,虚构·蓝鲸周刊,检索增强怎样显示表格出处,https://example.com/discussions/5-2,153
+2026-11-23,虚构·折页社区,离线推理时文本分段的影响,https://example.com/discussions/2-2,60
+2026-11-23,虚构·松果论坛,流程编排中的超时处理,https://example.com/discussions/4-2,122
+2026-11-24,虚构·松果论坛,单人产品应该先做导出还是仪表盘,https://example.com/discussions/3-3,114
+2026-11-25,虚构·折页社区,AI 编程中的小步提交和回滚,https://example.com/discussions/1-3,52
+2026-11-25,虚构·折页社区,旧版制度要不要从知识库下架,https://example.com/discussions/5-3,176
+2026-11-27,虚构·灯塔问答,端侧模型如何加载用户词表,https://example.com/discussions/2-3,83
+2026-11-27,虚构·蓝鲸周刊,独立开发的试用反馈有没有偏差,https://example.com/discussions/3-4,137
+2026-11-27,虚构·蓝鲸周刊,怎样从表单启动自动化流程,https://example.com/discussions/4-3,145
+2026-11-28,虚构·灯塔问答,给代码助手的测试说明写多细才够,https://example.com/discussions/1-4,75
+2026-11-28,虚构·灯塔问答,RAG 测试如何覆盖简称和别名,https://example.com/discussions/5-4,199
+2026-11-29,虚构·折页社区,一人公司如何控制维护时间,https://example.com/discussions/3-5,160
+2026-12-01,虚构·松果论坛,AI 编程能直接读懂仓库约定吗,https://example.com/discussions/1-5,98
+2026-12-01,虚构·松果论坛,本地模型在笔记本休眠后的恢复,https://example.com/discussions/2-4,106
+2026-12-01,虚构·折页社区,流程编排里最容易漏掉的节假日,https://example.com/discussions/4-4,168
+2026-12-01,虚构·松果论坛,知识库的目录深度会影响检索吗,https://example.com/discussions/5-5,222
+2026-12-02,虚构·灯塔问答,独立开发如何区分试用和真实使用,https://example.com/discussions/3-6,183
+2026-12-05,虚构·蓝鲸周刊,代码助手修改依赖时应该先做哪些检查,https://example.com/discussions/1-6,121
+2026-12-05,虚构·折页社区,离线推理如何保留原文页码,https://example.com/discussions/2-5,129
+2026-12-05,虚构·灯塔问答,独立开发接到临时改动如何重新排期,https://example.com/discussions/3-7,206
+2026-12-05,虚构·松果论坛,工作流自动化失败时需要通知谁,https://example.com/discussions/4-5,191
+2026-12-05,虚构·蓝鲸周刊,知识库没找到原文时如何提示,https://example.com/discussions/5-6,245
+2026-12-06,虚构·折页社区,如何给 AI 编程设置命令审批范围,https://example.com/discussions/1-7,144
+2026-12-06,虚构·松果论坛,单人产品的第一份交接清单,https://example.com/discussions/3-8,229
+2026-12-06,虚构·蓝鲸周刊,流程编排中如何保留人工审核,https://example.com/discussions/4-6,214
+2026-12-06,虚构·折页社区,检索增强的段落长度对照,https://example.com/discussions/5-7,268
+2026-12-07,虚构·灯塔问答,怎样给端侧模型做版本回退,https://example.com/discussions/2-6,152
+2026-12-07,虚构·灯塔问答,怎样测量 RAG 的空答案比例,https://example.com/discussions/5-8,291
+2026-12-08,虚构·灯塔问答,小团队如何复核代码助手写的迁移脚本,https://example.com/discussions/1-8,167
+2026-12-08,虚构·蓝鲸周刊,一人公司该怎样限定售后范围,https://example.com/discussions/3-9,252
+2026-12-08,虚构·折页社区,自动化流程切换账号后的权限问题,https://example.com/discussions/4-7,237
+2026-12-09,虚构·松果论坛,本地模型的启动时间值得单独测吗,https://example.com/discussions/2-7,175
+2026-12-09,虚构·松果论坛,从聊天记录整理知识库的去重方法,https://example.com/discussions/5-9,314
+2026-12-10,虚构·松果论坛,首个 coding agent 任务的失败复盘,https://example.com/discussions/1-9,190
+2026-12-10,虚构·折页社区,独立开发如何把催需求改成确认单,https://example.com/discussions/3-10,275
+2026-12-10,虚构·灯塔问答,流程编排节点改名如何兼容旧数据,https://example.com/discussions/4-8,260
+2026-12-10,虚构·蓝鲸周刊,知识库里有冲突条款怎么办,https://example.com/discussions/5-10,337
+2026-12-12,虚构·折页社区,AI 编程在多人仓库里怎样避免互相覆盖,https://example.com/discussions/1-10,213
+2026-12-12,虚构·灯塔问答,代码助手把测试删了怎么办,https://example.com/discussions/1-11,236
+2026-12-12,虚构·灯塔问答,本地模型占满显存后如何缩小批次,https://example.com/discussions/2-8,198
+2026-12-12,虚构·松果论坛,离线推理如何控制并发请求,https://example.com/discussions/2-9,221
+2026-12-12,虚构·松果论坛,一人公司如何估算第三次修改的成本,https://example.com/discussions/3-11,298
+2026-12-12,虚构·蓝鲸周刊,自动化流程如何跳过已完成的步骤,https://example.com/discussions/4-9,283
+2026-12-12,虚构·折页社区,知识库中如何标注文件生效日期,https://example.com/discussions/5-11,20
+2026-12-13,虚构·松果论坛,代码助手的修改范围如何约束在指定目录,https://example.com/discussions/1-12,259
+2026-12-13,虚构·蓝鲸周刊,低内存机器上的端侧模型切换,https://example.com/discussions/2-10,244
+2026-12-13,虚构·蓝鲸周刊,独立开发如何向客户解释延期,https://example.com/discussions/3-12,321
+2026-12-13,虚构·折页社区,工作流自动化导出日志要保留哪些字段,https://example.com/discussions/4-10,306
+2026-12-13,虚构·灯塔问答,检索增强怎样带回上下文,https://example.com/discussions/5-12,43
+2026-12-14,虚构·蓝鲸周刊,从需求到验收用例的 AI 编程流程,https://example.com/discussions/1-13,282
+2026-12-14,虚构·折页社区,AI 编程中断后如何恢复上下文,https://example.com/discussions/1-14,305
+2026-12-14,虚构·折页社区,本地模型处理长文档的等待时间,https://example.com/discussions/2-11,267
+2026-12-14,虚构·折页社区,一人公司的交付验收怎么留证,https://example.com/discussions/3-13,4
+2026-12-15,虚构·灯塔问答,同一任务交给两种代码助手的差异,https://example.com/discussions/1-15,328
+2026-12-15,虚构·灯塔问答,离线推理可以完全断网验收吗,https://example.com/discussions/2-12,290
+2026-12-15,虚构·灯塔问答,单人产品如何收集离线反馈,https://example.com/discussions/3-14,27
+2026-12-15,虚构·灯塔问答,流程编排自动重试的停止条件,https://example.com/discussions/4-11,329
+2026-12-15,虚构·松果论坛,RAG 多语言问题如何构造样例,https://example.com/discussions/5-13,66
+2026-12-16,虚构·松果论坛,没有提交记录时怎样复核 AI 编程结果,https://example.com/discussions/1-16,11
+2026-12-16,虚构·蓝鲸周刊,让 coding agent 先修一个最小失败测试,https://example.com/discussions/1-17,34
+2026-12-16,虚构·松果论坛,离线推理在不同精度下的结果对照,https://example.com/discussions/2-13,313
+2026-12-16,虚构·松果论坛,独立开发的反复返工能不能提前发现,https://example.com/discussions/3-15,50
+2026-12-17,虚构·折页社区,如何判断代码助手真的修好了问题,https://example.com/discussions/1-18,57
+2026-12-17,虚构·蓝鲸周刊,端侧模型与桌面应用如何交换文件,https://example.com/discussions/2-14,336
+2026-12-17,虚构·蓝鲸周刊,一人公司把固定报价拆成可选项的尝试,https://example.com/discussions/3-16,73
+2026-12-17,虚构·松果论坛,如何让自动化流程支持手动回滚,https://example.com/discussions/4-12,12
+2026-12-17,虚构·蓝鲸周刊,知识库定期复查应该选哪些问题,https://example.com/discussions/5-14,89
+2026-12-18,虚构·灯塔问答,AI 编程怎样留下便于同事接手的证据,https://example.com/discussions/1-19,80
+2026-12-18,虚构·折页社区,本地模型在小团队里的维护成本,https://example.com/discussions/2-15,19

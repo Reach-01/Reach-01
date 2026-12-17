@@ -1,32 +1,35 @@
-![Reach · AI 应用与业务自动化，四件工具分别用于文档检索、文本去标识、订单对账和设备读数检查](https://raw.githubusercontent.com/Reach-01/Reach-01/main/assets/reach.svg)
+![Reach Studio · ScopeDelta 把范围调整换算成报价与交期，Signal Desk 把 30 天趋势整理成可编辑稿件](https://raw.githubusercontent.com/Reach-01/Reach-01/main/assets/reach-studio.svg)
 
-## 你好，我是 Reach
+# Reach Studio
 
-我做 **AI 应用和业务自动化**，接触过物流单证、企业知识库和设备数据采集。我喜欢把工作里容易漏掉的细节，做成可以亲手验证的小工具。
+我叫 Reach，一个人做产品。我给独立创作者和小型工作室开发工具，最近在解决两件事。**接项目时，把口头变更落到费用和交期上。做内容时，让每个选题都能查回出处。**
 
-这里放了四个小工具。前三个下载后用浏览器打开就能试，第四个附了可以直接看的检查报告。示例数据全部虚构。
+### 01　[ScopeDelta · 变更单](https://github.com/Reach-01/scope-delta)
 
-| 你遇到的问题 | 工具与示例 | 直接试用 |
-| --- | --- | --- |
-| 同事说“网约车”，制度写“打车”，怎么查到原文？ | [**寻页**](https://github.com/Reach-01/Reach-01/tree/main/tools/page-finder) · 查文档，复制原文和行号 | [下载 HTML](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/tools/page-finder/page-finder.html) |
-| 想让 AI 整理跟进记录，怎么遮掉联系方式，又能分清同一个人？ | [**隐墨**](https://github.com/Reach-01/Reach-01/tree/main/tools/ink-veil) · 相同信息沿用同一编号 | [下载 HTML](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/tools/ink-veil/ink-veil.html) |
-| 两张表都合计 3,015.90 元，为什么有 5 项要复核？ | [**对账笺**](https://github.com/Reach-01/ledger-pair) · 对比订单和到账，导出差异 | [下载 HTML](https://github.com/Reach-01/ledger-pair/raw/refs/heads/main/ledger-pair.html) |
-| 电表刚发来消息，怎么还缺读数？ | [**Meter Check**](https://github.com/Reach-01/Reach-01/tree/main/tools/meter-check) · 分开看上报时间和有效读数时间 | [看检查报告](https://github.com/Reach-01/Reach-01/blob/main/tools/meter-check/examples/report.md) |
+> “英文版也一起做，原来的交期还能赶上吗？”
 
-三个网页工具都在本地处理文件，无需账号或 API Key。隐墨按规则替换文字，分享前请人工复核。
+把增项、减项和前置条件写进一份离线网页。客户不用注册，可以逐项选择，立即看到总价和交付日期。回执导入后，由工作室复核，确认后才更新项目版本。
 
-## 一个可以复现的检索实验
+| 巡展项目试算 | 报价 | 交期 |
+| --- | ---: | --- |
+| 原约定 | ¥86,000 | 4 月 16 日 |
+| 接受前四项，暂缓闭幕短片 | ¥95,200 | 4 月 20 日 |
+| 五项都做 | ¥102,000 | 4 月 24 日 |
 
-> 网约车报销要带哪些材料？
+[下载客户体验版](https://github.com/Reach-01/scope-delta/raw/refs/heads/main/examples/client-preview.html)　·　[运行完整工作台](https://github.com/Reach-01/scope-delta#readme)　·　[查看计算规则](https://github.com/Reach-01/scope-delta/blob/main/docs/rules.md)
 
-在寻页的虚构资料里，直接搜这句话，**一条也找不到**。打开「检索别名」，启用 `网约车=打车`，第一条结果就会指向《差旅指南》第 7 至 8 行。
+### 02　[Signal Desk · 选题工作台](https://github.com/Reach-01/Reach-01/tree/main/products/signal-desk)
 
-> 出差打车需要同时提交电子发票和平台行程单。行程单应列明上下车地点、时间与金额。
+> “这个话题是真的在升温，还是我反复刷到了同一条消息？”
 
-这一步只扩展检索词，原文和行号保持不变。做知识库时，我会把这样的漏检问题留作测试，下次调完排序再跑一遍。
+从 RSS、Atom 或 CSV 收集记录，按链接去重，看过去 30 天的走势，对比最近两周的变化。选中主题，核对来源，在同一个页面把草稿改成文章、Markdown 或社交帖。需要 AI 辅助起草时，可选接本地模型。
 
-[查看检索实现](https://github.com/Reach-01/Reach-01/blob/main/tools/page-finder/page-finder.html) · [查看回归测试](https://github.com/Reach-01/Reach-01/blob/main/tools/page-finder/page-finder.test.cjs)
+[下载可编辑样刊](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/signal-desk/examples/sample-studio.html)　·　[接入自己的数据](https://github.com/Reach-01/Reach-01/tree/main/products/signal-desk#readme)　·　[了解统计方法](https://github.com/Reach-01/Reach-01/blob/main/products/signal-desk/docs/method.md)
 
-## 一起拆个问题
+两份体验版都使用虚构资料。下载 HTML 文件后，用浏览器打开即可试用。
 
-如果你每周都要重复查资料、核对表格或排查数据，欢迎[留下一个具体场景](https://github.com/Reach-01/Reach-01/issues/new/choose)。写下你手里有什么、哪一步最费时间、希望最后拿到什么。用两三行虚构数据举例就好，请勿上传真实客户信息和公司文件。
+---
+
+**想让我解决一个具体问题？** [说说上一次卡在哪一步](https://github.com/Reach-01/Reach-01/issues/new/choose)。最好带上一个例子、一条容易出错的规则，以及你想拿到的结果。这里是公开页面，请用虚构信息。
+
+[更多小工具与工程实验](https://github.com/Reach-01/Reach-01/tree/main/tools)
