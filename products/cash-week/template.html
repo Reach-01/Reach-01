@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CashWeek · 13 周资金日历 | Reach Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#11273a;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1240px,94%);margin:auto}header{background:#0d2030;color:white}header>div,.bar,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{min-height:62px;padding-block:10px}header strong{font-size:19px;letter-spacing:-.5px}header span{color:#9fbac6;font-size:13px}header b{color:#89efce}
+h1,h2,p{margin:0}h1{line-height:1.23;font-size:clamp(24px,3.2vw,35px);letter-spacing:-1px}h2,summary{font-size:17px;font-weight:700}summary{cursor:pointer}
+.bar{margin:27px 0 18px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.sub,small,label{font-size:13px;color:#4c6579}.sub{margin-top:5px}
+button,input,textarea{font:inherit;border:1px solid #c8d4dd;border-radius:7px;color:inherit;padding:8px 12px;background:#fff;min-width:0}button{font-weight:630;font-size:14px;cursor:pointer}
+button:hover{border-color:#008567}button.primary{background:#086959;color:#fff;border-color:#086959}button:disabled{opacity:.54;cursor:not-allowed}button:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:3px solid #66b3fa;outline-offset:2px}
+.box,.cards>div{background:white;border:1px solid #dae2e8;border-radius:14px;padding:20px;min-width:0}details,section{margin-top:15px}
+details[open]>summary{margin-bottom:14px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 288px;align-items:start;gap:16px}
+.grid>div{min-width:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cards>div{padding:16px}
+.cards strong{display:block;line-height:1.35;font-size:clamp(20px,2.05vw,28px);margin:5px 0;letter-spacing:-.6px;overflow-wrap:anywhere}.cards small{display:block;overflow-wrap:anywhere}
+.bad{color:#b23f23}.good{color:#007d61}.tag{font-size:12px;border-radius:6px;padding:4px 8px;background:#e3f4ee;color:#076c58}
+aside h2{margin-bottom:6px}label{display:block;margin:10px 0}label input:not([type=checkbox]){display:block;width:100%;font-size:16px;margin-top:4px;color:#102638}
+input:disabled{background:#f1f4f6}input[type=checkbox]{accent-color:#087d62}hr{border:0;border-top:1px solid #e2eaf0;margin:18px 0}
+#entry{width:100%;font-size:14px;height:178px;white-space:pre;resize:vertical;margin:10px 0}#notice{color:#962f13;background:#fff1e9;padding:12px;margin:10px 0;border-radius:8px}
+#decision{margin-top:12px;border-left:3px solid #00896d;background:#eef8f4;padding:11px 14px;font-size:15px}#decision.warn{background:#fff5ea;border-color:#dd6a32}
+.legend{font-size:13px;display:flex;gap:13px;flex-wrap:wrap}.plan{color:#02775f}.risk{color:#245ccc}.legend b{font-weight:550}
+svg{width:100%;height:auto;display:block;margin:12px 0 3px}.scroll{overflow:auto}#plot{min-width:635px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:11px 9px;border-bottom:1px solid #e4eaef}th{color:#516a7b;font-weight:550;background:#f4f7f9}td:first-child,th:first-child{text-align:left}tr:hover td{background:#f6fafc}
+#actions table{text-align:left}#actions td{white-space:normal;min-width:95px;max-width:265px;overflow-wrap:anywhere}#actions td:last-child{min-width:210px}
+footer{color:#576d7c;margin:22px 0 36px;font-size:13px}#summary{margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:950px){.grid{grid-template-columns:1fr}aside{grid-row:1}.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.inputs label{margin:3px 0}aside hr{margin:10px 0}}
+@media(max-width:640px){.box{padding:14px}.inputs{grid-template-columns:1fr 1fr}.inputs label:first-child{grid-column:span 2}.cards{grid-template-columns:1fr}.cards>div{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;padding:12px}.cards small:last-child{grid-column:span 2}.cards strong{text-align:right;font-size:22px}.bar{margin-top:17px}.buttons button{font-size:13px}header>div{gap:5px}.bar,h2{overflow-wrap:anywhere}}
+</style></head>
+<body>
+<header><div><strong><b>◩</b>　Reach Studio　<span>/　CashWeek</span></strong><span>浏览器本地计算　·　关页即清空</span></div></header>
+<main>
+<div class="bar"><div><h1>13 周资金日历</h1><div id="range" class="sub"></div></div>
+<div class="buttons"><button id="import">导入或粘贴明细</button><button id="report" class="primary">导出周会简报 ↓</button></div></div>
+<details class="box" id="source"><summary>收付款计划　<span class="tag" id="sourceName"></span></summary>
+<p class="sub">只填尚未收付的计划。点击应用后替换整张表。从示例切换到自填明细会自动清除压力条件，请核对起始日、期初余额、最低储备再试算。</p>
+<div class="buttons" style="margin-top:12px"><button id="choose">打开 UTF-8 CSV</button><input hidden type="file" accept=".csv,.tsv,.txt" id="file"><button id="template">下载示例 CSV ↓</button><button id="fresh">新建空白草稿</button><button id="reset">恢复虚构示例</button></div>
+<label>支持粘贴 Excel 中含表头的单元格，最多 5,000 笔。日期写成 YYYY-MM-DD，正数金额以元计，状态为确定或待确认。
+<textarea id="entry" spellcheck="false" wrap="off" aria-label="计划草稿"></textarea></label>
+<div class="row"><button class="primary" id="apply">应用这份明细</button><span id="hint" role="status" class="sub"></span></div>
+</details>
+<div id="notice" role="alert" hidden></div>
+<div class="grid" style="margin-top:16px">
+<div id="out">
+<div class="cards" id="cards"></div>
+<section class="box">
+<div class="row"><h2>每日收盘余额</h2><div class="legend"><b class="plan">━ 原计划</b><b class="risk">━ 压力情景</b><b class="bad">┄ 储备线</b></div></div>
+<div id="decision" role="status"></div>
+<div class="scroll"><div id="plot"></div></div>
+<div class="sub" id="summary"></div>
+</section></div>
+<aside class="box"><h2>起算条件</h2><div class="inputs">
+<label>起始日<input type="date" id="start"></label><label>期初余额（元）<input inputmode="decimal" id="opening"></label><label>最低储备（元）<input inputmode="decimal" id="reserve"></label></div>
+<hr><h2>压力情景</h2><div class="inputs">
+<label>待确认收款延迟天数<input id="delay" type="number" min="0" max="90" step="1"></label>
+<label>模拟新增付款（元）<input id="purchase" inputmode="decimal"></label><label>新增付款日<input type="date" id="purchaseDate"></label></div>
+<label><input id="exclude" type="checkbox"> 暂不计入所有待确认收款</label>
+<button id="baseline">清除压力条件</button>
+</aside></div>
+<div id="detail">
+<section class="box"><div class="row"><h2 id="taskTitle">本周要核实的款项</h2><button id="tasks">导出跟进 CSV ↓</button></div>
+<div id="actions" class="scroll" style="margin-top:14px"></div><button id="more" style="margin-top:12px">查看全部</button></section>
+<details class="box"><summary>逐周核对收支　·　13 周</summary><div id="weeks" class="scroll"></div></details>
+<details class="box"><summary>逐日追查差额　·　91 天</summary><div id="days" class="scroll"></div></details>
+</div>
+<details class="box"><summary>哪些钱会算进去？</summary>
+<p>从起始日开始算 91 个自然日。请确保期初余额已剔除不可用资金，所有金额币种一致，已收已付的项目从计划中移除。每日按净收支计算收盘，无法显示同一天先付后收的临时缺口。</p>
+<p>过期应收单列追收，过期应付放在首日。原计划按日期收付，待确认付款照计。压力情景额外加入一笔付款，并推迟或剔除待确认收款。延迟到窗口外的款项不计入期末余额。余额等于储备线时视为达标。</p>
+<p>清单会列出逾期项、待确认项，以及前 14 天占期内同方向金额至少 10% 的单笔收付。按对方名称汇总原计划期内收款。简报不带明细或名称，金额仍可能敏感。所有结果只反映输入假设，需与财务核实。</p>
+</details>
+<footer>Reach Studio　·　CashWeek　/　CSV 解析使用 Papa Parse 5.5.3（MIT），完整许可随页面源码附带。</footer></main>
+<!--BUNDLE-->
+</body></html>
