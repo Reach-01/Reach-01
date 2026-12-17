@@ -1,16 +1,22 @@
-## Hi there 👋
+# 你好，我是 Reach
 
-<!--
-**Reach-01/Reach-01** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+我做 AI 应用和业务自动化，做过物流单证处理、企业知识库和设备数据采集。
 
-Here are some ideas to get you started:
+我喜欢从一张每天都要手工核对的表开始。先弄清楚哪几步能交给程序，遇到什么情况必须停下来让人看，再把这个过程做成可以试用的工具。
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 两张表合计一样，账就对了吗？
+
+[**对账笺 · Ledger Pair**](https://github.com/Reach-01/ledger-pair) 是一个离线 CSV 对账工具。内置的两张示例表都合计 **3,015.90 元**，逐笔核对却有 **5 项**要查。
+
+| 订单号 | 应收 | 到账 | 核对结果 |
+| --- | ---: | ---: | --- |
+| A-1041 | 268.00 | 248.00 | 少到 20 元 |
+| A-1042 | 120.00 | 140.00 | 多到 20 元 |
+
+这两笔刚好抵消了。剩下三项跟编号有关，其中一项得回到原表才能判断。
+
+[打开项目，试试找出另外三项 →](https://github.com/Reach-01/ledger-pair#readme)
+
+## 你手里有类似的表吗？
+
+如果你每周都在两张表之间复制、筛选、找差异，欢迎[告诉我最费时间的那一步](https://github.com/Reach-01/ledger-pair/issues/new/choose)。写清两张表按什么匹配、遇到什么例外就够了。请用虚构的列名和样例，别贴真实账单。
