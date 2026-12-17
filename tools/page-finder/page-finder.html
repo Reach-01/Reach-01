@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>寻页 · Page Finder</title>
+<style>
+:root{--green:#106451;--ink:#1e342e;--soft:#596963;--line:#d7dfd9;--ivory:#faf9f5;--sand:#ebe7da;--sage:#e8f0ea;--amber:#fce4ad;--serif:Georgia,"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle;flex:none}
+h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;padding:6px 9px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.5}
+button:hover{background:var(--sage);color:var(--green)}
+button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #61b499;outline-offset:3px}
+.primary{background:var(--green);color:white;font-weight:600;letter-spacing:.03em;padding:11px 18px}.primary:hover{background:#094f3f;color:white}
+[hidden]{display:none!important}.wrap{width:min(1110px,92%);margin:auto}
+.flex,.apart,.brand,.safety,.citation,.brand>span,.shelf,.search,.legend{display:flex;align-items:center;gap:10px}
+.apart{justify-content:space-between}.brand{font-family:var(--serif);font-weight:bold;letter-spacing:.05em;font-size:23px;line-height:1}
+.brand>svg{color:var(--green);width:36px;height:36px}.brand small{font-size:16px;letter-spacing:.01em;font-weight:400;color:var(--soft)}header{border-bottom:1px solid var(--line);background:#fffefa}
+header .wrap{height:74px}header .flex{gap:23px;font-size:13px}.safety{color:var(--green);gap:6px}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(27px,5vw,66px);padding:42px 0 32px}aside{border-right:1px solid var(--line);padding:3px 23px 28px 0;min-width:0}
+h1{font:700 clamp(24px,3.4vw,34px)/1.3 var(--serif);letter-spacing:.02em}h2{font:700 19px/1.5 var(--serif)}h3{font-size:16px}
+small,.sub,.legend,#total,#scope{font-size:13px;color:var(--soft)}
+.tag{font-size:12px;border:1px solid #cedcd1;background:var(--sage);color:var(--green);padding:1px 8px;border-radius:5px;white-space:nowrap}
+#total{margin:5px 0 16px}#upload{width:100%;margin-bottom:14px;border:1px dashed #9cb5a9;padding:10px 8px;color:var(--green);font-weight:600;background:#f1f6f0}
+#upload:hover{background:#e2eee6}#library{display:grid;gap:4px}#library button{justify-content:flex-start;text-align:left;gap:8px;padding:10px;min-width:0}
+.shelf{flex:1;overflow-wrap:anywhere;min-width:0;justify-content:space-between}.shelf b{font-weight:500;font-size:14px}.shelf small{font:13px ui-monospace,monospace}
+#library button[aria-pressed=true]{background:var(--green);color:#fff}
+#library button[aria-pressed=true] small{color:#d3eee3}
+.actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;margin-top:14px;padding:12px 0;border-top:1px solid var(--line)}.actions button{font-size:13px;color:var(--soft);padding:4px}.sub{line-height:1.75}
+#actionsNote{font-size:12px;line-height:1.8;color:var(--soft);padding-top:4px}#message{overflow-wrap:anywhere;font-size:13px;color:var(--green)}#message.error{color:#9e4121}
+.lead{margin-top:8px;color:var(--soft)}.search{margin:22px 0 12px;background:white;border:1.5px solid #7a9e8c;border-radius:12px;padding:7px 7px 7px 17px;box-shadow:0 3px 10px #253f3010}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #10645115}.search input{background:transparent;flex:1;min-width:0;border:none;font-size:17px;outline:none;padding:4px 0}
+.search svg{color:var(--green);width:21px;height:21px}.search button{padding:11px 20px;flex:none}
+#prompts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
+#prompts button{font-size:13px;border:1px solid var(--line);background:#fffefa;padding:5px 11px;border-radius:16px}
+#prompts button:hover,#prompts button[aria-pressed=true]{color:var(--green);background:var(--sage);border-color:#afcbbb}
+.summary{margin:28px 0 14px;flex-wrap:wrap;gap:6px}.summary .legend{gap:6px;font-size:12px}.legend:before{content:'';display:inline-block;width:15px;height:10px;border-radius:2px;background:var(--amber)}
+#scope{font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+#results{display:grid;gap:16px}
+article,.empty{border:1px solid var(--line);border-radius:13px;padding:20px 24px;background:#fffefa;min-width:0;overflow-wrap:anywhere}
+article:first-child{background:white;border-color:#b8cfc1;box-shadow:0 4px 15px #334f3a07}
+.citation{color:var(--green);font-size:13px;letter-spacing:.01em;gap:7px;flex-wrap:wrap;line-height:1.6}.citation svg{width:16px;height:16px}.citation span:last-child{font:12px ui-monospace,monospace;color:var(--soft)}
+article h3{font-family:var(--serif);font-size:19px;margin:10px 0 6px;line-height:1.55}
+.passage{white-space:pre-wrap;font-size:16px;line-height:1.95;tab-size:4;color:#253b36}
+mark{background:var(--amber);color:#403016;border-radius:3px;padding:1px 0}
+.row-end{padding-top:12px;margin-top:16px;border-top:1px solid #e8ece7;flex-wrap:wrap;gap:8px}
+.why{color:var(--soft);font-size:12px;flex:1;min-width:145px}.copy{color:var(--green);font-weight:550;padding:5px 8px;background:#edf4ef;font-size:13px}.copy:hover{background:#dcebe1}.copy svg{width:15px;height:15px}
+.empty{text-align:center;color:var(--soft);background:none;border-style:dashed;padding:38px 16px}.empty h3{color:var(--ink);margin-bottom:5px}
+#more{display:block;margin:16px auto;padding:9px 20px;border:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:12px;color:var(--soft);padding:18px 0 30px;flex-wrap:wrap}footer b{letter-spacing:.12em;font-size:11px;font-weight:600}
+dialog{border:none;background:var(--ivory);border-radius:16px;width:min(520px,93vw);max-height:85vh;color:var(--ink);padding:24px 27px;box-shadow:0 20px 90px #122e2944}
+dialog::backdrop{background:#102f2759}dialog p{margin-top:13px;line-height:1.8}dialog h3{margin-top:20px;color:var(--green)}dialog textarea{background:white;border:1px solid var(--line);width:100%;border-radius:6px;margin-top:14px;padding:12px}dialog .close{font-size:24px;line-height:1}
+@media(max-width:880px){main{grid-template-columns:203px minmax(0,1fr);gap:24px;padding-top:30px}aside{padding-right:15px}.wrap{width:94%}article{padding:17px 18px}.search button{padding:10px 15px}.shelf b{font-size:13px}}
+@media(max-width:710px){header .wrap{height:59px}.brand{font-size:20px;gap:6px}.brand>svg{width:29px;height:29px}.brand small{display:none}header .flex{gap:7px;font-size:12px}.wrap{width:92%}main{display:flex;flex-direction:column;gap:21px;padding-top:20px}aside{border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center}aside .apart{justify-content:start}#total{display:none}#library{display:flex;overflow-x:auto;grid-column:1/-1;padding:1px 0 3px;gap:5px}#library button{flex:none;padding:6px 9px;max-width:78vw;background:#f0f1ec}.shelf b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#upload{margin:0;width:auto;padding:6px 10px}#actionsNote{display:none}.actions{grid-column:1/-1;padding:0;margin:0;justify-content:flex-start;border:0;gap:14px}.actions button{padding:0}#message{grid-column:1/-1}#message:empty{display:none}.lead{font-size:13px;margin-top:5px}.search{margin-top:15px;padding:5px 5px 5px 11px;gap:7px}.search input{font-size:16px}.search button{padding:9px 14px}.summary{margin:21px 0 9px}.passage{font-size:15px}article h3{font-size:18px}article{padding:15px 16px}.row-end{margin-top:11px;padding-top:10px}#results{gap:12px}#prompts{gap:6px}#prompts button{padding:4px 9px}.citation{font-size:12px}}
+@media(max-width:385px){.safety svg{display:none}h1{font-size:22px}.search>svg{display:none}}
+#aliasesBox{grid-column:1/-1;font-size:13px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#aliasesBox summary{color:var(--green);cursor:pointer;font-weight:600}#aliasesBox label{display:block;margin:8px 0 5px}
+#aliases{font:13px/1.6 system-ui,sans-serif;padding:7px;border:1px solid var(--line);background:white;width:100%;border-radius:6px;resize:vertical}
+#aliasNote{font-size:12px;color:var(--soft);overflow-wrap:anywhere}#expansion{font-size:13px;color:var(--green);overflow-wrap:anywhere;margin-top:9px}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M14 5V3H4v13h1"/></symbol>
+</svg>
+<header><div class="wrap apart">
+  <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M4 6q9-2 15 3 6-5 15-3v21q-9-2-15 3-6-5-15-3ZM19 9v21" fill="#e2eee5" stroke-width="2"/><path d="M9 13h5m-5 5h5" stroke-width="2"/><circle cx="26" cy="23" r="6.5" fill="#fce4ad" stroke-width="2"/><path d="m31 28 5 6" stroke-width="3"/></svg>寻页 <small>Page Finder</small></div>
+  <div class="flex"><span class="safety"><svg><use href="#lock"/></svg>文件留在本地</span><button id="guide">使用说明</button></div>
+</div></header>
+<main class="wrap">
+  <aside aria-label="文档范围">
+    <div class="apart"><h2>我的文档</h2><span class="tag" id="mode">虚构示例</span></div>
+    <p id="total"></p>
+    <button id="upload"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 9l5-5 5 5M4 15v5h16v-5"/></svg>导入文档</button>
+    <input type="file" id="files" accept=".md,.markdown,.txt" multiple hidden>
+    <nav id="library" aria-label="选择检索范围"></nav>
+    <div class="actions"><button id="reset">恢复示例</button><button id="clear">清空文档</button></div>
+    <p id="message" role="status"></p>
+    <p id="actionsNote">支持 UTF-8 的 Markdown 和 TXT。可多选，每次导入会替换当前文档。</p>
+    <details id="aliasesBox">
+      <summary>检索别名</summary>
+      <label><input id="useAliases" type="checkbox" autocomplete="off"> 同时查找右侧用词</label>
+      <textarea spellcheck="false" autocomplete="off" rows="3" maxlength="600" id="aliases" aria-label="别名表" placeholder="网约车=打车"></textarea>
+      <p id="aliasNote">每行写一个「问法=原文用词」。单向匹配，切换资料后重置。</p>
+    </details>
+  </aside>
+  <section aria-labelledby="heading">
+    <h1 id="heading">查原文，带上出处。</h1>
+    <p class="lead">按关键词检索文档，定位到文件、小节和行号。只展示原文，不调用大模型。</p>
+    <form class="search" id="search"><svg><use href="#find"/></svg><input type="search" id="query" placeholder="输入问题或关键词" aria-label="检索问题或关键词" spellcheck="false" autocomplete="off" maxlength="120"><button class="primary">检索</button></form>
+    <div id="prompts"></div>
+    <p id="expansion" role="status" hidden></p>
+    <div class="apart summary"><p id="scope" role="status"></p><span class="legend" id="legend">命中词</span></div>
+    <div id="results"></div>
+    <button id="more" hidden>查看更多</button>
+  </section>
+</main>
+<footer class="wrap apart"><span>本次导入仅保存在页面内存中，刷新后恢复示例。</span><b>REACH / PAGE FINDER</b></footer>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="apart"><h2 id="helpTitle">把一段原文带回工作里</h2><button class="close" aria-label="关闭">×</button></div>
+  <h3>01　导入资料</h3>
+  <p>一次选择最多 40 份 .md、.markdown 或 .txt，合计不超过 1 MiB，编码为 UTF-8。成功导入会替换当前文档。单行最多 6,000 个 UTF-16 码元，最多 3,000 个片段。</p>
+  <h3>02　缩小范围</h3>
+  <p>点击文件名只查这份资料。Markdown 按井号标题分节，纯文本按空行分段。较长内容会按整行拆分，行号以原文件为准。</p>
+  <p>中文按相邻双字匹配，也能查单字。英文按完整单词匹配，忽略大小写。命中任一词就可能出现，标题和覆盖更多查询词的片段优先。没有合适结果时，试试原文用词。</p>
+  <h3>03　引用原文</h3>
+  <p>点击「复制原文与出处」获取文件名、小节路径、行号和正文。剪贴板权限受限时可手动复制。请先确认上下文和资料版本，再将内容分享给他人。</p>
+</dialog>
+<dialog id="copyDialog" aria-labelledby="copyTitle"><div class="apart"><h2 id="copyTitle">手动复制原文与出处</h2><button class="close" aria-label="关闭">×</button></div><p>浏览器未允许自动复制。请复制下方已选中的文本。</p><textarea rows="9" id="quote" readonly aria-label="原文与出处"></textarea></dialog>
+<script id="finder">
+const Finder = (() => {
+  const prompts = [
+    ['打车凭证','出差打车需要什么凭证？'],
+    ['访客预约','访客如何预约入园？'],
+    ['设备归还','借用的设备何时归还？']
+  ];
+  const examples = [
+    {name:'差旅指南.md',text:[
+      '# 差旅指南','',
+      '## 出发前','出差申请中要写明行程、拜访目的和预计支出。行程有变动时请同步给同行人。','',
+      '## 市内交通','出差打车需要同时提交电子发票和平台行程单。行程单应列明上下车地点、时间与金额。',
+      '同一张发票包含多次行程时，请逐笔标注对应的出差事由。','',
+      '## 酒店住宿','办理退房时请向酒店索取住宿明细和发票，分开列明餐饮与房费。','',
+      '## 凭证补交','缺少凭证时，先在申请中说明原因，补齐附件后再提交。'
+    ].join('\n')},
+    {name:'访客手册.md',text:[
+      '# 访客手册','',
+      '## 预约入园','访客须在到访前一个工作日通过接待人预约入园。预约确认后，前台会发送当日有效的通行码。','',
+      '## 参观路线','请在一楼接待台集合，由接待人带领进入展厅。未经许可，请勿在工位区域拍照。','',
+      '## 离开园区','访客离开时请在前台归还临时通行卡。'
+    ].join('\n')},
+    {name:'设备借用.txt',text:[
+      '领用申请须填写设备编号、用途、起止日期和使用人。','',
+      '请于借用结束当日 17:00 前归还设备。归还时应一并交回电源线、转接头和收纳包。','',
+      '如需延期，请在到期前重新提交申请。设备异常时，请记录报错信息并联系管理员。'
+    ].join('\n')}
+  ];
+
+  // Keep passages on source-line boundaries. Headings are independent metadata.
+  function split(file) {
+    const lines = file.text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    const isMarkdown = /\.(md|markdown)$/i.test(file.name);
+    const sections = [], path = [];
+    let first = -1, last = -1, length = 0, fence = '';
+    function flush() {
+      if (first < 0) return;
+      sections.push({
+        file:file.name, title:path.filter(Boolean).join(' / '), from:first+1, to:last+1,
+        text:lines.slice(first,last+1).join('\n')
+      });
+      first = -1;
+      length = 0;
+      if (sections.length>3000) throw Error('片段超过 3,000 个，请分批导入。');
+    }
+    for (let i=0;i<lines.length;i++) {
+      const line = lines[i];
+      if (line.length>6000) throw Error(file.name+' 第 '+(i+1)+' 行太长，请拆分超长行。');
+      const heading = isMarkdown && !fence && /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(line);
+      if (heading) {
+        flush();
+        path.length = heading[1].length-1;
+        path.push(heading[2].replace(/\s+#+$/,'').trim());
+        continue;
+      }
+      if (isMarkdown) {
+        const edge = /^ {0,3}(\x60{3,}|~{3,})(.*)$/.exec(line);
+        if (edge && !fence) fence = edge[1];
+        else if (edge && !edge[2].trim() && edge[1].startsWith(fence)) fence = '';
+      }
+      if (!line.trim()) {
+        if (!isMarkdown || length>=320) flush();
+        continue;
+      }
+      if (first>=0 && (length+line.length>720 || i-first>=22)) flush();
+      if (first<0) first=i;
+      last=i;
+      length+=line.length+1;
+    }
+    flush();
+    return sections;
+  }
+
+  // Han unigrams in the index serve one-character searches; longer queries use pairs.
+  function tokens(text, forIndex=false) {
+    const out=[];
+    for (const m of text.matchAll(/\p{Script=Han}+|[a-zA-Z0-9]+/gu)) {
+      const run=m[0];
+      if (/^[a-z0-9]/i.test(run)) { out.push(run.toLowerCase()); continue; }
+      const chars=Array.from(run);
+      if (forIndex || chars.length===1) out.push(...chars);
+      for (let i=1;i<chars.length;i++) out.push(chars[i-1]+chars[i]);
+    }
+    return out;
+  }
+  function build(files) {
+    const freq=new Map(), names=new Set(), passages=[];
+    let total=0, titleSize=0;
+    for (const file of files) {
+      if (names.has(file.name)) throw Error('出现同名文件，请先重命名以区分出处。');
+      names.add(file.name);
+      const sections=split(file);
+      if (!sections.length) throw Error(file.name+' 没有可检索的正文。');
+      if (passages.length+sections.length>3000) throw Error('片段超过 3,000 个，请分批导入。');
+      for (const section of sections) {
+        titleSize+=section.title.length;
+        if (titleSize>250000) throw Error('标题过长或重复太多，请分批导入。');
+        const title=tokens(section.title,true), body=tokens(section.text,true);
+        const counts=new Map();
+        for (const t of body) counts.set(t,(counts.get(t)||0)+1);
+        for (const t of title) counts.set(t,(counts.get(t)||0)+2);
+        for (const t of counts.keys()) freq.set(t,(freq.get(t)||0)+1);
+        const length=title.length+body.length;
+        total+=length;
+        passages.push({...section,counts,length});
+      }
+    }
+    return {passages, freq, average:total/passages.length||1};
+  }
+  // Expand only literal matches in the original query; never chain rewrites.
+  function expand(query, rules) {
+    const extras=new Set(), q=query.trim().toLowerCase();
+    for (const row of rules.slice(0,600).split(/\r?\n/)) {
+      if (!row.trim()) continue;
+      const pair=row.split(/[=＝]/).map(s=>s.trim());
+      if (pair.length!==2 || pair.some(s=>!s || s.length>40 || !tokens(s).length))
+        throw Error('每行请写一个「问法=原文用词」，两侧各限 40 个字符。');
+      if (q.includes(pair[0].toLowerCase())) extras.add(pair[1]);
+    }
+    return [...extras];
+  }
+  function search(index, query, scope='', extras=[]) {
+    const text=query.trim().slice(0,120);
+    const raw=tokens(text.replace(/什么|如何|怎么|哪里|需要|何时|请问/g,' '));
+    const terms=[...new Set(raw.filter(t=>!['的','了','吗'].includes(t)))];
+    if (!terms.length) terms.push(...new Set(tokens(text)));
+    for (const word of extras) for (const t of tokens(word)) if (!terms.includes(t)) terms.push(t);
+    const hits=[];
+    for (const item of index.passages) {
+      if (scope && scope!==item.file) continue;
+      let score=0;
+      const matched=[];
+      for (const t of terms) {
+        const tf=item.counts.get(t);
+        if (!tf) continue;
+        const df=index.freq.get(t), n=index.passages.length;
+        const idf=Math.log(1+(n-df+0.5)/(df+0.5));
+        score+=idf*tf*2.2/(tf+1.2*(0.25+0.75*item.length/index.average));
+        matched.push(t);
+      }
+      if (matched.length) hits.push({...item,matched,score:score*(1+matched.length/terms.length)});
+    }
+    return hits.sort((a,b)=>b.score-a.score);
+  }
+  function lines(item) { return 'L'+item.from+(item.from===item.to?'':'–'+item.to); }
+  function cite(item) { return [item.file,item.title,lines(item)].filter(Boolean).join(' · ')+'\n'+item.text; }
+
+  // Merge overlapping token offsets without interpreting document text as HTML.
+  function highlight(text,matched) {
+    const wanted = new Set(matched), ranges=[];
+    function add(start,end) {
+      const prev=ranges.at(-1);
+      if (prev && prev[1]>=start) prev[1]=end;
+      else ranges.push([start,end]);
+    }
+    for (const m of text.matchAll(/\p{Script=Han}+|[a-zA-Z0-9]+/gu)) {
+      const run=m[0];
+      if (/^[a-z0-9]/i.test(run)) {
+        if (wanted.has(run.toLowerCase())) add(m.index,m.index+run.length);
+        continue;
+      }
+      let pos=m.index, prev='';
+      for (const ch of run) {
+        if (prev && wanted.has(prev+ch)) add(pos-prev.length,pos+ch.length);
+        if (wanted.has(ch)) add(pos,pos+ch.length);
+        pos+=ch.length;
+        prev=ch;
+      }
+    }
+    return ranges;
+  }
+  async function read(files) {
+    if (!files.length || files.length>40 || files.reduce((s,f)=>s+f.size,0)>1048576)
+      throw Error('请一次选择 1 至 40 份文档，合计不超过 1 MiB。');
+    const out=[];
+    for (const file of files) {
+      if (!/\.(md|markdown|txt)$/i.test(file.name)) throw Error('仅支持 Markdown 或 TXT 文档。');
+      let text;
+      try { text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()); }
+      catch { throw Error(file.name+' 读取失败，请检查文件权限及 UTF-8 编码。'); }
+      if (text.includes('\0')) throw Error(file.name+' 不是有效的 UTF-8 文本。');
+      out.push({name:file.name,text});
+    }
+    return out;
+  }
+  return {examples,prompts,split,build,expand,search,lines,cite,highlight,read};
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+function node(tag,cls='',value='') {
+  const el=document.createElement(tag);
+  el.className=cls;
+  el.textContent=value;
+  return el;
+}
+function icon(name) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+  use.setAttribute('href','#'+name);
+  svg.setAttribute('aria-hidden','true');
+  svg.append(use);
+  return svg;
+}
+function marked(parent,text,matched) {
+  let cursor=0;
+  for (const [start,end] of Finder.highlight(text,matched)) {
+    parent.append(text.slice(cursor,start),node('mark','',text.slice(start,end)));
+    cursor=end;
+  }
+  parent.append(text.slice(cursor));
+}
+let index, scope='', hits=[], shown=0, version=0, timer, lastQuery='';
+function message(text='',error=false) {
+  $('message').textContent=text;
+  $('message').className=error?'error':'';
+}
+function setLibrary(next,demo=false) {
+  clearTimeout(timer);
+  version++;
+  $('upload').disabled=false;
+  index=next;
+  scope='';
+  hits=[];
+  message();
+  $('quote').value='';
+  $('aliases').value=demo?'网约车=打车\n外来人员=访客\n还设备=归还':''; 
+  $('useAliases').checked=false;
+  const counts=new Map();
+  for (const item of index.passages) counts.set(item.file,(counts.get(item.file)||0)+1);
+  $('mode').textContent=demo?'虚构示例':counts.size?'已导入':'空';
+  $('total').textContent=counts.size+' 份文档 · '+index.passages.length+' 个片段';
+  $('library').replaceChildren();
+  function addFile(file,count) {
+    const b=node('button');
+    const label=node('span','shelf');
+    label.append(node('b','',file||'全部文档'),node('small','',String(count)));
+    b.append(icon(file?'page':'book'),label);
+    b.setAttribute('aria-pressed',String(!file));
+    b.onclick=()=>{
+      for (const item of $('library').children) item.setAttribute('aria-pressed',String(item===b));
+      scope=file;
+      run();
+    };
+    $('library').append(b);
+  }
+  if (counts.size) addFile('',index.passages.length);
+  for (const [file,count] of counts) addFile(file,count);
+  $('prompts').replaceChildren();
+  $('prompts').hidden=!demo;
+  if (demo) {
+    $('prompts').append(node('span','sub','试试'));
+    for (const [label,q] of Finder.prompts) {
+      const b=node('button','',label);
+      b.title=q;
+      b.onclick=()=>{
+        $('query').value=q;
+        $('library').firstElementChild.click();
+      };
+      $('prompts').append(b);
+    }
+  }
+  $('query').value=demo?Finder.prompts[0][1]:'';
+  run();
+}
+function run() {
+  clearTimeout(timer);
+  const query=$('query').value.trim();
+  let extras=[];
+  const tag=$('expansion');
+  tag.textContent='';
+  try {
+    if ($('useAliases').checked) extras=Finder.expand(query,$('aliases').value);
+    if (extras.length) tag.textContent='同时查找「'+extras.join('」「')+'」';
+  } catch(err) { tag.textContent=err.message+' 当前仅检索原始问题。'; }
+  tag.hidden=!tag.textContent;
+  lastQuery=[query,...extras].join(' ');
+  const empty=!index.passages.length;
+  for (const b of $('prompts').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.title===query));
+  hits=Finder.search(index,query,scope,extras);
+  $('results').replaceChildren();
+  $('scope').textContent=(scope||'全部文档')+' · '+(query?hits.length+' 个命中片段':'等待检索');
+  $('legend').hidden=!hits.length;
+  shown=0;
+  if (!hits.length) {
+    const box=node('div','empty');
+    const [title,detail]=empty?['尚未导入文档','选择本地文档，或点击「恢复示例」体验检索。']:
+      !query?['输入要找的内容','例如文档中的一个词、产品编号或完整问题。']:
+      ['没有匹配的原文','尝试缩短问题、替换成原文用词，或切换至全部文档。'];
+    box.append(node('h3','',title),node('p','',detail));
+    $('results').append(box);
+  }
+  more();
+}
+function more() {
+  const end=Math.min(shown+8,hits.length);
+  for (;shown<end;shown++) {
+    const item=hits[shown], card=node('article');
+    const source=node('div','citation');
+    source.append(icon('page'),node('span','',item.file),node('span','',Finder.lines(item)));
+    const title=node('h3');
+    marked(title,item.title||'正文',item.matched);
+    const text=node('p','passage');
+    marked(text,item.text,item.matched);
+    const bottom=node('div','apart row-end');
+    const phrases=[...new Set(Finder.highlight(lastQuery,item.matched).map(([start,end])=>lastQuery.slice(start,end)))];
+    const why=node('span','why','匹配到「'+phrases.slice(0,4).join('」「')+'」'+(phrases.length>4?'…':''));
+    const copy=node('button','copy');
+    copy.append(icon('copy'),'复制原文与出处');
+    copy.onclick=async()=>{
+      const quote=Finder.cite(item);
+      const current=version;
+      try {
+        await navigator.clipboard.writeText(quote);
+        copy.textContent='已复制';
+        setTimeout(()=>copy.replaceChildren(icon('copy'),'复制原文与出处'),1800);
+      } catch {
+        if (current!==version) return;
+        $('quote').value=quote;
+        $('copyDialog').showModal();
+        $('quote').select();
+      }
+    };
+    bottom.append(why,copy);
+    card.append(source,title,text,bottom);
+    $('results').append(card);
+  }
+  $('more').hidden=shown>=hits.length;
+}
+$('files').onchange=async()=>{
+  const files=Array.from($('files').files);
+  $('files').value='';
+  if (!files.length) return;
+  const current=++version;
+  $('upload').disabled=true;
+  message('正在建立本地索引…');
+  try {
+    const data=await Finder.read(files);
+    if (version!==current) return;
+    setLibrary(Finder.build(data));
+    message('已载入 '+data.length+' 份文档。');
+    $('query').focus();
+  } catch(err) {
+    if (version===current) message(err.message+' 已保留原文档。',true);
+  } finally {
+    if (version===current) $('upload').disabled=false;
+  }
+};
+$('upload').onclick=()=>$('files').click();
+$('guide').onclick=()=>$('help').showModal();
+$('copyDialog').onclose=()=>{$('quote').value='';};
+for (const b of document.querySelectorAll('button.close')) b.onclick=()=>b.closest('dialog').close();
+$('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(run,180);};
+$('useAliases').onchange=run;
+$('aliases').oninput=$('query').oninput;
+$('search').onsubmit=event=>{event.preventDefault();run();};
+$('more').onclick=more;
+$('reset').onclick=()=>setLibrary(Finder.build(Finder.examples),true);
+$('clear').onclick=()=>setLibrary(Finder.build([]));
+$('reset').click();
+</script>
+</body>
+</html>

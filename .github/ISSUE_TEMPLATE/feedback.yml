@@ -1,0 +1,39 @@
+name: 工具反馈或场景建议
+description: 提一个使用问题，或用虚构样例说明一个重复的工作步骤
+title: "[工具] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开页面。请用虚构的内容举例，不要提交公司文件、真实客户信息或设备编号。
+  - type: dropdown
+    id: tool
+    attributes:
+      label: 和哪个工具有关？
+      options:
+        - 寻页 · 文档检索
+        - 隐墨 · 文本处理
+        - Meter Check · 电表读数
+        - 对账笺 · 订单与到账
+        - 另一件想自动化的事
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 你现在怎么做？哪一步最费时间？
+      placeholder: 例如，每次要翻三份文档才能找到适用的报销规则。
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: 你希望看到什么结果？
+      placeholder: 例如，给出原文所在的文件、章节、版本和日期。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 最小复现样例（可选）
+      description: 用两三行编造的数据说明即可。如果是显示问题，可写下浏览器名称和操作步骤。

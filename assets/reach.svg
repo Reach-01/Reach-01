@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="286" viewBox="0 0 1120 286" role="img" aria-labelledby="title desc">
+  <title id="title">Reach · AI applications and workflow automation</title>
+  <desc id="desc">A diagram of four tools for finding sources, masking text, checking ledgers and monitoring telemetry.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.3">
+      <stop stop-color="#101925"/><stop offset="1" stop-color="#152d39"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#90bcc5" opacity=".26"/>
+    </pattern>
+    <linearGradient id="shade">
+      <stop stop-color="#101925"/><stop offset="1" stop-color="#101925" stop-opacity="0"/>
+    </linearGradient>
+    <path id="tile" d="M-91 -49 Q-91 -62 -78 -62 H78 Q91 -62 91 -49 V49 Q91 62 78 62 H-78 Q-91 62 -91 49Z"/>
+    <g id="plate">
+      <use xlink:href="#tile" y="12" fill="#061521" stroke="#59787e" stroke-width="1.4"/>
+      <use xlink:href="#tile" y="6" fill="#173342" stroke="#547886" stroke-width="1.2"/>
+    </g>
+    <clipPath id="frame"><rect width="1120" height="286" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="286" fill="url(#bg)"/>
+    <rect x="366" width="754" height="286" fill="url(#dots)"/>
+    <rect x="0" width="604" height="286" fill="url(#shade)"/>
+    <g font-family="Consolas, 'Liberation Mono', monospace" font-weight="bold" font-size="14" letter-spacing="2.6">
+      <g fill="#70e5c2"><path d="M62 55h7v7h-7zM73 55h7v7h-7zM62 66h7v7h-7z"/><path fill="#f0af72" d="M73 66h7v7h-7z"/>
+        <text x="96" y="70">FIELD TOOLS</text></g>
+      <text x="62" y="228" font-size="15.5" fill="#b5c9d6" letter-spacing="1.4">AI APPLICATIONS  /  AUTOMATION</text>
+    </g>
+    <g fill="#f3f8fc" aria-label="Reach" transform="translate(63 101)">
+      <path fill-rule="evenodd" d="M0 83V0h36c23 0 34 10 34 27 0 13-7 22-18 26l21 30H51L33 56H19v27ZM19 16v24h16c11 0 16-4 16-12s-5-12-16-12Z"/>
+      <path fill-rule="evenodd" d="M139 57H96c1 10 8 14 16 14 7 0 13-3 18-8l9 10c-7 8-16 12-28 12-20 0-33-13-33-33s13-33 32-33c20 0 31 14 29 38ZM96 46h26c-1-8-5-13-12-13-8 0-12 5-14 13Z"/>
+      <path fill-rule="evenodd" d="M189 83v-7c-5 6-12 9-21 9-13 0-22-8-22-20s10-20 27-20h15v-2c0-7-5-10-13-10-6 0-13 2-21 6l-5-13c9-5 19-7 29-7 18 0 28 8 28 25v39Zm-1-27h-13c-7 0-11 3-11 8 0 4 4 7 10 7 8 0 14-5 14-11Z"/>
+      <path d="M275 32l-12 10c-5-5-9-7-15-7-10 0-16 7-16 17s6 17 16 17c6 0 11-3 15-8l12 10c-6 9-15 14-28 14-19 0-33-13-33-33s14-33 33-33c13 0 22 5 28 13Z"/>
+      <path d="M282 83V-4h18v32c5-6 12-9 20-9 14 0 23 10 23 26v38h-18V49c0-9-4-14-12-14s-13 6-13 14v34Z"/>
+      <circle cx="365" cy="75" r="10" fill="#70e5c2"/>
+    </g>
+    <g fill="none" stroke="#619497" stroke-width="1.4">
+      <path d="M475 141h96l80-46h120m144 55 80 46h158M520 286l117-67h116l66-38M990-7l-81 46H745M568 0l113 65"/>
+      <path d="M495 153h83l80-46M970 172l24 14h146M673 232h78m-231 67 84-49" stroke-dasharray="5 5"/>
+      <g fill="#9aead0" stroke="#214846" stroke-width="4">
+        <circle cx="495" cy="141" r="5"/><circle cx="637" cy="219" r="5"/><circle cx="995" cy="197" r="5"/><circle cx="909" cy="39" r="5"/>
+      </g>
+    </g>
+    <g xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(780 74) matrix(.80 -.38 .80 .38 0 0)">
+        <use xlink:href="#plate"/><use xlink:href="#tile" fill="#dfd9ff"/>
+        <g fill="#6553ae"><rect x="-56" y="-33" width="46" height="11" rx="3"/><rect x="3" y="-33" width="54" height="11" rx="3" fill="#a095d1"/>
+          <rect x="-56" y="-6" width="27" height="11" rx="3" fill="#a095d1"/><rect x="-21" y="-6" width="78" height="11" rx="3"/>
+          <rect x="-56" y="21" width="69" height="11" rx="3"/><rect x="23" y="21" width="34" height="11" rx="3" fill="#a095d1"/></g>
+      </g>
+      <g transform="translate(620 152) matrix(.80 -.38 .80 .38 0 0)">
+        <use xlink:href="#plate"/><use xlink:href="#tile" fill="#95eed0"/>
+        <path d="M-55-31H-10M-55-8H-27M-55 15H-30M-55 37H-7" stroke="#409c84" stroke-width="7"/>
+        <circle cx="20" cy="-6" r="29" stroke="#114f46" fill="none" stroke-width="10"/>
+        <path d="M42 15 63 36" stroke="#114f46" stroke-width="11"/>
+      </g>
+      <g transform="translate(907 135) matrix(.80 -.38 .80 .38 0 0)">
+        <use xlink:href="#plate"/><use xlink:href="#tile" fill="#ffd2a1"/>
+        <path d="M-63 3H-40L-23-26-7 31 9 5H21L36-22 48 3H62" fill="none" stroke="#914718" stroke-width="8"/>
+        <circle cx="-62" cy="3" r="6" fill="#914718"/><circle cx="62" cy="3" r="6" fill="#914718"/>
+      </g>
+      <g transform="translate(747 213) matrix(.80 -.38 .80 .38 0 0)">
+        <use xlink:href="#plate"/><use xlink:href="#tile" fill="#97c8ff"/>
+        <path d="M-56-28H15M-56-4H-6M-56 20H-22" stroke="#356cb4" stroke-width="9"/>
+        <path d="M8 16 25 33 63-14" fill="none" stroke="#113b76" stroke-width="11"/>
+      </g>
+    </g>
+  </g>
+</svg>
