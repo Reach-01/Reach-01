@@ -1,0 +1,110 @@
+{
+  "name": "IT 申请分流与周会摘要（离线示例）",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4ccd19c6-68ba-4247-9de2-780ab038bbd1",
+      "name": "手动演示",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "只在手动执行时运行"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// 演示数据，不读取外部系统。假定上游已挑出本周要审阅的记录。\nconst rows = [\n  ['IT-101', '展陈组', '设备故障', '团队', '会议屏无法投屏，多人联调中断'],\n  ['IT-102', '策划组', '软件采购', '个人', '需要增购一个设计席位'],\n  ['IT-103', '运营组', '权限变更', '团队', '项目成员需要查看共用排期'],\n  ['IT-104', '行政组', '使用咨询', '个人', '请说明打印机双面设置'],\n  ['IT-105', '制作组', '账号恢复', '个人', '工作账号无法正常登录'],\n  ['IT-106', '', '设备故障', '团队', '工作区打印服务中断'],\n  ['IT-107', '策划组', '软件采购', '个人', '   '],\n  ['', '行政组', '使用咨询', '个人', '投屏时如何切换声音输出'],\n  ['IT-108', '执行组', '权限变更', '个人', '新项目需要同步资料'],\n  [' it-108 ', '运营组', '设备故障', '公司', '共享设备发生故障']\n];\nreturn rows.map(([id, team, category, impact, reason]) => ({\n  json: {id, team, category, impact, reason}, pairedItem: {item: 0}\n}));"
+      },
+      "id": "a81e0e67-a1c6-441e-a07b-e9704423512a",
+      "name": "生成虚构申请",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -120,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "10 条演示记录"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// 同一批先查重、再逐行判断。任何一个冲突副本都不能抢先流转。\nconst items = $input.all();\nconst clean = value => typeof value === 'string' ? value.trim() : '';\nconst kinds = new Set(['软件采购','权限变更','账号恢复','设备故障','使用咨询']);\nconst approval = new Set(['软件采购','权限变更','账号恢复']);\nconst impacts = new Set(['个人','团队','公司']);\nconst validId = s => /^[A-Z][A-Z0-9]{0,11}-[0-9]{1,12}$/.test(s);\nconst groups = new Map();\nconst rows = items.map(({json}, i) => {\n  const id = clean(json.id).toUpperCase();\n  if (validId(id)) {\n    if (!groups.has(id)) groups.set(id, []);\n    groups.get(id).push(i+1);\n  }\n  return { id, team:clean(json.team), category:clean(json.category), impact:clean(json.impact), reason:clean(json.reason) };\n});\nreturn rows.map(({id, team, category, impact, reason}, i) => {\n  const fields = [];\n  if (!validId(id)) fields.push(id ? '单号格式有误' : '缺单号');\n  if (!team) fields.push('缺申请部门');\n  if (!kinds.has(category)) fields.push(category ? '类别不在清单' : '缺类别');\n  if (!impacts.has(impact)) fields.push(impact ? '影响范围不在清单' : '缺影响范围');\n  if (!reason) fields.push('缺申请理由');\n  const high = impact === '团队' || impact === '公司';\n  const same = groups.get(id) || [];\n  let status, basis, owner, next;\n  if (same.length > 1) {\n    status = '重复待核';\n    basis = '同单号出现 '+same.length+' 次，全部暂缓'+(fields.length ? '，'+fields.join('、') : '');\n    owner = '服务台';\n    next = '核实原单和各副本，确认唯一版本后重提';\n  } else if (fields.length) {\n    status = '退回补充';\n    basis = fields.join('、');\n    owner = '申请方';\n    next = '补充或纠正字段后重提';\n  } else if (approval.has(category)) {\n    status = '人工审批';\n    basis = category+'需要授权人核准';\n    owner = '相应审批人';\n    next = '按内部授权规则核实申请人及事项，人工决定';\n  } else {\n    status = '服务台跟进';\n    basis = category+'由服务台受理';\n    owner = '服务台';\n    next = '确认影响和处理安排';\n  }\n  return {json:{\n    序号:i+1, 单号:validId(id)?id:'待核第'+(i+1)+'行',\n    类别:kinds.has(category)?category:'待补充', 状态:status,\n    优先级:high?'高':impact==='个人'?'常规':'待确认',\n    优先依据:impacts.has(impact)?'影响'+impact:'需先确认影响范围',\n    分流依据:basis, 建议负责人:owner, 建议动作:next\n  }, pairedItem:{item:i}};\n});"
+      },
+      "id": "1494d0f4-2428-476a-8954-198fbb29e8a3",
+      "name": "检查单号并分流",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "重复优先，审批留给人"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const rows = $input.all().map(item => item.json);\nconst labels = ['重复待核','退回补充','人工审批','服务台跟进'];\nconst totals = labels.map(status => {\n  const group = rows.filter(r => r.状态===status);\n  return { 状态:status, 记录数:group.length, 高优先级:group.filter(r=>r.优先级==='高').length };\n});\nif (totals.reduce((n,r)=>n+r.记录数,0)!==rows.length) throw Error('存在未定义的分流状态，请先检查规则。');\nconst duplicates = [...new Set(rows.filter(r=>r.状态==='重复待核').map(r=>r.单号))];\nconst urgent = rows.filter(r=>r.优先级==='高');\nconst uncertain = rows.filter(r=>r.优先级==='待确认').length;\nconst [dup, fix, approve, desk] = totals.map(t=>t.记录数);\nconst lines = [\n  '本周共收到 '+rows.length+' 条记录。'+urgent.length+' 条影响团队或全公司，另有 '+uncertain+' 条需确认影响范围。',\n  '先核实 '+duplicates.length+' 组重复单号，共 '+dup+' 条记录。'+fix+' 条需补充资料，'+approve+' 条待人工审批，'+desk+' 条由服务台跟进。'\n];\nif (urgent.length) {\n  lines.push('优先跟进前 5 条（按输入顺序）');\n  for (const row of urgent.slice(0,5)) {\n    lines.push('· 第 '+row.序号+' 行 '+row.单号+' · '+row.状态+' · '+row.建议负责人+'，'+row.建议动作+'。');\n  }\n  if (urgent.length>5) lines.push('其余 '+(urgent.length-5)+' 条见高优先级清单。');\n}\nlines.push('以上为分流建议，未通知、未批准、未执行。');\nconst result = {周会摘要:lines.join('\\n'), 按状态统计:totals, 重复单号:duplicates, 高优先级清单:urgent, 分流清单:rows};\nreturn [{json:result, pairedItem:rows.map((_,item)=>({item}))}];"
+      },
+      "id": "f888fb08-6618-417e-9a5e-6b31f8818146",
+      "name": "输出周会摘要",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "只输出，不发送"
+    }
+  ],
+  "connections": {
+    "手动演示": {
+      "main": [
+        [
+          {
+            "node": "生成虚构申请",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "生成虚构申请": {
+      "main": [
+        [
+          {
+            "node": "检查单号并分流",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "检查单号并分流": {
+      "main": [
+        [
+          {
+            "node": "输出周会摘要",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

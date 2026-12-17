@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-fdazKPWPbz3Jv2xEHZpvNdfukmcI3o4GORnO80T8uEY=' 'sha256-UNcZ+MF7CA2UPaPEDWlXvl50juvHeBDJSofBRgGXvVE='">
+<title>Pilot Ledger · AI 试点评估</title>
+<style>
+:root{color-scheme:light;--ink:#15253a;--sub:#55647a;--green:#087457;--soft:#ecf6f1;--line:#dee5ea;--paper:#f4f6f7;--red:#af422f;--amber:#925716;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.56 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}button,input,select{color:inherit;font:inherit}button,select{cursor:pointer}
+button{padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d3dde3;border-radius:8px;background:#fff;font-weight:550;font-size:13px;line-height:1.45;white-space:nowrap}
+button:hover{border-color:var(--green);color:var(--green)}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#075b46}
+button.bare{background:none;border-color:transparent;color:var(--sub);padding-inline:6px}button.bare:hover{color:var(--green)}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid #6bbba9;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(1210px,93%);margin:auto}.row,.split,.brand,.actions,.tools,.nav,.number,.field-title,.pill{display:flex;align-items:center;gap:10px}
+.split{justify-content:space-between}.actions,.tools{flex-wrap:wrap}.tools{gap:7px}header{border-bottom:1px solid var(--line);background:white}
+header .wrap{min-height:70px;padding:13px 0;flex-wrap:wrap}.brand{font-size:18px;font-weight:700;letter-spacing:-.03em}
+.brand svg{width:30px;height:30px}.brand span{border-left:1px solid var(--line);margin-left:5px;padding-left:16px;font-weight:500;color:var(--sub);font-size:15px;letter-spacing:0}
+.head{margin:25px 0 19px;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(23px,2.5vw,30px);line-height:1.4;letter-spacing:-.025em}h2{font-size:17px}h3{font-size:15px}
+.quiet,small,.note,.help{color:var(--sub)}.quiet{margin-top:4px;font-size:13px}.help,small,.note{font-size:12px;line-height:1.6}
+select{border-radius:8px;border:1px solid #cfd9e0;background:white;padding:8px 11px;min-width:0;font-size:13px;height:39px}
+#badge{border-radius:6px;padding:5px 9px;font-size:12px;background:#e5ebf0;color:#4e6177}.demo #badge{background:#ffeed6;color:#885011}
+#status{font-size:13px;margin:-3px 0 12px;color:var(--green)}#status.err,.err{color:var(--red)}
+.result{border:1px solid #d9e1e7;border-radius:17px;background:#fff;box-shadow:0 3px 10px #15253a04;overflow:hidden}
+.result-head{padding:24px 28px;display:flex;align-items:center;gap:19px;color:white;background:#14263c;position:relative;isolation:isolate}
+.result-head:after{content:"";position:absolute;inset:0 0 0 70%;z-index:-1;background:repeating-linear-gradient(120deg,transparent,transparent 19px,#ffffff0b 19px,#ffffff0b 20px);mask-image:linear-gradient(90deg,transparent,#000)}
+#signal{width:47px;height:47px;border-radius:50%;color:#f1be75;background:#eec37519;border:1px solid #f0bf7552;display:grid;place-items:center;flex:none}
+#signal svg{width:26px;height:26px}.pass #signal{background:#2ec79b20;color:#78e0c0;border-color:#5fe0ba66}.stop #signal{background:#ff9a7b17;color:#ffad92;border-color:#ffbd9b4d}
+.result-head h2{font-size:clamp(19px,2vw,23px);letter-spacing:.01em;line-height:1.45;margin-bottom:4px}
+#action{color:#d2dee9;max-width:780px;font-size:14px}
+.clock{margin-left:auto;text-align:right;white-space:nowrap;color:#adc1d4;font-size:13px}
+.clock strong{display:block;font:500 17px/1.6 var(--mono);color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:22px 0}
+.metric{display:block;text-align:left;border:0;border-radius:0;border-right:1px solid var(--line);padding:1px clamp(14px,2vw,26px);white-space:normal;min-width:0;line-height:1.5}
+.metric:last-child{border:0}.metric:hover{border-color:var(--line)}.metric small{display:block;font-weight:400}
+.metric strong{font-size:clamp(20px,2vw,28px);display:block;font-weight:650;letter-spacing:-.03em;margin:4px 0;font-variant-numeric:tabular-nums}
+.metric .good,.good{color:var(--green)}.metric .bad,.bad{color:var(--red)}.metric .warn,.warn{color:var(--amber)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(350px,1fr);gap:19px;margin-top:20px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:23px 25px;min-width:0}
+.panel>.split{flex-wrap:wrap}.panel .row{gap:6px}.model-name{font-size:13px;color:var(--sub)}
+#name{width:172px;min-width:0;max-width:48vw;padding:5px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.nav{background:#edf1f4;border-radius:9px;padding:4px;gap:3px;margin:18px 0 14px}
+.nav button{flex:1;border:none;color:var(--sub);background:none;border-radius:6px;font-size:14px;padding:8px}
+.nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #12314c17;color:var(--green)}
+.nav button.problem::after{content:"";width:6px;height:6px;display:block;border-radius:100%;background:#ca5434}
+#intro{font-size:13px;color:var(--sub);margin-bottom:15px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px}
+.field{min-width:0}.field-title{justify-content:space-between;font-size:14px;font-weight:550;line-height:1.55;margin-bottom:5px}
+.number{border:1px solid #d2dce3;border-radius:7px;padding:8px 11px;background:#fdfefe;gap:4px;min-height:41px}
+.number:focus-within{border-color:var(--green);outline:2px solid #209e750e}.number input{width:100%;min-width:0;color:var(--ink);font:600 16px/1.4 var(--mono);background:none;border:none;outline:none;padding:0}
+.number span{color:var(--sub);font-size:12px;white-space:nowrap}.field small{display:block;margin-top:5px}.invalid .number{border-color:var(--red)}.invalid small{color:var(--red)}
+.check{border-radius:8px;padding:13px;background:#f3f7f5}.check input{width:16px;height:16px;margin:0 7px 0 0;accent-color:var(--green)}.check .field-title{justify-content:flex-start;gap:0}
+#next{color:var(--green)}.lower{border-top:1px solid var(--line);padding-top:14px;margin-top:20px;gap:12px}.lower small{max-width:70%}
+.analysis{position:sticky;top:15px}.index{font-size:12px;letter-spacing:.04em;color:var(--sub)}
+#details{margin:17px 0}#details .line{padding:9px 0;border-bottom:1px solid #e8ecf0;color:var(--sub);font-size:13px}#details .line strong{font:600 15px/1.5 var(--mono);color:var(--ink);text-align:right}
+#details .line.total{border:none;font-weight:600;color:var(--ink);padding:13px 0}#details .total strong{color:var(--green)}
+.barlabel{margin:10px 0 5px;font-size:13px}.barlabel strong{font-size:14px}
+.track{height:9px;background:#edf0f2;border-radius:5px;overflow:hidden;display:flex;margin-bottom:13px}.track span{display:block;height:100%;background:#48617c}.track .emerald{background:#159673}
+#observation{padding:16px;background:#f0f6f4;border-radius:10px;margin:7px 0 12px;color:#1a5446}#observation p{font-size:13px;margin-top:6px;line-height:1.65}
+#rule{font-size:12px;color:var(--sub)}.validation{color:var(--red);font-weight:550}
+details{background:white;border:1px solid var(--line);border-radius:10px;padding:15px 20px;margin-top:18px}
+summary{cursor:pointer;font-weight:600}details ul{margin:8px 0;padding-left:21px;color:var(--sub);line-height:1.9}
+footer{padding:19px 0 32px;color:var(--sub);font-size:12px;flex-wrap:wrap}footer .row{gap:6px}
+@media(max-width:970px){.workspace{grid-template-columns:minmax(0,1.32fr) minmax(302px,1fr);gap:13px}.wrap{width:95%}.panel{padding:18px}.metric{padding-inline:13px}.fields{gap:14px 15px}.clock{display:none}.metric strong{font-size:20px}.metric small{font-size:11px}}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.analysis{position:static}.wrap{width:92%}.metrics{grid-template-columns:repeat(3,1fr);gap:14px 0;padding:17px 0}.metric:nth-child(3){border:none}.metric:last-child{grid-column:span 2}.metric strong{font-size:22px}.metric small{font-size:12px}.head{gap:11px;margin:17px 0}.result-head{padding:19px;gap:13px}.result-head h2{font-size:19px}#action{font-size:13px}.tools{flex-wrap:wrap}.brand span{font-size:14px}.head .actions{gap:6px}#signal{width:39px;height:39px}#signal svg{width:22px;height:22px}.brand{font-size:17px}.workspace{margin-top:14px}}
+@media(max-width:540px){.metrics{grid-template-columns:1fr 1fr;gap:15px 0}.metric{padding:0 16px}.metric:nth-child(3){border-right:1px solid var(--line)}.metric:nth-child(even){border:none}.metric:last-child{border-top:1px solid var(--line);padding-top:13px;display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center}.metric:last-child strong{grid-column:2;grid-row:1/3;justify-self:end;align-self:center;margin:0}
+.actions{width:100%;gap:5px}.actions button{padding:8px 7px;flex:1;gap:5px}.tools{width:100%}.tools select{flex:1;padding:6px 8px}.tools button{font-size:12px}#signal{display:none}
+.head .quiet{font-size:12px}.panel{padding:16px}.panel>.split{gap:8px}.fields{gap:16px 13px}.field-title{font-size:13px}.field small{font-size:11px}.nav{margin-top:13px}.nav button{font-size:13px;padding:7px 4px}
+.number{padding:8px}.number span{font-size:11px}#name{width:150px;max-width:40vw}.model-name{font-size:12px}.check{padding:9px}.check input{flex:none}.lower small{max-width:60%}.result-head h2{font-size:18px}.metric strong{font-size:20px}footer{gap:8px}}
+@media(max-width:375px){.actions button svg{display:none}.fields{grid-template-columns:1fr}.metric strong{font-size:18px}.metric{padding-inline:11px}.nav button{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap split">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" stroke="none" fill="#13263b"/><path d="M8 24V8h9a5 5 0 0 1 0 10H8m8 0 7 6" stroke="white" stroke-width="2.6"/><path d="m19 8 5-1-1 5" stroke="#5dd2b0" stroke-width="3"/></svg>Reach Studio <span>Pilot Ledger</span></div>
+<div class="actions">
+<button id="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11H3zm1-1 3-7h15l-3 8H3"/></svg>打开方案</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<button id="save"><svg viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6"/></svg>保存方案</button>
+<button id="report" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>导出报告</button>
+</div></div></header>
+<main class="wrap">
+<div class="head split">
+<div><h1>AI 试点，值得扩大吗？</h1><p class="quiet">用同一批任务、同一个月的数据，核对现金、工时和交付质量。</p></div>
+<div class="tools"><span id="badge"></span>
+<select id="preset" aria-label="切换方案"><option value="support">知识库辅助客服</option><option value="content">内容初稿辅助</option><option value="blank">新建空白方案</option><option value="import" disabled>已打开的方案</option></select>
+<button id="reset" class="bare">还原</button></div></div>
+<div id="status" role="status" hidden></div>
+<section class="result" id="result" aria-label="试算结论">
+<div class="result-head"><div id="signal"><svg viewBox="0 0 24 24"><path id="mark" d="m6 12 4 4 8-9"/></svg></div>
+<div role="status"><h2 id="headline"></h2><p id="action"></p></div>
+<div class="clock">观察周期<strong>30 天</strong></div></div>
+<div class="metrics" id="metrics">
+<button class="metric" data-tab="0">月现金净节省<strong id="net">—</strong><small>已取消支出减去新增费用</small></button>
+<button class="metric" data-tab="0">现金回收期<strong id="pay">—</strong><small id="goal"></small></button>
+<button class="metric" data-tab="1">每月释放工时<strong id="hours">—</strong><small>扣除复核、返工和兜底等</small></button>
+<button class="metric" data-tab="2">终检合格率<strong id="rate">—</strong><small id="quality"></small></button>
+<button class="metric" data-tab="2">每合格件现金成本<strong id="unit">—</strong><small id="volume"></small></button>
+</div>
+</section>
+<div class="workspace">
+<section class="panel" id="edit">
+<div class="split"><h2>试点参数</h2><label class="model-name row">方案名 <input id="name" maxlength="60" autocomplete="off" spellcheck="false" aria-label="方案名，不会写入报告"></label></div>
+<nav class="nav" id="tabs" aria-label="选择参数类别"><button data-tab="0">现金收支</button><button data-tab="1">人工耗时</button><button data-tab="2">交付质量</button></nav>
+<p id="intro"></p><div id="forms"></div>
+<div class="split lower"><small>修改后自动重算。关闭页面前请先保存 JSON 方案。</small><button id="next"></button></div>
+</section>
+<aside class="panel analysis" aria-label="核算依据"><div class="split"><h2 id="detail-title"></h2><span class="index" id="detail-index"></span></div>
+<div id="details"></div><div id="observation"><h3 id="stress-title"></h3><p id="stress"></p></div>
+<p id="rule"></p></aside>
+</div>
+<details><summary>计算口径与使用边界</summary><ul>
+<li>试点后月支出 = 原有月支出 − 确认可停付的金额 + 平台费 + 调用费 + 其他新增费用。原有工资在没有真实停付时不计入节省。现金与工时分开核算。</li>
+<li>回收期 = 一次性投入 ÷ 月现金净节省，向上取到 0.1 个月。每月净节省不大于零时，无法用本月水平收回正投入。没有一次投入时不计算期限。</li>
+<li>每月释放工时 = 原人工总时长 − 全量逐件复核 − 返工追加 − 兜底追加 − 维护。返工、兜底互斥，兜底件要包含之前的重试时间。负数表示比原来更忙。</li>
+<li>合格率 = 抽检合格件 ÷ 终检样本量。合格率显示向下保留一位小数。质量通过要求达到最低样本量和合格率、无严重缺陷，且抽样覆盖得到确认或已全检。</li>
+<li>每合格件现金成本 = 试点后月支出 ÷（月处理量 × 终检合格率）。未抽检、覆盖不足、无合格件时不估算。未摊销一次投入，不含仍在支付的内部人工成本。抽样估计不能替代全检。</li>
+<li>先核对严重缺陷与质量证据，再看现金、回收目标和人工负担。压力测试假设停付额仅兑现 80%、调用费上涨 25%，其他参数不变。比例为对照假设，不能用于预测。</li>
+<li>“本轮达标”只说明当前输入满足上述门槛。数据来自自行填写，工具不核验账单、样本代表性或未来表现。所有计算在当前页面完成，无自动上传或保存。</li>
+</ul></details>
+<footer class="split"><div class="row"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q1 6 8 9 7-3 8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg>本地处理 · 无需账号</div><span>报告会移除方案名，保留金额、业务量和抽检数据。外发前请复核。</span></footer>
+</main>
+<noscript>请在可运行 JavaScript 的浏览器中打开此离线文件。</noscript>
+<script id="ledger-core">
+const Ledger = (() => {
+  const presets = {
+    support: {
+      name:'知识库辅助客服', sample:'support',
+      values:{before:28000, cancelled:12000, platform:2800, usage:1600, other:600, upfront:28000, horizon:8,
+        volume:4000, manual:8, review:2, rework:400, repair:3, fallback:150, rescue:8, upkeep:12,
+        checked:300, failed:6, critical:0, minimum:200, threshold:95, balanced:true}
+    },
+    content: {
+      name:'内容初稿辅助', sample:'content',
+      values:{before:12000, cancelled:0, platform:1500, usage:540, other:300, upfront:4200, horizon:6,
+        volume:240, manual:50, review:12, rework:80, repair:18, fallback:24, rescue:50, upkeep:8,
+        checked:100, failed:9, critical:1, minimum:80, threshold:95, balanced:true}
+    },
+    blank: {
+      name:'我的试点', sample:null,
+      values:{before:0,cancelled:0,platform:0,usage:0,other:0,upfront:0,horizon:6,
+        volume:0,manual:0,review:0,rework:0,repair:0,fallback:0,rescue:0,upkeep:0,
+        checked:0,failed:0,critical:0,minimum:100,threshold:95,balanced:false}
+    }
+  };
+  const tabs=['现金收支','人工耗时','交付质量'];
+  // [group, label, unit, explanatory text, maximum, decimal places, minimum]
+  const yuan=[100000000,2,0], count=[1000000,0,0], minutes=[1440,1,0];
+  const fields={
+    before:[0,'原有月支出','元','相同业务量下的外包、软件等现金支出。',...yuan],
+    cancelled:[0,'已核实可取消','元','只填确实能停付的金额。省下工时不算。',...yuan],
+    platform:[0,'新增固定费','元','订阅、平台、服务器等月费。',...yuan],
+    usage:[0,'新增调用费','元','含重试与失败调用的当月总费用。',...yuan],
+    other:[0,'其他新增支出','元','如另付的外部复核费，勿重复记账。',...yuan],
+    upfront:[0,'一次性投入','元','落地实施、迁移及一次性培训费。',...yuan],
+    horizon:[0,'期望回收期限','个月','按本月水平持续，期望多久收回投入。',120,0,1],
+    volume:[1,'月处理总量','件','进入试点的全部任务，含兜底件。',...count],
+    manual:[1,'原人工处理时长','分钟/件','不用 AI 时，平均每件耗时。',...minutes],
+    review:[1,'逐件操作与复核','分钟/件','每件都要做的准备、检查和判断。',...minutes],
+    upkeep:[1,'每月额外维护','小时','培训、维护和额外抽检等总工时。',100000,1,0],
+    rework:[1,'需返工的任务','件','曾经返工又转人工的，只算兜底。',...count],
+    repair:[1,'每件返工追加','分钟/件','所有返工轮次合计，不含常规复核。',...minutes],
+    fallback:[1,'转人工兜底','件','AI 失败，转入人工流程的任务。',...count],
+    rescue:[1,'每件兜底追加','分钟/件','含此前返工耗时，不含常规复核。',...minutes],
+    checked:[2,'终检样本量','件','对最终交付物抽检，每件只计一次。',...count],
+    failed:[2,'样本不合格','件','未达到约定标准的样本，含严重问题。',...count],
+    critical:[2,'其中严重缺陷','件','按内部红线判断，出现一件即暂停。',...count],
+    minimum:[2,'最低抽检量','件','团队事先约定的最低证据量。',1000000,0,1],
+    threshold:[2,'合格率底线','%','按实际比例比较，不按显示值四舍五入。',100,1,0.1],
+    balanced:[2,'样本能代表本月任务','', '已按真实业务构成覆盖常规、返工和兜底件。全检无需勾选。']
+  };
+  function parse(raw){
+    const values={},errors={};
+    for(const [key,spec] of Object.entries(fields)){
+      const [,label,,,max,places,min]=spec;
+      const value=raw[key];
+      if(key==='balanced'){
+        if(typeof value!=='boolean')errors[key]='请确认抽样覆盖情况。';
+        else values[key]=value;
+        continue;
+      }
+      const t=String(value).trim();
+      const format=[/^\d+$/, /^\d+(?:\.\d)?$/, /^\d+(?:\.\d{1,2})?$/][places];
+      if(!format.test(t)||Number(t)<min||Number(t)>max){
+        errors[key]=label+'请填 '+min+' 至 '+max+(places?'，最多 '+places+' 位小数。':' 的整数。');
+      }else values[key]=Number(t);
+    }
+    const v=values;
+    if(v.cancelled>v.before)errors.cancelled='可取消金额不能超过原有月支出。';
+    if(v.rework+v.fallback>v.volume)errors.rework='返工件与兜底件之和不能超过月处理总量。';
+    if(v.checked>v.volume)errors.checked='终检样本量不能超过月处理总量。';
+    if(v.failed>v.checked)errors.failed='不合格件数不能超过抽检件数。';
+    if(v.critical>v.failed)errors.critical='严重缺陷件数不能超过不合格件数。';
+    if(v.rework>0&&v.repair===0)errors.repair='有返工件，请填写实际追加耗时。';
+    if(v.fallback>0&&v.rescue===0)errors.rescue='有人工兜底件，请填写实际追加耗时。';
+    if(v.volume>0&&v.manual===0)errors.manual='请先填写原来的人工耗时，才能比较工时。';
+    return {values,errors};
+  }
+  const cents=yuan=>Math.round(yuan*100);
+  const tenths=n=>Math.round(n*10);
+  const ceilDiv=(n,d)=>Math.floor((n+d-1)/d);
+  const money=(n,signed=false)=> {
+    if(n===null)return '—';
+    const a=Math.abs(n);
+    const major=String(Math.floor(a/100)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    const rest=a%100;
+    return (n<0?'−':signed&&n>0?'+':'')+'¥'+major+(rest?'.'+String(rest).padStart(2,'0'):'');
+  };
+  const hours=t=> (t<0?'−':'')+(Math.abs(t)>0&&Math.abs(t)<60?'<0.1':(Math.abs(t)/600).toFixed(1))+' 小时';
+  const rate=(passed,checked)=>checked?(Math.floor(1000*passed/checked)/10).toFixed(1)+'%':'未抽检';
+  const payback=(initial,net)=>!initial?'无一次投入':net<=0?'无法回收':(ceilDiv(initial*10,net)/10).toFixed(1)+' 个月';
+  function assess(v){
+    const {errors}=parse(v);
+    if(Object.keys(errors).length)throw Error(Object.values(errors)[0]);
+    // Exact integer cents and tenths of a minute. Time never enters the cash ledger.
+    const before=cents(v.before), cancelled=cents(v.cancelled), initial=cents(v.upfront);
+    const fixed=cents(v.platform)+cents(v.other), calls=cents(v.usage);
+    const added=fixed+calls, after=before-cancelled+added, net=cancelled-added;
+    const required=added+ceilDiv(initial,v.horizon);
+    const horizonNet=net*v.horizon-initial;
+    const stressed=Math.floor(cancelled*8/10)-fixed-ceilDiv(calls*125,100);
+    const manual=v.volume*tenths(v.manual);
+    const detail=[v.volume*tenths(v.review),v.rework*tenths(v.repair),v.fallback*tenths(v.rescue),tenths(v.upkeep)*60];
+    const newTime=detail.reduce((sum,x)=>sum+x,0), freed=manual-newTime;
+    const passed=v.checked-v.failed, full=v.volume>0&&v.checked===v.volume;
+    const covered=v.checked>0&&(full||v.balanced);
+    const meets=n=>n*1000>=v.checked*tenths(v.threshold);
+    const enough=v.checked>=v.minimum, meetsRate=Boolean(v.checked)&&meets(passed);
+    const fragile=!full && meetsRate && !meets(passed-1);
+    const qualityOK=enough&&covered&&meetsRate&&v.critical===0;
+    // Ratio is an estimate except during a census. Avoid loss of precision on large portfolios.
+    const expected=covered?v.volume*passed/v.checked:null;
+    let unit=null;
+    if(covered&&passed>0){
+      const denominator=BigInt(v.volume)*BigInt(passed);
+      const numerator=BigInt(after)*BigInt(v.checked);
+      unit=Number((numerator+denominator/2n)/denominator);
+    }
+    let status='hold',title,action;
+    if(!v.volume){
+      title='先记录一个完整周期';action='还没有业务量。先填入同一批任务的人工耗时、实际费用和最终抽检结果。';
+    }else if(v.critical){
+      status='stop';title='先暂停扩量，复查严重缺陷';action='逐件追查 '+v.critical+' 个严重缺陷，补上人工拦截步骤，修复后重新抽检。';
+    }else if(!covered||!enough){
+      title='先补足质量证据';
+      action=(!covered?'按实际占比覆盖各类交付结果。':'')+(!enough?'距最低抽检量还差 '+(v.minimum-v.checked)+' 件。'+(v.minimum>v.volume?'本期总量不足，需扩大观察样本。':'请补检未检查的任务。'):'');
+    }else if(!meetsRate){
+      status='stop';title='合格率未过线，先修问题';action='归类 '+v.failed+' 件不合格样本，修正流程后，用同样口径重新抽检。';
+    }else if(net<=0){
+      title=freed>0?'能省时间，暂未省下现金':'暂未形成净节省';
+      action='核对可以停付的合同和账单。当前'+(net<0?'每月多花 '+money(-net):'月现金收支持平')+'，释放工时不能抵扣现金支出。';
+    }else if(horizonNet<0){
+      title='现金有结余，回收期超出目标';action='若其他条件不变，每月还需减少 '+money(required-cancelled)+' 支出，才能在 '+v.horizon+' 个月内回收。';
+    }else if(freed<=0){
+      title='现金有结余，人工负担未下降';action='分开记录复核、返工、兜底和维护工时，先检查耗时最高的环节。';
+    }else if(fragile){
+      title='抽检刚过线，建议再测一轮';action='同样的样本里再多 1 件不合格就会低于底线，请用一批独立样本重复验证。';
+    }else if(stressed*v.horizon<initial||stressed<=0){
+      title='本月达标，现金结果对成本敏感';action='复核停付金额和调用单价。按压力情景，当前回收目标或正现金结余无法维持。';
+    }else{
+      status='pass';title='本轮达标，可进入扩量验证';action='下一批保留对照组，复测实际停付金额、人工兜底和终检结果，再决定是否继续。';
+    }
+    return {status,title,action,before,cancelled,initial,added,after,net,required,horizonNet,stressed,manual,detail,newTime,
+      freed,passed,full,covered,enough,meetsRate,fragile,qualityOK,expected,unit};
+  }
+  const schema='pilot-ledger/v1';
+  function decode(text){
+    let p;
+    try{p=JSON.parse(text);}catch{throw Error('文件不是有效的 JSON。');}
+    if(!p||p.schema!==schema||Object.keys(p).sort().join()!=='name,sample,schema,values'||
+       typeof p.name!=='string'||p.name.length>60||/[\x00-\x1f]/.test(p.name)||
+       ![null,'support','content'].includes(p.sample)||!p.values||typeof p.values!=='object'||
+       Object.keys(p.values).sort().join()!==Object.keys(fields).sort().join()||
+       Object.entries(p.values).some(([key,v])=>typeof v!==(key==='balanced'?'boolean':'number'))){
+      throw Error('方案版本或字段不匹配，请打开由此工具保存的 JSON 方案。');
+    }
+    const {values,errors}=parse(p.values);
+    if(Object.keys(errors).length)throw Error(Object.values(errors)[0]);
+    return {name:p.name,sample:p.sample,values};
+  }
+  const encode=p=>JSON.stringify({schema,name:p.name,sample:p.sample,values:p.values},null,2);
+  const estimate=n=>n===null?'无法估算':n>0&&n<0.1?'不足 0.1 件':n.toFixed(1)+' 件';
+  return {presets,fields,tabs,parse,assess,decode,encode,money,hours,rate,payback,estimate};
+})();
+</script>
+<script id="ledger-ui">
+'use strict';
+function reportFor(plan){
+  const {assess,money,hours,rate,payback,estimate}=Ledger;
+  const v=plan.values,r=assess(v);
+  // Only calculated numbers, booleans and fixed labels enter this template.
+  function group(title,rows){
+    return '<section><h2>'+title+'</h2>'+rows.map(([a,b])=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'</section>';
+  }
+  const cash=group('01　现金收支',[
+    ['原月支出',money(r.before)],['核实可停付',money(r.cancelled)],
+    ['固定 / 调用 / 其他', [v.platform,v.usage,v.other].map(x=>money(Math.round(x*100))).join(' / ')],
+    ['新增费用合计',money(r.added)],['试点后月支出',money(r.after)],
+    ['一次投入',money(r.initial)],['回收期 / 目标',payback(r.initial,r.net)+' / '+v.horizon+' 个月'],
+    ['目标期累计净额',money(r.horizonNet,true)]
+  ]);
+  const time=group('02　人工投入',[
+    ['当月处理',v.volume+' 件'],['原人工合计',hours(r.manual)],['逐件操作复核',hours(r.detail[0])],
+    ['返工 '+v.rework+' 件',hours(r.detail[1])],['兜底 '+v.fallback+' 件',hours(r.detail[2])],
+    ['额外维护',hours(r.detail[3])],['试点后人工',hours(r.newTime)],['释放工时',hours(r.freed)]
+  ]);
+  const quality=group('03　交付质量',[
+    ['抽检 / 最低',v.checked+' / '+v.minimum+' 件'],['不合格 / 严重',v.failed+' / '+v.critical+' 件'],
+    ['样本覆盖',r.full?'全检':r.covered?'自行确认':'未确认'],['合格率底线',v.threshold+'%'],
+    ['质量门槛',r.qualityOK?'通过':'未通过'],['合格件数估计',estimate(r.expected)],
+    ['每合格件现金成本',money(r.unit)],['抽检合格率',rate(r.passed,v.checked)]
+  ]);
+  const stress=group('04　验证边界',[
+    ['目标月停付额至少',money(r.required)],['压力情景月净额',money(r.stressed,true)],
+    ['压力回收期',payback(r.initial,r.stressed)],['证据完整度',r.covered&&r.enough?'样本满足设置':'需补充验证']
+  ]);
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'+
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\';base-uri \'none\';form-action \'none\'">'+
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 试点复盘 · Pilot Ledger</title><style>'+
+    'body{font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#15253a;margin:30px auto;max-width:820px;padding:0 4%;font-variant-numeric:tabular-nums}'+
+    'header,.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}header{border-bottom:3px solid #15253a;padding:0 0 12px;font-weight:700}h1{margin:17px 0 5px;font-size:24px}p{margin:5px 0}'+
+    '.hero{border-left:4px solid #087457;padding-left:17px;margin:17px 0}.hero strong{font-size:25px;color:#087457}main{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px}'+
+    'h2{font-size:16px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #334a5f}.line{border-bottom:1px solid #e2e7eb;padding:4px 0}b{text-align:right;overflow-wrap:anywhere}span{color:#505f70}'+
+    'footer{margin-top:16px;color:#4b5b70;font-size:12px;border-top:2px solid #15253a;padding-top:8px}.demo{color:#a5361c;font-weight:650}'+
+    '@media screen and (max-width:650px){main{display:block}section{margin-top:18px}body{font-size:13px}}'+
+    '@page{size:A4;margin:14mm}@media print{body{font-size:9pt;padding:0;margin:0}h1{font-size:16pt}.line{padding:3px 0}main{gap:12px 20px}section{break-inside:avoid}footer{font-size:8.5pt}}'+
+    '</style></head><body><header>Reach Studio　/　Pilot Ledger<span>AI 试点复盘 · 30 天</span></header>'+
+    (plan.sample?'<p class="demo">虚构样例及其试算，不代表真实经营结果。</p>':'<p>自行填报数据，未经独立核验。</p>')+
+    '<h1>'+r.title+'</h1><p>'+r.action+'</p><div class="hero">月现金净节省　<strong>'+money(r.net,true)+'</strong><br>释放工时 '+hours(r.freed)+'　·　终检合格率 '+rate(r.passed,v.checked)+'</div>'+
+    '<main>'+cash+time+quality+stress+'</main><footer><p>月净节省 = 已核实可停付 − 新增月费。累计净额按当前净节省连续 '+v.horizon+' 个月，扣除一次投入。回收期向上取到 0.1 个月。</p>'+
+    '<p>每合格件现金成本 = 试点后月支出 ÷（处理量 × 合格率）。不含一次投入摊销和内部人工成本。工时已扣复核、返工、兜底和维护，未折算为现金。</p>'+
+    '<p>抽样需覆盖实际任务构成，严重缺陷须为零。压力情景仅兑现 80% 可停付额、调用费增加 25%，其余条件不变。以上仅供复盘。</p>'+
+    '<p>已移除方案名，金额和业务量仍可见。外发前请确认范围。</p></footer></body></html>';
+}
+function start(){
+  const $=id=>document.getElementById(id);
+  const set=(id,text)=>{$(id).textContent=text;};
+  const node=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
+  const {presets,fields,tabs,parse,assess,money,hours,rate,payback,estimate}=Ledger;
+  const inputs={},cards=[],labels={},messages={};
+  let initial=null,mode='support',active=0,dirty=false,valid=null,generation=0;
+  const clear=()=>{$('status').hidden=true;};
+  function notify(text,error=false){
+    $('status').hidden=false;$('status').className=error?'err':'';set('status',text);
+  }
+  function current(){
+    const raw={};
+    for(const [key,input] of Object.entries(inputs))raw[key]=key==='balanced'?input.checked:input.value;
+    return parse(raw);
+  }
+  function change(){
+    generation++;
+    dirty=true;clear();update();
+  }
+  for(let i=0;i<tabs.length;i++){
+    const group=node('div','fields');
+    $('forms').append(group);cards.push(group);
+  }
+  for(const [key,[index,label,unit,help,,places]] of Object.entries(fields)){
+    const box=node('div','field'),title=node('label','field-title',label),field=node('input'),message=node('small','',help);
+    field.id='param-'+key;title.htmlFor=field.id;
+    message.id='help-'+key;field.setAttribute('aria-describedby',message.id);
+    field.autocomplete='off';field.spellcheck=false;
+    if(key==='balanced'){
+      box.className='field check';field.type='checkbox';field.onchange=change;
+      title.textContent='';title.append(field,label);box.append(title);
+    }else{
+      field.type='text';field.inputMode=places?'decimal':'numeric';field.maxLength=15;field.oninput=change;
+      const holder=node('div','number');holder.append(field,node('span','',unit));
+      box.append(title,holder);
+    }
+    box.append(message);cards[index].append(box);inputs[key]=field;messages[key]=message;labels[key]=box;
+  }
+  function metric(id,text,tone=''){
+    set(id,text);$(id).className=tone;
+  }
+  function drawDetails(v,r){
+    const root=$('details');
+    function line(label,text,total=false){
+      const row=node('div','line split'+(total?' total':''));
+      row.append(node('span','',label),node('strong','',text));root.append(row);
+    }
+    function bar(label,text,value,max,green){
+      const legend=node('div','barlabel split'),track=node('div','track'),fill=node('span',green?'emerald':'');
+      legend.append(node('span','',label),node('strong','',text));
+      fill.style.width=(max?Math.min(100,value*100/max):0)+'%';
+      track.append(fill);root.append(legend,track);
+    }
+    if(active===0){
+      const scale=Math.max(r.before,r.after);
+      bar('原有月支出',money(r.before),r.before,scale,false);
+      bar('试点后月支出',money(r.after),r.after,scale,true);
+      line('实际可取消',money(r.cancelled));line('新增月费合计',money(r.added));
+      line('月现金净节省',money(r.net,true),true);
+      line(v.horizon+' 个月累计净额（扣一次投入）',money(r.horizonNet,true));
+      line('达回收目标，月停付额至少',money(r.required));
+      set('stress-title','压力测试 · 成本变化');
+      set('stress','如果停付额只兑现 80%，调用费再涨 25%，月现金净节省为 '+money(r.stressed,true)+'，'+
+        (r.initial?'回收期为 '+payback(r.initial,r.stressed)+'。':'无一次性投入。'));
+      set('rule','月支出不含一次性投入。按本月表现不变试算，不代表已兑现或未来业绩。');
+    }else if(active===1){
+      const scale=Math.max(r.manual,r.newTime);
+      bar('原人工投入',hours(r.manual),r.manual,scale,false);
+      bar('试点后人工投入',hours(r.newTime),r.newTime,scale,true);
+      ['逐件操作和复核','返工追加','人工兜底追加','每月维护'].forEach((key,i)=>line(key,hours(r.detail[i])));
+      line('本月释放',hours(r.freed),true);
+      set('stress-title','最值得核对的工时');
+      const max=Math.max(...r.detail),label=['操作与复核','返工','兜底','维护'][r.detail.indexOf(max)];
+      set('stress',max?label+'占当前人工投入的 '+Math.round(max*100/r.newTime)+'%。请抽几件真实任务计时，核对平均耗时。':'当前没有记录操作、复核或维护时间，请核实是否漏填。');
+      set('rule','同一件任务不能同时计入返工和兜底。释放工时仅计为可用时间，不直接视作省下工资。');
+    }else{
+      bar('抽检进度',v.checked+' / '+v.minimum+' 件',v.checked,v.minimum,false);
+      bar('样本合格率',rate(r.passed,v.checked),r.passed,v.checked,true);
+      line('样本覆盖',r.full?'已全检':r.covered?'自行确认':'未确认');
+      line('严重缺陷',v.critical+' 件');
+      line('质量门槛',r.qualityOK?'通过':'未通过',true);
+      line('本月合格件数估计',estimate(r.expected));
+      line('每合格件现金成本',money(r.unit));
+      set('stress-title','抽检结果有多稳？');
+      set('stress',r.full?'本月已全检，请在下一周期复核同类缺陷是否再次出现。':
+        !r.covered?'抽样不足或无代表性时，不推算月合格件数和每件成本。':
+        !r.enough?'已确认覆盖，但未达到约定抽检量。成本是暂估值。':
+        r.passed?'若同一批样本再多 1 件不合格，合格率将降至 '+rate(r.passed-1,v.checked)+'。'+(r.fragile?'届时将低于设定底线。':''):'样本没有合格件，无法计算单位现金成本。');
+      set('rule','每合格件成本只包含经常性现金支出。抽检不能保证全部任务都合格。');
+    }
+  }
+  function update(){
+    const {values:v,errors}=current(),issues=Object.keys(errors);
+    cards.forEach((panel,i)=>{
+      panel.hidden=i!==active;
+      const b=$('tabs').children[i];b.setAttribute('aria-pressed',String(i===active));
+      b.className=issues.some(key=>fields[key][0]===i)?'problem':'';
+    });
+    for(const [key,spec] of Object.entries(fields)){
+      labels[key].className='field'+(key==='balanced'?' check':'')+(errors[key]?' invalid':'');
+      inputs[key].setAttribute('aria-invalid',String(Boolean(errors[key])));
+      messages[key].textContent=errors[key]||spec[3];
+    }
+    set('detail-title',['现金变化','时间花在哪里','质量与单位成本'][active]);
+    set('detail-index','0'+(active+1)+' / 03');
+    set('intro',['请填 30 天内可核实的金额。一次性投入单列，不要重复算进月费。',
+      '所有 AI 任务先计逐件操作时间，再分别追加返工或兜底耗时。',
+      '以最终交付为准。优先检查严重问题，再比较抽检量和合格率。'][active]);
+    set('next',tabs[(active+1)%3]+' →');
+    $('details').replaceChildren();
+    $('observation').hidden=Boolean(issues.length);
+    $('save').disabled=$('report').disabled=Boolean(issues.length);
+    if(issues.length){
+      valid=null;
+      $('result').className='result stop';
+      $('mark').setAttribute('d','M12 5v9m0 4v1');
+      set('headline','请先校正 '+issues.length+' 项参数');
+      set('action',tabs[fields[issues[0]][0]]+' · '+errors[issues[0]]);
+      for(const id of ['net','pay','hours','rate','unit'])metric(id,'—');
+      for(const id of ['goal','quality','volume','rule'])set(id,'');
+      for(const key of issues){
+        const b=node('button','bare validation',tabs[fields[key][0]]+' · '+fields[key][1]+' →');
+        b.onclick=()=>{activate(fields[key][0]);inputs[key].focus();};
+        $('details').append(b,node('p','note',errors[key]));
+      }
+      return;
+    }
+    valid={name:$('name').value,sample:initial.sample,values:v};
+    const r=assess(v);
+    $('result').className='result '+r.status;
+    $('mark').setAttribute('d',r.status==='pass'?'m5 12 4 4 10-10':'M12 5v9m0 4v1');
+    set('headline',r.title);set('action',r.action);
+    const tone=n=>n<0?'bad':n>0?'good':'';
+    metric('net',money(r.net,true),tone(r.net));metric('pay',payback(r.initial,r.net),r.horizonNet<0?'warn':'');
+    metric('hours',hours(r.freed),tone(r.freed));metric('rate',rate(r.passed,v.checked),r.qualityOK?'good':'warn');
+    metric('unit',money(r.unit));set('goal','目标 '+v.horizon+' 个月内');
+    set('quality','底线 '+v.threshold+'% · '+(r.qualityOK?'质量通过':'未过门槛'));
+    set('volume',r.unit===null?'合格件数暂不可核算':(r.full?'全检':'抽样估计')+' · '+estimate(r.expected));
+    drawDetails(v,r);
+  }
+  function activate(i){active=i;update();}
+  for(const button of $('tabs').children)button.onclick=()=>activate(Number(button.dataset.tab));
+  for(const button of $('metrics').children)button.onclick=()=>{
+    activate(Number(button.dataset.tab));$('edit').scrollIntoView({block:'start'});
+  };
+  $('next').onclick=()=>activate((active+1)%3);
+  function load(data,key){
+    generation++;clear();initial=data;mode=key;dirty=false;active=0;
+    $('preset').value=key;$('name').value=data.name;
+    for(const [k,input] of Object.entries(inputs)){
+      if(k==='balanced')input.checked=data.values[k];else input.value=String(data.values[k]);
+    }
+    document.body.className=data.sample?'demo':'';
+    set('badge',data.sample?'虚构样例 · 仅供试算':'自行填报 · 未核实');
+    update();
+  }
+  const confirmReplace=()=>!dirty||window.confirm('当前修改会被替换。如需保留，请先取消并保存方案。继续吗？');
+  $('name').oninput=change;
+  $('preset').onchange=()=>{
+    const key=$('preset').value;
+    if(!Object.hasOwn(presets,key)||!confirmReplace()){$('preset').value=mode;return;}
+    load(presets[key],key);
+  };
+  $('reset').onclick=()=>{if(confirmReplace())load(initial,mode);};
+  $('open').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];$('file').value='';if(!file)return;
+    const task=++generation;
+    try{
+      if(file.size>65536)throw Error('文件超过 64 KiB，请选择本工具生成的 JSON。');
+      const bytes=await file.arrayBuffer();
+      if(task!==generation)return;
+      const data=Ledger.decode(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      if(!confirmReplace())return;
+      load(data,'import');notify('已恢复方案，仍可切换分组继续试算。');
+    }catch(error){
+      if(task===generation)notify('未替换当前方案。'+error.message,true);
+    }
+  };
+  function save(report){
+    if(!valid)return;
+    const body=report?reportFor(valid):Ledger.encode(valid);
+    const prefix=valid.sample?'虚构样例-':'';
+    const filename=prefix+'Pilot-Ledger-'+(report?'报告.html':'方案.json');
+    const a=node('a');
+    a.href=URL.createObjectURL(new Blob([body],{type:report?'text/html;charset=utf-8':'application/json'}));
+    a.download=filename;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    notify('已请求下载 '+filename+'。'+(report?'打开后可用浏览器打印或另存为 PDF。报告仍含金额和业务量。':'请确认文件已保存，方案内含名称与全部参数。'));
+  }
+  $('save').onclick=()=>save(false);$('report').onclick=()=>save(true);
+  load(presets.support,'support');
+}
+start();
+</script></body></html>
