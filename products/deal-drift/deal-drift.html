@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Deal Drift · 销售周会 | Reach Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d3f;background:#f2f5f7;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{margin:auto;width:min(1200px,94%)}header{background:#0c2130;color:white}header>div,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header>div{min-height:60px;padding:10px 0}header strong{font-size:18px}header b{color:#8fe9c7}header span{color:#b1ced9;font-size:13px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,35px);line-height:1.32;letter-spacing:-1px}h2,summary{font-size:17px;font-weight:680}summary{cursor:pointer}
+small,.sub,label{color:#526b7d;font-size:13px}.sub{margin-top:6px}button,input,textarea,select{font:inherit;min-width:0;color:#143246;border:1px solid #cdd8e0;border-radius:8px;padding:8px 11px;background:white}button{cursor:pointer;font-weight:610;font-size:14px}button:hover,select:hover{border-color:#007f68}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:#006c59;color:white;border-color:#006c59}button:focus-visible,summary:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #6baee9;outline-offset:2px}
+.head{margin:24px 0 18px}.actions,.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box,details,.stat{border:1px solid #dce5eb;border-radius:14px;background:#fff;min-width:0;padding:20px}details,.box,.stats{margin:14px 0}details[open] summary{margin-bottom:14px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.pair h2{font-size:15px}textarea{margin-top:8px;width:100%;resize:vertical;white-space:pre;height:163px;font:14px/1.6 monospace}
+#notice{background:#fff2df;color:#853e0c;border-left:3px solid #c67225;padding:10px 13px;margin-top:12px}#range{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}#range input{margin:0 0 0 6px;font-size:15px}#range .tag,.tag{display:inline-block;border-radius:6px;padding:3px 8px;font-size:12px;color:#06695c;background:#dcf5ec}
+.stats{display:grid;gap:11px;grid-template-columns:repeat(4,minmax(0,1fr))}.stat strong{display:block;font-size:clamp(21px,2.44vw,31px);margin:4px 0;letter-spacing:-.7px;overflow-wrap:anywhere}.stat:last-child{background:#102e40;color:#fff}.stat:last-child small{color:#c6dae2}.stat:last-child strong{color:#a4efd6}
+#note{padding:12px 15px;background:#edf7f4;border-radius:8px;margin:13px 0 16px;border-left:3px solid #15947e}
+#eq{font-weight:640;overflow-wrap:anywhere}#chart{display:grid;gap:6px}.move{display:grid;align-items:center;grid-template-columns:134px minmax(120px,1fr) 160px;gap:12px;text-align:left;border:1px solid transparent;padding:6px;background:#f6f9fb;width:100%;font-weight:530}
+.move b{text-align:right;overflow-wrap:anywhere}.move small{margin-left:6px}.track{position:relative;height:24px}.track:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#a2b8c4}.track i{display:block;height:14px;position:absolute;top:5px;background:#098672;border-radius:1px 4px 4px 1px;left:50%}.track i.neg{background:#788ba2;left:auto;right:50%;border-radius:4px 1px 1px 4px}.track i.uncertain{background:#c57924}
+.warn{color:#a14f13}.gain{color:#047962}.loss{color:#354f6d}.filters{margin:15px 0 8px}.filters input{max-width:200px}.filters select{max-width:225px}.filters label{white-space:nowrap}.filters input[type=checkbox]{accent-color:#017766}
+.scroll{overflow:auto;margin-top:12px}table{border-collapse:collapse;min-width:980px;width:100%;font-size:14px;text-align:left}td,th{padding:11px 9px;vertical-align:top;border-bottom:1px solid #e1e9ee;overflow-wrap:anywhere;max-width:205px}td small{display:block}td:nth-child(3),td:nth-child(4),td:nth-child(5){white-space:nowrap;min-width:121px}td:nth-child(6){min-width:155px}td:first-child{min-width:116px}th{font-weight:600;background:#f3f7fa;color:#4a6376;white-space:nowrap}tbody tr:hover{background:#f5faf9}
+li{padding:4px 0}footer{font-size:13px;color:#587083;margin:18px 0 35px}.bottom{margin-top:14px}.bottom .actions{gap:10px}.barhint{font-size:13px;color:#526b7d}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.stat{padding:14px}.move{grid-template-columns:121px minmax(70px,1fr) 125px;gap:5px}}
+@media(max-width:570px){.box,details{padding:14px}.move{grid-template-columns:1fr 1fr;row-gap:1px}.move .track{grid-column:1/3;grid-row:2;height:18px}.track i{height:9px}.stat{padding:11px}.stats{gap:7px}.stat strong{font-size:19px}header>div{gap:2px}.head{margin:17px 0 10px}.actions button{font-size:13px}.filters select,.filters input{max-width:100%;width:100%}.filters input[type=checkbox]{width:auto}input,select{font-size:16px}.bottom .actions{align-items:flex-start}}
+</style></head>
+<body>
+<header><div><strong><b>◩</b>　Reach Studio　<span>/　Deal Drift</span></strong><span>本地计算　·　关页清空</span></div></header>
+<main>
+<div class="row head"><div><h1>销售周会 · 商机变动</h1><p class="sub">对比两次 CRM 导出，逐笔解释预计签约池的变化。</p></div><div class="actions"><button id="import">导入两张表</button><button id="report" class="primary">导出全量简报 ↓</button></div></div>
+<details id="source"><summary>商机快照　<span class="tag" id="mode"></span></summary>
+<p class="sub">两张表的导出范围要一致。请保留赢单、输单及跨期商机，不要只导出当月进行中的记录。字段顺序可调，日期按 YYYY-MM-DD，金额为同一币种的元。</p>
+<p class="sub">支持 UTF-8 CSV 或从 Excel 粘贴含表头的七列，阶段统一为「进行中」「赢单」「输单」。空白负责人和下步动作将被标记。每张表最多 5,000 行。</p>
+<div class="pair">
+<div><div class="row"><h2>01　上期快照</h2><div class="actions"><button id="choose0">打开 CSV</button><button id="sample0">示例 ↓</button></div></div>
+<input id="file0" hidden type="file" accept=".csv,.tsv,.txt"><textarea id="data0" aria-label="上期快照" autocomplete="off" spellcheck="false" wrap="off"></textarea></div>
+<div><div class="row"><h2>02　本期快照</h2><div class="actions"><button id="choose1">打开 CSV</button><button id="sample1">示例 ↓</button></div></div>
+<input id="file1" hidden type="file" accept=".csv,.tsv,.txt"><textarea id="data1" aria-label="本期快照" autocomplete="off" spellcheck="false" wrap="off"></textarea></div>
+</div>
+<div class="row"><div class="actions"><button class="primary" id="apply">核对两期</button><button id="clear">新建空白</button><button id="reset">恢复虚构示例</button></div><span class="sub" id="hint">应用后请核对预计签约区间。</span></div>
+</details>
+<div id="range"><label>预计签约日从<input type="date" id="from"></label><label>到<input type="date" id="to"></label><span class="tag" id="period"></span></div>
+<div id="notice" role="alert" hidden></div>
+<div id="output">
+<div id="stats" class="stats"></div>
+<section class="box">
+<div class="row"><h2>金额如何变化？</h2><span class="sub">上期 ＋ 流入及上调 − 流出及下调 ＝ 本期</span></div>
+<div id="eq"></div><p id="note"></p>
+<div class="row"><span class="barhint">← 离开签约池或金额下调</span><span class="barhint">进入签约池或金额上调 →</span></div>
+<div id="chart"></div>
+<p class="sub" id="excluded"></p>
+</section>
+<section class="box" id="review">
+<div class="row"><h2>找出需要跟进的商机</h2><button id="export">导出筛选明细 CSV ↓</button></div>
+<div class="filters"><select id="group" aria-label="变化类型"></select><select id="owner" aria-label="负责人"></select><input id="search" aria-label="搜索商机编号或客户" placeholder="搜索编号或客户" autocomplete="off"><label><input type="checkbox" id="issues"> 仅看核对项</label><button id="all">重置筛选</button></div>
+<div id="count" class="sub" aria-live="polite"></div>
+<div id="table" class="scroll"></div>
+<div class="row bottom"><small>导出的明细含客户名称，请控制分享范围。</small><div class="actions"><button id="prev">上一页</button><span id="page" class="sub"></span><button id="next">下一页</button></div></div>
+</section>
+</div>
+<details><summary>哪些商机会算进来？</summary><ul>
+<li>仅阶段为「进行中」且预计签约日落在所选区间的商机入池，首尾都算。同一编号在每张表只能出现一次。编号区分大小写，两端空格忽略。</li>
+<li>两期都在池内只算差额。离开池子一律按上期金额扣除，下一张表找不到就列为「去向不明」。赢单的转出金额不能用作实际成交额。</li>
+<li>新进入池内按本期金额增加。前表缺此编号标「新出现」，之前已赢或已输标「重新打开」，其余为日期「移入」。两次均在池外的记录不会参与拆解。</li>
+<li>两个时点看不到中间过程。转成赢单或输单的商机请另查合同和关闭日期。若两次导出范围不同、编号被改写或有商机合并，请先人工核查。</li>
+<li>明细的负责人按本期记录，去向不明时用上期。核对项含负责人缺失或变化、在谈商机缺下步动作、客户改名和本期缺记录。导出简报只含汇总金额和笔数，仍可能敏感。</li></ul></details>
+<footer>Reach Studio　·　Deal Drift　/　CSV 使用 Papa Parse 5.5.3（MIT），许可附在源代码中。示例均为虚构。</footer></main>
+<script>
+/*
+The MIT License (MIT)
+
+Copyright (c) 2015 Matthew Holt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+/* @license
+Papa Parse
+v5.5.3
+https://github.com/mholt/PapaParse
+License: MIT
+*/
+((e,t)=>{"function"==typeof define&&define.amd?define([],t):"object"==typeof module&&"undefined"!=typeof exports?module.exports=t():e.Papa=t()})(this,function r(){var n="undefined"!=typeof self?self:"undefined"!=typeof window?window:void 0!==n?n:{};var d,s=!n.document&&!!n.postMessage,a=n.IS_PAPA_WORKER||!1,o={},h=0,v={};function u(e){this._handle=null,this._finished=!1,this._completed=!1,this._halted=!1,this._input=null,this._baseIndex=0,this._partialLine="",this._rowCount=0,this._start=0,this._nextChunk=null,this.isFirstChunk=!0,this._completeResults={data:[],errors:[],meta:{}},function(e){var t=b(e);t.chunkSize=parseInt(t.chunkSize),e.step||e.chunk||(t.chunkSize=null);this._handle=new i(t),(this._handle.streamer=this)._config=t}.call(this,e),this.parseChunk=function(t,e){var i=parseInt(this._config.skipFirstNLines)||0;if(this.isFirstChunk&&0<i){let e=this._config.newline;e||(r=this._config.quoteChar||'"',e=this._handle.guessLineEndings(t,r)),t=[...t.split(e).slice(i)].join(e)}this.isFirstChunk&&U(this._config.beforeFirstChunk)&&void 0!==(r=this._config.beforeFirstChunk(t))&&(t=r),this.isFirstChunk=!1,this._halted=!1;var i=this._partialLine+t,r=(this._partialLine="",this._handle.parse(i,this._baseIndex,!this._finished));if(!this._handle.paused()&&!this._handle.aborted()){t=r.meta.cursor,i=(this._finished||(this._partialLine=i.substring(t-this._baseIndex),this._baseIndex=t),r&&r.data&&(this._rowCount+=r.data.length),this._finished||this._config.preview&&this._rowCount>=this._config.preview);if(a)n.postMessage({results:r,workerId:v.WORKER_ID,finished:i});else if(U(this._config.chunk)&&!e){if(this._config.chunk(r,this._handle),this._handle.paused()||this._handle.aborted())return void(this._halted=!0);this._completeResults=r=void 0}return this._config.step||this._config.chunk||(this._completeResults.data=this._completeResults.data.concat(r.data),this._completeResults.errors=this._completeResults.errors.concat(r.errors),this._completeResults.meta=r.meta),this._completed||!i||!U(this._config.complete)||r&&r.meta.aborted||(this._config.complete(this._completeResults,this._input),this._completed=!0),i||r&&r.meta.paused||this._nextChunk(),r}this._halted=!0},this._sendError=function(e){U(this._config.error)?this._config.error(e):a&&this._config.error&&n.postMessage({workerId:v.WORKER_ID,error:e,finished:!1})}}function f(e){var r;(e=e||{}).chunkSize||(e.chunkSize=v.RemoteChunkSize),u.call(this,e),this._nextChunk=s?function(){this._readChunk(),this._chunkLoaded()}:function(){this._readChunk()},this.stream=function(e){this._input=e,this._nextChunk()},this._readChunk=function(){if(this._finished)this._chunkLoaded();else{if(r=new XMLHttpRequest,this._config.withCredentials&&(r.withCredentials=this._config.withCredentials),s||(r.onload=y(this._chunkLoaded,this),r.onerror=y(this._chunkError,this)),r.open(this._config.downloadRequestBody?"POST":"GET",this._input,!s),this._config.downloadRequestHeaders){var e,t=this._config.downloadRequestHeaders;for(e in t)r.setRequestHeader(e,t[e])}var i;this._config.chunkSize&&(i=this._start+this._config.chunkSize-1,r.setRequestHeader("Range","bytes="+this._start+"-"+i));try{r.send(this._config.downloadRequestBody)}catch(e){this._chunkError(e.message)}s&&0===r.status&&this._chunkError()}},this._chunkLoaded=function(){4===r.readyState&&(r.status<200||400<=r.status?this._chunkError():(this._start+=this._config.chunkSize||r.responseText.length,this._finished=!this._config.chunkSize||this._start>=(e=>null!==(e=e.getResponseHeader("Content-Range"))?parseInt(e.substring(e.lastIndexOf("/")+1)):-1)(r),this.parseChunk(r.responseText)))},this._chunkError=function(e){e=r.statusText||e;this._sendError(new Error(e))}}function l(e){(e=e||{}).chunkSize||(e.chunkSize=v.LocalChunkSize),u.call(this,e);var i,r,n="undefined"!=typeof FileReader;this.stream=function(e){this._input=e,r=e.slice||e.webkitSlice||e.mozSlice,n?((i=new FileReader).onload=y(this._chunkLoaded,this),i.onerror=y(this._chunkError,this)):i=new FileReaderSync,this._nextChunk()},this._nextChunk=function(){this._finished||this._config.preview&&!(this._rowCount<this._config.preview)||this._readChunk()},this._readChunk=function(){var e=this._input,t=(this._config.chunkSize&&(t=Math.min(this._start+this._config.chunkSize,this._input.size),e=r.call(e,this._start,t)),i.readAsText(e,this._config.encoding));n||this._chunkLoaded({target:{result:t}})},this._chunkLoaded=function(e){this._start+=this._config.chunkSize,this._finished=!this._config.chunkSize||this._start>=this._input.size,this.parseChunk(e.target.result)},this._chunkError=function(){this._sendError(i.error)}}function c(e){var i;u.call(this,e=e||{}),this.stream=function(e){return i=e,this._nextChunk()},this._nextChunk=function(){var e,t;if(!this._finished)return e=this._config.chunkSize,i=e?(t=i.substring(0,e),i.substring(e)):(t=i,""),this._finished=!i,this.parseChunk(t)}}function p(e){u.call(this,e=e||{});var t=[],i=!0,r=!1;this.pause=function(){u.prototype.pause.apply(this,arguments),this._input.pause()},this.resume=function(){u.prototype.resume.apply(this,arguments),this._input.resume()},this.stream=function(e){this._input=e,this._input.on("data",this._streamData),this._input.on("end",this._streamEnd),this._input.on("error",this._streamError)},this._checkIsFinished=function(){r&&1===t.length&&(this._finished=!0)},this._nextChunk=function(){this._checkIsFinished(),t.length?this.parseChunk(t.shift()):i=!0},this._streamData=y(function(e){try{t.push("string"==typeof e?e:e.toString(this._config.encoding)),i&&(i=!1,this._checkIsFinished(),this.parseChunk(t.shift()))}catch(e){this._streamError(e)}},this),this._streamError=y(function(e){this._streamCleanUp(),this._sendError(e)},this),this._streamEnd=y(function(){this._streamCleanUp(),r=!0,this._streamData("")},this),this._streamCleanUp=y(function(){this._input.removeListener("data",this._streamData),this._input.removeListener("end",this._streamEnd),this._input.removeListener("error",this._streamError)},this)}function i(m){var n,s,a,t,o=Math.pow(2,53),h=-o,u=/^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/,d=/^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/,i=this,r=0,f=0,l=!1,e=!1,c=[],p={data:[],errors:[],meta:{}};function y(e){return"greedy"===m.skipEmptyLines?""===e.join("").trim():1===e.length&&0===e[0].length}function g(){if(p&&a&&(k("Delimiter","UndetectableDelimiter","Unable to auto-detect delimiting character; defaulted to '"+v.DefaultDelimiter+"'"),a=!1),m.skipEmptyLines&&(p.data=p.data.filter(function(e){return!y(e)})),_()){if(p)if(Array.isArray(p.data[0])){for(var e=0;_()&&e<p.data.length;e++)p.data[e].forEach(t);p.data.splice(0,1)}else p.data.forEach(t);function t(e,t){U(m.transformHeader)&&(e=m.transformHeader(e,t)),c.push(e)}}function i(e,t){for(var i=m.header?{}:[],r=0;r<e.length;r++){var n=r,s=e[r],s=((e,t)=>(e=>(m.dynamicTypingFunction&&void 0===m.dynamicTyping[e]&&(m.dynamicTyping[e]=m.dynamicTypingFunction(e)),!0===(m.dynamicTyping[e]||m.dynamicTyping)))(e)?"true"===t||"TRUE"===t||"false"!==t&&"FALSE"!==t&&((e=>{if(u.test(e)){e=parseFloat(e);if(h<e&&e<o)return 1}})(t)?parseFloat(t):d.test(t)?new Date(t):""===t?null:t):t)(n=m.header?r>=c.length?"__parsed_extra":c[r]:n,s=m.transform?m.transform(s,n):s);"__parsed_extra"===n?(i[n]=i[n]||[],i[n].push(s)):i[n]=s}return m.header&&(r>c.length?k("FieldMismatch","TooManyFields","Too many fields: expected "+c.length+" fields but parsed "+r,f+t):r<c.length&&k("FieldMismatch","TooFewFields","Too few fields: expected "+c.length+" fields but parsed "+r,f+t)),i}var r;p&&(m.header||m.dynamicTyping||m.transform)&&(r=1,!p.data.length||Array.isArray(p.data[0])?(p.data=p.data.map(i),r=p.data.length):p.data=i(p.data,0),m.header&&p.meta&&(p.meta.fields=c),f+=r)}function _(){return m.header&&0===c.length}function k(e,t,i,r){e={type:e,code:t,message:i};void 0!==r&&(e.row=r),p.errors.push(e)}U(m.step)&&(t=m.step,m.step=function(e){p=e,_()?g():(g(),0!==p.data.length&&(r+=e.data.length,m.preview&&r>m.preview?s.abort():(p.data=p.data[0],t(p,i))))}),this.parse=function(e,t,i){var r=m.quoteChar||'"',r=(m.newline||(m.newline=this.guessLineEndings(e,r)),a=!1,m.delimiter?U(m.delimiter)&&(m.delimiter=m.delimiter(e),p.meta.delimiter=m.delimiter):((r=((e,t,i,r,n)=>{var s,a,o,h;n=n||[",","\t","|",";",v.RECORD_SEP,v.UNIT_SEP];for(var u=0;u<n.length;u++){for(var d,f=n[u],l=0,c=0,p=0,g=(o=void 0,new E({comments:r,delimiter:f,newline:t,preview:10}).parse(e)),_=0;_<g.data.length;_++)i&&y(g.data[_])?p++:(d=g.data[_].length,c+=d,void 0===o?o=d:0<d&&(l+=Math.abs(d-o),o=d));0<g.data.length&&(c/=g.data.length-p),(void 0===a||l<=a)&&(void 0===h||h<c)&&1.99<c&&(a=l,s=f,h=c)}return{successful:!!(m.delimiter=s),bestDelimiter:s}})(e,m.newline,m.skipEmptyLines,m.comments,m.delimitersToGuess)).successful?m.delimiter=r.bestDelimiter:(a=!0,m.delimiter=v.DefaultDelimiter),p.meta.delimiter=m.delimiter),b(m));return m.preview&&m.header&&r.preview++,n=e,s=new E(r),p=s.parse(n,t,i),g(),l?{meta:{paused:!0}}:p||{meta:{paused:!1}}},this.paused=function(){return l},this.pause=function(){l=!0,s.abort(),n=U(m.chunk)?"":n.substring(s.getCharIndex())},this.resume=function(){i.streamer._halted?(l=!1,i.streamer.parseChunk(n,!0)):setTimeout(i.resume,3)},this.aborted=function(){return e},this.abort=function(){e=!0,s.abort(),p.meta.aborted=!0,U(m.complete)&&m.complete(p),n=""},this.guessLineEndings=function(e,t){e=e.substring(0,1048576);var t=new RegExp(P(t)+"([^]*?)"+P(t),"gm"),i=(e=e.replace(t,"")).split("\r"),t=e.split("\n"),e=1<t.length&&t[0].length<i[0].length;if(1===i.length||e)return"\n";for(var r=0,n=0;n<i.length;n++)"\n"===i[n][0]&&r++;return r>=i.length/2?"\r\n":"\r"}}function P(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function E(C){var S=(C=C||{}).delimiter,O=C.newline,x=C.comments,I=C.step,A=C.preview,T=C.fastMode,D=null,L=!1,F=null==C.quoteChar?'"':C.quoteChar,j=F;if(void 0!==C.escapeChar&&(j=C.escapeChar),("string"!=typeof S||-1<v.BAD_DELIMITERS.indexOf(S))&&(S=","),x===S)throw new Error("Comment character same as delimiter");!0===x?x="#":("string"!=typeof x||-1<v.BAD_DELIMITERS.indexOf(x))&&(x=!1),"\n"!==O&&"\r"!==O&&"\r\n"!==O&&(O="\n");var z=0,M=!1;this.parse=function(i,t,r){if("string"!=typeof i)throw new Error("Input must be a string");var n=i.length,e=S.length,s=O.length,a=x.length,o=U(I),h=[],u=[],d=[],f=z=0;if(!i)return w();if(T||!1!==T&&-1===i.indexOf(F)){for(var l=i.split(O),c=0;c<l.length;c++){if(d=l[c],z+=d.length,c!==l.length-1)z+=O.length;else if(r)return w();if(!x||d.substring(0,a)!==x){if(o){if(h=[],k(d.split(S)),R(),M)return w()}else k(d.split(S));if(A&&A<=c)return h=h.slice(0,A),w(!0)}}return w()}for(var p=i.indexOf(S,z),g=i.indexOf(O,z),_=new RegExp(P(j)+P(F),"g"),m=i.indexOf(F,z);;)if(i[z]===F)for(m=z,z++;;){if(-1===(m=i.indexOf(F,m+1)))return r||u.push({type:"Quotes",code:"MissingQuotes",message:"Quoted field unterminated",row:h.length,index:z}),E();if(m===n-1)return E(i.substring(z,m).replace(_,F));if(F===j&&i[m+1]===j)m++;else if(F===j||0===m||i[m-1]!==j){-1!==p&&p<m+1&&(p=i.indexOf(S,m+1));var y=v(-1===(g=-1!==g&&g<m+1?i.indexOf(O,m+1):g)?p:Math.min(p,g));if(i.substr(m+1+y,e)===S){d.push(i.substring(z,m).replace(_,F)),i[z=m+1+y+e]!==F&&(m=i.indexOf(F,z)),p=i.indexOf(S,z),g=i.indexOf(O,z);break}y=v(g);if(i.substring(m+1+y,m+1+y+s)===O){if(d.push(i.substring(z,m).replace(_,F)),b(m+1+y+s),p=i.indexOf(S,z),m=i.indexOf(F,z),o&&(R(),M))return w();if(A&&h.length>=A)return w(!0);break}u.push({type:"Quotes",code:"InvalidQuotes",message:"Trailing quote on quoted field is malformed",row:h.length,index:z}),m++}}else if(x&&0===d.length&&i.substring(z,z+a)===x){if(-1===g)return w();z=g+s,g=i.indexOf(O,z),p=i.indexOf(S,z)}else if(-1!==p&&(p<g||-1===g))d.push(i.substring(z,p)),z=p+e,p=i.indexOf(S,z);else{if(-1===g)break;if(d.push(i.substring(z,g)),b(g+s),o&&(R(),M))return w();if(A&&h.length>=A)return w(!0)}return E();function k(e){h.push(e),f=z}function v(e){var t=0;return t=-1!==e&&(e=i.substring(m+1,e))&&""===e.trim()?e.length:t}function E(e){return r||(void 0===e&&(e=i.substring(z)),d.push(e),z=n,k(d),o&&R()),w()}function b(e){z=e,k(d),d=[],g=i.indexOf(O,z)}function w(e){if(C.header&&!t&&h.length&&!L){var s=h[0],a=Object.create(null),o=new Set(s);let n=!1;for(let r=0;r<s.length;r++){let i=s[r];if(a[i=U(C.transformHeader)?C.transformHeader(i,r):i]){let e,t=a[i];for(;e=i+"_"+t,t++,o.has(e););o.add(e),s[r]=e,a[i]++,n=!0,(D=null===D?{}:D)[e]=i}else a[i]=1,s[r]=i;o.add(i)}n&&console.warn("Duplicate headers found and renamed."),L=!0}return{data:h,errors:u,meta:{delimiter:S,linebreak:O,aborted:M,truncated:!!e,cursor:f+(t||0),renamedHeaders:D}}}function R(){I(w()),h=[],u=[]}},this.abort=function(){M=!0},this.getCharIndex=function(){return z}}function g(e){var t=e.data,i=o[t.workerId],r=!1;if(t.error)i.userError(t.error,t.file);else if(t.results&&t.results.data){var n={abort:function(){r=!0,_(t.workerId,{data:[],errors:[],meta:{aborted:!0}})},pause:m,resume:m};if(U(i.userStep)){for(var s=0;s<t.results.data.length&&(i.userStep({data:t.results.data[s],errors:t.results.errors,meta:t.results.meta},n),!r);s++);delete t.results}else U(i.userChunk)&&(i.userChunk(t.results,n,t.file),delete t.results)}t.finished&&!r&&_(t.workerId,t.results)}function _(e,t){var i=o[e];U(i.userComplete)&&i.userComplete(t),i.terminate(),delete o[e]}function m(){throw new Error("Not implemented.")}function b(e){if("object"!=typeof e||null===e)return e;var t,i=Array.isArray(e)?[]:{};for(t in e)i[t]=b(e[t]);return i}function y(e,t){return function(){e.apply(t,arguments)}}function U(e){return"function"==typeof e}return v.parse=function(e,t){var i=(t=t||{}).dynamicTyping||!1;U(i)&&(t.dynamicTypingFunction=i,i={});if(t.dynamicTyping=i,t.transform=!!U(t.transform)&&t.transform,!t.worker||!v.WORKERS_SUPPORTED)return i=null,v.NODE_STREAM_INPUT,"string"==typeof e?(e=(e=>65279!==e.charCodeAt(0)?e:e.slice(1))(e),i=new(t.download?f:c)(t)):!0===e.readable&&U(e.read)&&U(e.on)?i=new p(t):(n.File&&e instanceof File||e instanceof Object)&&(i=new l(t)),i.stream(e);(i=(()=>{var e;return!!v.WORKERS_SUPPORTED&&(e=(()=>{var e=n.URL||n.webkitURL||null,t=r.toString();return v.BLOB_URL||(v.BLOB_URL=e.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ","(",t,")();"],{type:"text/javascript"})))})(),(e=new n.Worker(e)).onmessage=g,e.id=h++,o[e.id]=e)})()).userStep=t.step,i.userChunk=t.chunk,i.userComplete=t.complete,i.userError=t.error,t.step=U(t.step),t.chunk=U(t.chunk),t.complete=U(t.complete),t.error=U(t.error),delete t.worker,i.postMessage({input:e,config:t,workerId:i.id})},v.unparse=function(e,t){var n=!1,_=!0,m=",",y="\r\n",s='"',a=s+s,i=!1,r=null,o=!1,h=((()=>{if("object"==typeof t){if("string"!=typeof t.delimiter||v.BAD_DELIMITERS.filter(function(e){return-1!==t.delimiter.indexOf(e)}).length||(m=t.delimiter),"boolean"!=typeof t.quotes&&"function"!=typeof t.quotes&&!Array.isArray(t.quotes)||(n=t.quotes),"boolean"!=typeof t.skipEmptyLines&&"string"!=typeof t.skipEmptyLines||(i=t.skipEmptyLines),"string"==typeof t.newline&&(y=t.newline),"string"==typeof t.quoteChar&&(s=t.quoteChar),"boolean"==typeof t.header&&(_=t.header),Array.isArray(t.columns)){if(0===t.columns.length)throw new Error("Option columns is empty");r=t.columns}void 0!==t.escapeChar&&(a=t.escapeChar+s),t.escapeFormulae instanceof RegExp?o=t.escapeFormulae:"boolean"==typeof t.escapeFormulae&&t.escapeFormulae&&(o=/^[=+\-@\t\r].*$/)}})(),new RegExp(P(s),"g"));"string"==typeof e&&(e=JSON.parse(e));if(Array.isArray(e)){if(!e.length||Array.isArray(e[0]))return u(null,e,i);if("object"==typeof e[0])return u(r||Object.keys(e[0]),e,i)}else if("object"==typeof e)return"string"==typeof e.data&&(e.data=JSON.parse(e.data)),Array.isArray(e.data)&&(e.fields||(e.fields=e.meta&&e.meta.fields||r),e.fields||(e.fields=Array.isArray(e.data[0])?e.fields:"object"==typeof e.data[0]?Object.keys(e.data[0]):[]),Array.isArray(e.data[0])||"object"==typeof e.data[0]||(e.data=[e.data])),u(e.fields||[],e.data||[],i);throw new Error("Unable to serialize unrecognized input");function u(e,t,i){var r="",n=("string"==typeof e&&(e=JSON.parse(e)),"string"==typeof t&&(t=JSON.parse(t)),Array.isArray(e)&&0<e.length),s=!Array.isArray(t[0]);if(n&&_){for(var a=0;a<e.length;a++)0<a&&(r+=m),r+=k(e[a],a);0<t.length&&(r+=y)}for(var o=0;o<t.length;o++){var h=(n?e:t[o]).length,u=!1,d=n?0===Object.keys(t[o]).length:0===t[o].length;if(i&&!n&&(u="greedy"===i?""===t[o].join("").trim():1===t[o].length&&0===t[o][0].length),"greedy"===i&&n){for(var f=[],l=0;l<h;l++){var c=s?e[l]:l;f.push(t[o][c])}u=""===f.join("").trim()}if(!u){for(var p=0;p<h;p++){0<p&&!d&&(r+=m);var g=n&&s?e[p]:p;r+=k(t[o][g],p)}o<t.length-1&&(!i||0<h&&!d)&&(r+=y)}}return r}function k(e,t){var i,r;return null==e?"":e.constructor===Date?JSON.stringify(e).slice(1,25):(r=!1,o&&"string"==typeof e&&o.test(e)&&(e="'"+e,r=!0),i=e.toString().replace(h,a),(r=r||!0===n||"function"==typeof n&&n(e,t)||Array.isArray(n)&&n[t]||((e,t)=>{for(var i=0;i<t.length;i++)if(-1<e.indexOf(t[i]))return!0;return!1})(i,v.BAD_DELIMITERS)||-1<i.indexOf(m)||" "===i.charAt(0)||" "===i.charAt(i.length-1))?s+i+s:i)}},v.RECORD_SEP=String.fromCharCode(30),v.UNIT_SEP=String.fromCharCode(31),v.BYTE_ORDER_MARK="\ufeff",v.BAD_DELIMITERS=["\r","\n",'"',v.BYTE_ORDER_MARK],v.WORKERS_SUPPORTED=!s&&!!n.Worker,v.NODE_STREAM_INPUT=1,v.LocalChunkSize=10485760,v.RemoteChunkSize=5242880,v.DefaultDelimiter=",",v.Parser=E,v.ParserHandle=i,v.NetworkStreamer=f,v.FileStreamer=l,v.StringStreamer=c,v.ReadableStreamStreamer=p,n.jQuery&&((d=n.jQuery).fn.parse=function(o){var i=o.config||{},h=[];return this.each(function(e){if(!("INPUT"===d(this).prop("tagName").toUpperCase()&&"file"===d(this).attr("type").toLowerCase()&&n.FileReader)||!this.files||0===this.files.length)return!0;for(var t=0;t<this.files.length;t++)h.push({file:this.files[t],inputElem:this,instanceConfig:d.extend({},i)})}),e(),this;function e(){if(0===h.length)U(o.complete)&&o.complete();else{var e,t,i,r,n=h[0];if(U(o.before)){var s=o.before(n.file,n.inputElem);if("object"==typeof s){if("abort"===s.action)return e="AbortError",t=n.file,i=n.inputElem,r=s.reason,void(U(o.error)&&o.error({name:e},t,i,r));if("skip"===s.action)return void u();"object"==typeof s.config&&(n.instanceConfig=d.extend(n.instanceConfig,s.config))}else if("skip"===s)return void u()}var a=n.instanceConfig.complete;n.instanceConfig.complete=function(e){U(a)&&a(e,n.file,n.inputElem),u()},v.parse(n.file,n.instanceConfig)}}function u(){h.splice(0,1),e()}}),a&&(n.onmessage=function(e){e=e.data;void 0===v.WORKER_ID&&e&&(v.WORKER_ID=e.workerId);"string"==typeof e.input?n.postMessage({workerId:v.WORKER_ID,results:v.parse(e.input,e.config),finished:!0}):(n.File&&e.input instanceof File||e.input instanceof Object)&&(e=v.parse(e.input,e.config))&&n.postMessage({workerId:v.WORKER_ID,results:e,finished:!0})}),(f.prototype=Object.create(u.prototype)).constructor=f,(l.prototype=Object.create(u.prototype)).constructor=l,(c.prototype=Object.create(c.prototype)).constructor=c,(p.prototype=Object.create(u.prototype)).constructor=p,v});
+</script>
+<script>
+'use strict'
+const headers=['商机编号','客户','负责人','阶段','预计签约日','金额','下步动作']
+const rules={
+  '去向不明':'先核对导出筛选条件、合并记录和历史编号',
+  '延期跨期':'确认新的签约时间和阻塞事项',
+  '提前移出':'复核更早的日期和商机当前状态',
+  '输单':'核对输单原因，更新复盘记录',
+  '赢单':'核对实际合同金额，交接履约同事',
+  '下调':'核实减项及报价变化',
+  '上调':'核实追加预算的确认依据',
+  '新出现':'检查是否更换过编号，核实来源',
+  '移入':'确认签约计划调整依据',
+  '重新打开':'复核重开的理由与责任人',
+  '金额持平':'确认下一步和负责人'
+}
+function safeDate(x){
+  return /^[1-9]\d{3}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
+}
+function parseSnapshot(text,name){
+  if(text.length>2000000)throw Error(name+'超出 200 万字符。')
+  const input=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+  const delimiter=input.split('\n',1)[0].includes('\t')?'\t':','
+  const {data,errors}=Papa.parse(input,{delimiter,header:false,download:false,worker:false,skipEmptyLines:true})
+  if(errors.length)throw Error(name+'解析失败。请核对双引号和分隔符。')
+  const cols=(data.shift()||[]).map(v=>v.trim())
+  if(cols.length!==7||!headers.every(h=>cols.includes(h)))throw Error(name+'请保留七列表头：'+headers.join('、'))
+  if(data.length>5000||data.length===0)throw Error(name+'应有 1 到 5,000 条明细。空表无法判断是否漏导。')
+  const map=new Map()
+  for(const [i,cells] of data.entries()){
+    const bad=why=>{throw Error(name+'第 '+(i+2)+' 行，'+why)}
+    if(cells.length!==7)bad('请检查列数，含逗号的内容应用双引号括起来。')
+    if(cells.some(x=>x.length>500||x.includes('\u0000')))bad('字段超过 500 字符或包含无效控制符。')
+    const [id,customer,owner,stage,date,price,action]=headers.map(h=>cells[cols.indexOf(h)].trim())
+    if(!id||!customer)bad('编号和客户必须填写。')
+    if(map.has(id))bad('商机编号重复，与第 '+map.get(id).row+' 行冲突。')
+    if(!['进行中','赢单','输单'].includes(stage))bad('阶段须为进行中、赢单或输单。')
+    if(!safeDate(date))bad('预计签约日应是有效日期 YYYY-MM-DD。')
+    if(!/^(?:\d{1,10}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,2})?$/.test(price))bad('金额应为非负数字，最多两位小数。')
+    const [units,fraction='']=price.replaceAll(',','').split('.')
+    const amount=Number(units)*100+Number(fraction.padEnd(2,'0'))
+    if(amount>100000000000)bad('每笔金额不能超过 10 亿元。')
+    map.set(id,{id,customer,owner,stage,date,amount,action,row:i+2})
+  }
+  return map
+}
+function compare(a,b,from,to){
+  if(!safeDate(from)||!safeDate(to)||from>to)throw Error('检查预计签约区间，起始日期不能晚于截止日期。')
+  const before=parseSnapshot(a,'上期表'),after=parseSnapshot(b,'本期表')
+  const inside=x=>x&&x.stage==='进行中'&&x.date>=from&&x.date<=to
+  const records=[],categories=new Map()
+  let opening=0,closing=0,inflow=0,outflow=0,oldCount=0,newCount=0,excluded=0
+  for(const id of new Set([...before.keys(),...after.keys()])){
+    const old=before.get(id),now=after.get(id)
+    const left=inside(old),right=inside(now)
+    if(!left&&!right){excluded++;continue}
+    if(left)oldCount++
+    if(right)newCount++
+    const start=left?old.amount:0,end=right?now.amount:0,delta=end-start
+    const group=left&&right?(delta>0?'上调':delta<0?'下调':'金额持平'):
+      left?(!now?'去向不明':now.stage!=='进行中'?now.stage:now.date>to?'延期跨期':'提前移出'):
+      (!old?'新出现':old.stage==='进行中'?'移入':'重新打开')
+    const current=now||old,flags=[]
+    if(!now)flags.push('本期缺记录')
+    if(!current.owner)flags.push('缺负责人')
+    if(current.stage==='进行中'&&now&&!now.action)flags.push('缺下步动作')
+    if(old&&now&&old.customer!==now.customer)flags.push('客户名变化')
+    if(old&&now&&old.owner!==now.owner)flags.push('负责人变化')
+    const rec={id,old,now,current,group,delta,flags,start,end,suggestion:rules[group]}
+    records.push(rec)
+    opening+=start;closing+=end
+    if(delta>0)inflow+=delta;else outflow-=delta
+    const cat=categories.get(group)||{n:0,value:0}
+    cat.n++;cat.value+=delta;categories.set(group,cat)
+  }
+  if(opening+inflow-outflow!==closing)throw Error('金额复核异常。')
+  records.sort((x,y)=>Math.abs(y.delta)-Math.abs(x.delta)||x.id.localeCompare(y.id))
+  return {from,to,records,categories,opening,closing,inflow,outflow,oldCount,newCount,excluded}
+}
+const safeCell=v=>typeof v==='string'&&/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(v)?"'"+v:v
+function csv(records){
+  const rows=records.map(r=>[r.id,r.current.customer,r.current.owner,r.group,
+    r.old?.stage||'',r.now?.stage||'',r.old?.date||'',r.now?.date||'',
+    r.old?(r.old.amount/100).toFixed(2):'',r.now?(r.now.amount/100).toFixed(2):'',
+    (r.delta/100).toFixed(2),r.now?.action||'',r.flags.join('、'),r.suggestion].map((v,i)=>i===10?v:safeCell(v)))
+  return '\uFEFF'+Papa.unparse([['商机编号','客户','负责人','变化','上期阶段','本期阶段','上期预计日','本期预计日','上期表金额','本期表金额','对池影响','本期下步动作','核对项','建议'],...rows],{quotes:true,newline:'\r\n'})
+}
+const money=n=>(n<0?'−':'')+'¥'+(Math.abs(n)/100).toLocaleString('zh-CN',{maximumFractionDigits:2})
+const signed=n=>(n>0?'+':'')+money(n)
+const eq=r=>money(r.opening)+' ＋ '+money(r.inflow)+' − '+money(r.outflow)+' ＝ '+money(r.closing)
+function note(r){
+  const get=g=>Math.abs(r.categories.get(g)?.value||0)
+  if(!r.records.length)return '区间内没有在谈商机，请核对日期和导出范围。'
+  return '按上期池内金额，'+money(get('赢单'))+' 转赢单，'+money(get('输单'))+' 转输单，'+money(get('延期跨期'))+' 推迟至期后。'+(r.categories.has('去向不明')?'另有 '+r.categories.get('去向不明').n+' 笔、合计 '+money(get('去向不明'))+' 本期缺记录，先核对导出范围。':'')
+}
+function groups(r){
+  return Array.from(r.categories,([label,v])=>({label,...v})).sort((a,b)=>Math.abs(b.value)-Math.abs(a.value))
+}
+function brief(r,label){
+  const items=groups(r).map(c=>'<tr><td>'+c.label+'</td><td>'+c.n+'</td><td>'+signed(c.value)+'</td></tr>').join('')
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商机变动简报</title>'+
+    '<style>body{margin:36px auto;padding:0 18px;max-width:800px;font:15px/1.65 system-ui,sans-serif;color:#132c3d}header{color:#087458;border-bottom:2px solid;padding-bottom:8px}b{font-size:19px}table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1px solid #ddd;padding:5px}th:first-child,td:first-child{text-align:left}small{color:#53687a}@page{size:A4;margin:16mm}@media print{body{font-size:13px;margin:0;padding:0}}</style></head><body>'+
+    '<header>REACH STUDIO　/　DEAL DRIFT　　'+label+'　·　全量汇总</header><h2>'+r.from+' 至 '+r.to+'　预计签约池</h2>'+
+    '<p>上期 '+r.oldCount+' 笔，本期 '+r.newCount+' 笔，净变动 '+signed(r.closing-r.opening)+'</p><b>'+eq(r)+'</b><p>'+note(r)+'</p>'+
+    '<table><thead><tr><th>变化</th><th>商机数</th><th>对池影响（元）</th></tr></thead><tbody>'+items+'</tbody></table>'+
+    '<p>跟进事项 ________________________　负责人 __________　截止日 __________</p>'+
+    '<small>按编号比较两张表。仅纳入区间内进行中的商机，转出按旧金额、转入按新金额，留在池中按差额。赢单转出金额不代表成交额。两次都在池外的 '+r.excluded+' 个编号未列入。简报不含客户或个人明细，金额仍敏感。</small></body></html>'
+}
+globalThis.Drift={parseSnapshot,compare,csv,brief}
+
+</script>
+<script>
+const samples=["商机编号,客户,负责人,阶段,预计签约日,金额,下步动作\nS-101,景瓷,小岑,进行中,2026-12-09,160000,核对合同条款\nS-102,林间剧场,小容,进行中,2026-12-16,90000,确认招标安排\nS-103,南桥画社,小岑,进行中,2026-12-26,60000,询问方案评审\nS-104,光池,小容,进行中,2026-12-22,40000,核查签字页\nS-105,素野咖啡,小颜,进行中,2026-12-22,120000,跟进二店需求\nS-106,云栖乐团,小颜,进行中,2026-12-24,80000,送达预算清单\nS-107,小岛设计,小岑,进行中,2026-12-31,50000,约二次评审\nS-108,谷风美术馆,小岑,进行中,2027-01-15,70000,确认开业档期\nS-109,弦乐厂牌,小容,输单,2026-12-08,30000,\nS-110,墨影,小颜,进行中,2027-02-15,100000,新年再访\nS-111,苍蓝摄影,小颜,进行中,2026-12-01,20000,确认实际排期","商机编号,客户,负责人,阶段,预计签约日,金额,下步动作\nS-101,景瓷,小岑,赢单,2026-12-09,155000,整理归档\nS-102,林间剧场,小容,进行中,2027-01-11,110000,核对新招标日期\nS-103,南桥画社,小岑,输单,2026-12-26,60000,记录未入选原因\nS-105,素野咖啡,小颜,进行中,2026-12-22,145000,确认二店预算\nS-106,云栖乐团,小容,进行中,2026-12-29,65000,复核本轮减项\nS-107,小岛设计,小岑,进行中,2026-12-31,50000,\nS-108,谷风美术馆,小岑,进行中,2026-12-28,70000,核对提前开业时间\nS-109,弦乐厂牌,,进行中,2026-12-30,30000,确认预算重新获批\nS-110,墨影,小颜,进行中,2027-02-15,100000,新年再访\nS-111,苍蓝摄影,小颜,进行中,2026-11-30,20000,补核签约日\nS-112,知禾幼教,小岑,进行中,2026-12-27,45000,预约负责人演示"]
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const field=i=>$('data'+i)
+const token=[0,0],busy=[false,false]
+let model=null,accepted=null,label='',ownerList=[],filtered=[],page=0,problem=['','']
+function download(file,body,type){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));a.download=file
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function pause(text){
+  model=null;filtered=[]
+  $('output').hidden=true
+  $('report').disabled=$('export').disabled=true
+  $('notice').textContent=text;$('notice').hidden=false
+  $('period').textContent='待核对'
+}
+function unapply(){
+  accepted=null
+  $('mode').textContent='未应用'
+  $('hint').textContent='两边都更新后，再点击「核对两期」。'
+  pause(problem.find(Boolean)||(busy.some(Boolean)?'文件读取中。':'快照已修改，应用前暂停导出。'))
+}
+function resetFilters(){
+  for(const k of ['group','owner','search'])$(k).value=''
+  $('issues').checked=false
+}
+function summarize(){
+  const r=model
+  $('mode').textContent=label
+  $('period').textContent=label+' / '+r.from+' 至 '+r.to
+  $('notice').hidden=true;$('output').hidden=false;$('report').disabled=false
+  const delta=r.closing-r.opening
+  const missing=r.categories.get('去向不明')
+  const cards=[
+    ['上期在谈',money(r.opening),r.oldCount+' 笔'],
+    ['本期在谈',money(r.closing),r.newCount+' 笔'],
+    ['去向不明',money(Math.abs(missing?.value||0)),(missing?.n||0)+' 笔待核对'],
+    ['签约池净变动',signed(delta),'按未加权金额计算']
+  ]
+  $('stats').innerHTML=cards.map(([k,v,t])=>'<div class="stat"><small>'+k+'</small><strong>'+v+'</strong><small>'+t+'</small></div>').join('')
+  $('eq').textContent=eq(r);$('note').textContent=note(r)
+  const cats=groups(r),max=Math.max(...cats.map(c=>Math.abs(c.value)),1)
+  $('chart').innerHTML=cats.map(({label:g,n,value:v})=>{
+    const way=v<0?'neg':'',unknown=g==='去向不明'
+    return '<button data-category="'+g+'" class="move"><span>'+g+'<small>'+n+' 笔</small></span><span class="track" aria-hidden="true"><i class="'+way+(unknown?' uncertain':'')+'" style="width:'+Math.abs(v)*50/max+'%"></i></span><b class="'+(unknown?'warn':v>0?'gain':'loss')+'">'+signed(v)+'</b></button>'
+  }).join('')
+  $('excluded').textContent='点击变化行查看其明细。'+r.excluded+' 个编号两次均在池外，未计入。赢单按旧池金额转出，实际签约请另核合同。'
+  ownerList=Array.from(new Set(r.records.map(x=>x.current.owner))).sort()
+  $('owner').innerHTML='<option value="">全部负责人</option>'+ownerList.map((s,i)=>'<option value="'+i+'">'+esc(s||'（缺负责人）')+'</option>').join('')
+  $('group').innerHTML='<option value="">全部变化</option>'+cats.map(c=>'<option value="'+c.label+'">'+c.label+'</option>').join('')
+  resetFilters();filterNow()
+}
+function filterNow(){
+  if(!model)return
+  const owner=$('owner').value,group=$('group').value,q=$('search').value.trim().toLowerCase()
+  filtered=model.records.filter(x=>(!group||x.group===group)&&(owner===''||x.current.owner===ownerList[Number(owner)])&&
+    (!$('issues').checked||x.flags.length)&&(!q||[x.id,x.current.customer,x.old?.customer||''].some(v=>v.toLowerCase().includes(q))))
+  page=0
+  showPage()
+}
+function showPage(){
+  if(!model)return
+  const n=filtered.length,per=25,pages=Math.max(1,Math.ceil(n/per))
+  page=Math.max(0,Math.min(page,pages-1))
+  $('count').textContent='当前 '+n+' / '+model.records.length+' 笔，合计影响 '+signed(filtered.reduce((sum,x)=>sum+x.delta,0))+'。筛选仅影响明细和 CSV。'
+  $('prev').disabled=page===0;$('next').disabled=page>=pages-1;$('page').textContent=(page+1)+' / '+pages
+  $('export').disabled=!n
+  const snapshot=x=>x?money(x.amount)+'<small>'+x.date+'<br>'+x.stage+'</small>':'—'
+  const rows=filtered.slice(page*per,page*per+per).map(x=>{
+    const oldName=x.old&&x.old.customer!==x.current.customer?'<small>原客户 '+esc(x.old.customer)+'</small>':''
+    const oldOwner=x.old&&x.old.owner!==x.current.owner?'<small>原负责人 '+esc(x.old.owner||'未指派')+'</small>':''
+    return '<tr><td><b>'+esc(x.current.customer)+'</b><small>'+esc(x.id)+'</small>'+oldName+'</td>'+
+    '<td>'+esc(x.current.owner||'未指派')+oldOwner+'</td><td>'+snapshot(x.old)+'</td><td>'+snapshot(x.now)+'</td>'+
+    '<td><b class="'+(x.group==='去向不明'?'warn':x.delta>0?'gain':'loss')+'">'+signed(x.delta)+'</b><small>'+x.group+'</small></td>'+
+    '<td><b class="warn">'+x.flags.join(' · ')+'</b>'+(x.now?.action?'<div>'+esc(x.now.action)+'</div>':'')+'<small>建议 · '+x.suggestion+'</small></td></tr>'
+  })
+  $('table').innerHTML=n?'<table><thead><tr><th>客户 / 编号</th><th>负责人</th><th>上期表</th><th>本期表</th><th>对池影响</th><th>核对项及下步动作</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'没有匹配的商机。'
+}
+function run(){
+  if(!accepted)return
+  try{
+    const [a,b]=accepted
+    const example=[a,b].map((v,i)=>v.trim()===samples[i].trim())
+    if(example[0]!==example[1])throw Error('还有一张表示例未替换。请同时导入两期，避免混算。')
+    label=example[0]?'虚构示例':'导入数据'
+    model=compare(a,b,$('from').value,$('to').value)
+    summarize()
+    $('hint').textContent='已应用。请核对预计签约区间，两张表的导出范围须一致。'
+  }catch(e){pause(e.message);$('hint').textContent='核对失败，请检查提示。'}
+}
+function apply(){
+  if(busy.some(Boolean)||problem.some(Boolean)){unapply();return}
+  accepted=[field(0).value,field(1).value]
+  run()
+}
+function init(demo=true){
+  for(let i=0;i<2;i++){
+    token[i]++;busy[i]=false;problem[i]=''
+    field(i).value=demo?samples[i]:headers.join(',')+'\n'
+  }
+  $('from').value=demo?'2026-12-01':'';$('to').value=demo?'2026-12-31':''
+  if(demo)apply();else unapply()
+}
+for(let i=0;i<2;i++){
+  field(i).oninput=()=>{token[i]++;busy[i]=false;problem[i]='';unapply()}
+  $('choose'+i).onclick=()=>$('file'+i).click()
+  $('sample'+i).onclick=()=>download('sample-'+(i?'after':'before')+'.csv','\uFEFF'+samples[i],'text/csv')
+  $('file'+i).onchange=async()=>{
+    const picker=$('file'+i),file=picker.files[0]
+    if(!file)return
+    const seq=++token[i]
+    picker.value='';busy[i]=true;problem[i]='';unapply()
+    try{
+      if(file.size>4000000)throw Error()
+      const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+      if(seq!==token[i])return
+      field(i).value=raw
+    }catch{
+      if(seq!==token[i])return
+      problem[i]=(i?'本':'上')+'期文件未读取。请重新选择 UTF-8 CSV，文件不能超过 4 MB，或直接粘贴新内容。'
+    }
+    busy[i]=false;unapply()
+  }
+}
+$('import').onclick=()=>{$('source').open=true;field(0).focus()}
+$('apply').onclick=apply
+$('reset').onclick=()=>init()
+$('clear').onclick=()=>init(false)
+$('from').oninput=$('to').oninput=run
+$('group').onchange=$('owner').onchange=$('issues').onchange=$('search').oninput=filterNow
+$('all').onclick=()=>{resetFilters();filterNow()}
+$('chart').onclick=e=>{
+  if(!model)return
+  const btn=e.target.closest('button[data-category]')
+  if(btn){resetFilters();$('group').value=btn.dataset.category;filterNow();$('review').scrollIntoView({block:'start'})}
+}
+$('prev').onclick=()=>{page--;showPage()}
+$('next').onclick=()=>{page++;showPage()}
+$('export').onclick=()=>{if(model&&filtered.length)download('deal-drift-'+model.from+'.csv',csv(filtered),'text/csv')}
+$('report').onclick=()=>{if(model)download('deal-drift-'+model.from+'.html',brief(model,label),'text/html')}
+init()
+
+</script></body></html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="378" viewBox="0 0 1110 378" role="img" aria-labelledby="t d">
+<title id="t">MixLens · 两期成交率拆解</title>
+<desc id="d">虚构样例。老客推荐成交率从10%提升到11%，内容引流成交率从2%提升到3%，高转化渠道占比从八成减少到两成，整体成交率仍从8.4%降到4.6%。</desc>
+<rect width="1110" height="378" rx="22" fill="#102938"/>
+<g font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif">
+<g font-size="20" fill="#d5e4ec">
+<text x="46" y="52" font-weight="650" letter-spacing="1.4" fill="#a1f1d6">MIXLENS</text>
+<text x="172" y="52">转化拆解　/　虚构样例</text>
+<circle cx="633" cy="46" r="7" fill="#81e3c9"/><text x="653" y="52">老客推荐</text>
+<circle cx="795" cy="46" r="7" fill="#73aafa"/><text x="815" y="52">内容引流</text>
+<text x="1066" y="52" text-anchor="end">成交率</text>
+</g>
+<path d="M44 78H1066M44 276H1066" stroke="#325162"/>
+<g fill="#fff" font-size="24" font-weight="600"><text x="46" y="147">上期</text><text x="46" y="228">本期</text></g>
+<g fill="#81e3c9"><rect x="143" y="109" width="600" height="59" rx="7"/><rect x="143" y="190" width="150" height="59" rx="7"/></g>
+<g fill="#73aafa"><rect x="747" y="109" width="150" height="59" rx="7"/><rect x="297" y="190" width="600" height="59" rx="7"/></g>
+<g fill="#062836" text-anchor="middle" font-size="24" font-weight="650">
+<text x="443" y="148">800 人</text><text x="822" y="148">200 人</text>
+<text x="218" y="229">200 人</text><text x="597" y="229">800 人</text>
+</g>
+<g text-anchor="end" font-size="42" font-weight="690" font-family="Segoe UI,Arial,sans-serif">
+<text x="1066" y="153" fill="#ffffff">8.4%</text>
+<text x="1066" y="234" fill="#ffbc91">4.6%</text>
+</g>
+<g font-size="21" fill="#c5d8e2"><text x="47" y="334">渠道表现</text><text x="369" y="334">客群结构</text><text x="722" y="334">总体变化</text></g>
+<g font-size="24" font-weight="650"><text x="152" y="334" fill="#81e3c9">+1.0 个百分点</text><text x="480" y="334" fill="#ffbc91">−4.8 个百分点</text><text x="835" y="334" fill="#ffffff">−3.8 个百分点</text></g>
+</g></svg>

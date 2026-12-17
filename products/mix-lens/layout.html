@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src SCRIPT_HASHES">
+<title>MixLens · 转化拆解 | Reach Studio</title>
+<style>
+:root{--blue:#102b3b;--ink:#132d3f;--turq:#087968;--frost:#edf5f2;--sub:#536b78;--line:#d9e5e6;--red:#ad442a}
+*{box-sizing:border-box}body{background:#f1f5f5;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+header{color:white;background:#0a202e}main,.head{width:min(1160px,94%);margin:auto}.head,.row,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}.head{padding:15px 0}.brand{font-weight:690;font-size:19px;letter-spacing:-.5px}.brand b{color:#8ef0cf}.head small{color:#afd2d5}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.8px}h2,summary{font-size:17px;font-weight:670}summary{cursor:pointer}small,footer,label,.sub{font-size:13px;color:var(--sub)}
+.bar{margin:23px 0 15px}.actions{justify-content:flex-start;gap:8px}input,select,button,textarea{font:inherit;color:inherit;min-width:0;border:1px solid #c5d4d9;border-radius:7px;padding:8px 12px;background:white}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:var(--turq)}button:disabled{cursor:default;opacity:.5}.primary{color:white;background:#076859;border-color:#076859}:focus-visible{outline:3px solid #61b8ee;outline-offset:2px}
+.box,.lead{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2vw,24px);margin-top:16px;min-width:0}
+details[open]>summary{margin-bottom:13px}#entry{width:100%;display:block;height:138px;font-size:15px;white-space:pre;resize:vertical;margin:12px 0}
+#source .actions{margin-top:10px}#error{color:#8c311d;background:#fff0e7;border-left:3px solid #c36436;padding:13px 16px;margin:14px 0}
+.lead{color:white;background:linear-gradient(125deg,#0e2838,#11374a);border-color:transparent;padding:clamp(20px,3vw,32px)}
+.lead h2{font-size:clamp(20px,2.4vw,29px);line-height:1.38;font-weight:620;letter-spacing:-.45px}.lead p{font-size:14px;color:#c7dce5;margin:8px 0 21px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.kpi>div{border-top:1px solid #3c5c69;padding-top:11px}.kpi span{color:#c3d9df;font-size:13px}.kpi b{display:block;line-height:1.4;font-size:clamp(24px,2.9vw,35px);letter-spacing:-.5px;overflow-wrap:anywhere}.kpi b.pos{color:#83efce}.kpi b.neg{color:#ffb493}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.mix{margin-top:19px}.mix>b{font-size:14px}.strip{display:flex;height:25px;overflow:hidden;border-radius:5px;margin:6px 0;background:#f1f5f5}.strip i{display:block;transition:width .18s ease}
+.key{display:flex;gap:6px 15px;flex-wrap:wrap;font-size:13px;margin:20px 0 10px;overflow-wrap:anywhere}.key span{max-width:100%}.key i{border-radius:3px;width:11px;height:11px;margin-right:7px;display:inline-block}
+#weightNote{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.inputs label{min-width:0}select,input{width:100%;color:var(--blue);font-size:15px;padding:8px;margin-top:3px}.scenario{border-radius:9px;background:var(--frost);padding:12px 14px;margin:10px 0;overflow-wrap:anywhere}.scenario strong{font-size:20px;font-weight:700}
+.scroll{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}th,td{border-bottom:1px solid #e1e9ee;padding:10px 9px}th{background:#eef4f6;font-weight:580;color:#486575}td:first-child,th:first-child{text-align:left}td:first-child{white-space:normal;min-width:135px;max-width:255px;overflow-wrap:anywhere}tr:hover td{background:#f7faf9}
+.pos{color:var(--turq)}.neg{color:var(--red)}.tag{display:inline-block;background:#e1f6ec;color:#006856;font-size:12px;border-radius:20px;padding:4px 10px;vertical-align:middle}
+#source small,.box p{display:block;margin-top:8px}.math{font-family:ui-monospace,monospace;font-size:14px;color:#0a6e60}footer{margin:20px 0 36px}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:0}.kpi{grid-template-columns:1fr 1fr;gap:15px}}
+@media(max-width:500px){.head{gap:4px}.bar{margin-top:12px}.inputs{grid-template-columns:1fr}button{font-size:13px}.kpi{gap:11px}.kpi span{font-size:12px}.kpi b{font-size:23px}input,textarea,select{font-size:16px}}
+</style></head>
+<body>
+<header><div class="head"><span class="brand"><b>◩</b>　Reach Studio　/　MixLens</span><small>本地计算　·　关闭页面后清空</small></div></header>
+<main>
+<div class="row bar"><div><h1>转化拆解　<span class="tag" id="kind">虚构样例</span></h1><div class="sub">成交率的变化，有多少来自渠道表现，有多少来自客群占比？</div></div>
+<div class="actions"><button id="import">导入两期数据</button><button id="brief" class="primary">导出会议简报 ↓</button></div></div>
+<details id="source" class="box"><summary>查看或更换渠道数据</summary>
+<p class="sub">按人统计，每人每期只归属一个渠道。两期的统计周期和成交窗口应当可比。新渠道上期两列填 0，退出渠道本期两列填 0。</p>
+<div class="actions"><button id="choose">读取 UTF-8 CSV</button><input id="file" type="file" accept=".csv,.tsv,.txt" hidden>
+<button id="template">下载样表 ↓</button><button id="reset">恢复虚构样例</button></div>
+<textarea id="entry" wrap="off" spellcheck="false" aria-label="带表头的两期渠道明细"></textarea>
+<div class="row"><button id="apply" class="primary">应用这份明细</button><small>支持带表头的 Excel 粘贴。最多 200 个渠道，不要填写个人资料。</small></div></details>
+<p id="error" role="alert" hidden></p>
+<div id="report">
+<section class="lead"><h2 id="title"></h2><p id="desc"></p><div id="kpis" class="kpi"></div></section>
+<div class="grid">
+<section class="box"><div class="row"><h2>人从哪里来</h2><small>每期合计 100%</small></div>
+<div id="shares"></div>
+<div id="weightNote"></div></section>
+<section class="box"><h2>如果调整访客分配</h2><p class="sub">本期总人数不变，假设两边成交率也保持不变。</p>
+<div id="scenario"><div class="inputs"><label>从哪个渠道转出<select id="from"></select></label><label>转给哪个渠道<select id="to"></select></label></div>
+<label>转移人数<input type="text" inputmode="numeric" id="count"></label></div>
+<div class="scenario" id="sim" aria-live="polite"></div><small>这是固定成交率下的试算。实际效果还会受到获客成本、容量和人群差异影响。</small></section>
+</div>
+<section class="box"><div class="row"><h2>按渠道核对</h2><button id="csv">下载拆解明细 ↓</button></div>
+<p class="sub">贡献按百分点计。新增和退出的渠道无法对比自身表现，变动归入客群结构。表格按合计影响绝对值排序。</p><div class="scroll" id="table"></div>
+<p class="sub" id="foot"></p></section>
+</div>
+<details class="box"><summary>怎么算的？</summary>
+<p>每期先把所有成交人数相加，除以该期总人数。1 个百分点表示从 8% 到 9% 这样的差距。页面按显示位数取舍，核算使用未舍入的数。</p>
+<p class="math">渠道表现 = 两期平均人数占比 × 渠道自身成交率变化</p>
+<p class="math">客群结构 = 人数占比变化 ×（渠道两期平均成交率 − 两期整体成交率的均值）</p>
+<p>新增或退出渠道只有一期有效成交率，结构项就用该期值，表现项记零。因为各渠道占比变动合计为零，减去共同参照值只调整各行分配，合计保持不变。所有渠道两项贡献加起来等于整体变化。</p>
+<p>保持原占比的试算只使用上期权重和本期成交率，与上面的对称拆解口径不同。如果有旧渠道退出，缺失其本期成交率，就不展示该试算。人数可比性、重复归因和成交观察期需人工确认。本页无法检验显著性或证明因果。</p>
+</details>
+<footer>Reach Studio　·　MixLens　/　CSV 解析使用 Papa Parse 5.5.3，完整 MIT 许可随页面源码附带。</footer>
+</main>
+<!--INLINE-->
+</body></html>

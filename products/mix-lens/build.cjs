@@ -1,0 +1,12 @@
+const path=require('node:path')
+const fs=require('node:fs')
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n')
+const vendor=read('../cash-week/vendor/papaparse.min.js')
+const license=read('../cash-week/vendor/LICENSE')
+const hash=s=>require('node:crypto').createHash('sha256').update(s).digest('hex')
+if(hash(vendor)!=='3553fb8bdf5b8004ce5531e6827e81c8b34e7b3992677967754544064e97b016'||hash(license)!=='99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e')throw Error('Verify the upstream Papa Parse distribution and license')
+const scripts=['/*\n'+license+'*/\n'+vendor,read('engine.js'),'const demoCSV = '+JSON.stringify(read('sample.csv')).replaceAll('<','\\u003c')+';',read('app.js')]
+for(const s of scripts) if(/<\/script/i.test(s))throw Error('Unexpected tag')
+const csp=scripts.map(s=>"'sha256-"+require('node:crypto').createHash('sha256').update('\n'+s+'\n').digest('base64')+"'").join(' ')
+const out=read('layout.html').replace('SCRIPT_HASHES',csp).replace('<!--INLINE-->',()=>scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n'))
+fs.writeFileSync(path.join(__dirname,'mix-lens.html'),out)
