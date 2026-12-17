@@ -1,13 +1,16 @@
 # 企业软件试用手册
 
-[下载交互版](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/fieldbook.html)　·　[打开工作室主页](https://github.com/Reach-01)
+[在 GitHub 上先做三道题](meeting.md)　·　[下载交互版](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/fieldbook.html)　·　[打开工作室主页](https://github.com/Reach-01)
 
-每次挑一个真实问题，问业务负责人三句话。**谁在等？谁来核对？什么结果必须停？** 打开交互版，选一组业务情景，先作判断，再下载一页试点单。默认复盘日是打开页面的七天后。打印前可以改日期、负责人、观察指标和验收条件。
+每次挑一个真实问题，问业务负责人三句话。**谁在等？谁来核对？什么结果必须停？** 打开交互版，选一组业务情景，先作判断，再下载一页试点单。默认复盘日是打开页面的七天后。打印前可以改日期、负责人、观察指标和验收条件，也可以加上复盘记录。
 
 ## 先选问题
 
 | 如果你听到的是这句话 | 企业实践 | 拿来就能试 |
 | --- | --- | --- |
+| 数字改对了，AI 写的宣传稿就能发吗？ | [Buffer · Ghost](https://buffer.com/resources/how-to-write-a-blog-post/) | [内容校对指南](../products/proof-press) |
+| 两个渠道都进步了，总成交率怎么还会跌？ | [Hasura · PostHog](https://posthog.com/customers/hasura) | [渠道拆解指南](../products/mix-lens) |
+| 预计签约金额少了 21.5 万元，真正输掉多少？ | [Elevate Consulting · Twenty](https://twenty.com/customers/elevate-consulting) | [商机对账指南](../products/deal-drift) |
 | 员工拿旧制度来问，助手敢不敢纠正？ | [Kakaku.com · Dify](https://tech-blog.tabelog.com/entry/advent-calendar-20241207) | [14 题验收包](policy-check) |
 | 首响达标率 100%，怎么还有客户没等到回复？ | [Gojek · Metabase](https://www.metabase.com/case-studies/go-jek) | [两条只读 SQL](queue-review) |
 | 两张申请单号一样，能让系统直接处理吗？ | [Delivery Hero · n8n](https://n8n.io/case-studies/delivery-hero/) | [手动工作流 JSON](request-review) |
@@ -16,7 +19,43 @@
 
 **团队自述**由使用方工程团队发布。**厂商案例**由软件提供方发布，保留了公司和原文，读者可以自行判断适用性。这里选的是有具体流程、具名企业与可查出处的实践。公开案例无法证明每种部署方式、版本和客户都能获得同样结果。
 
-## 01　制度问答 · Dify
+## 01　内容发布 · Ghost
+
+[Buffer · 团队自述](https://buffer.com/resources/how-to-write-a-blog-post/)　·　[GitHub 原项目](https://github.com/TryGhost/Ghost)　·　[项目许可](https://github.com/TryGhost/Ghost/blob/main/LICENSE)
+
+Buffer 作者先自己校稿，再请同事互审，修改后放进 Ghost 核对排版并安排发布。原文分享的是编辑协作流程。下面的数字与来源检查由工作室设计，仍需人工判断。
+
+**怎么试**　用 ProofPress 打开虚构宣传稿，追查夸大的完成率和过期来源。核对单位、统计期、适用范围和有效期，再让另一人复审。
+
+**验收建议**　每个公开数字都有适用、有效的证据，修改过的句子均已重新复核。遇到来源过期、口径不符、未经复审或成稿中出现内部资料，先暂停排查。
+
+[打开 ProofPress 的使用说明](../products/proof-press)　·　[下载单文件工具](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/proof-press/proof-press.html)
+
+## 02　转化拆解 · PostHog
+
+[Hasura · 厂商案例](https://posthog.com/customers/hasura)　·　[GitHub 原项目](https://github.com/PostHog/posthog)　·　[项目许可](https://github.com/PostHog/posthog/blob/master/LICENSE)
+
+Hasura 用漏斗分析找出用户在哪些新手引导步骤流失，再调整步骤顺序。案例关注引导流程。下方按渠道拆分转化率是独立演练，算术差异无法证明因果关系。
+
+**怎么试**　用 MixLens 对齐两期各渠道人数与成交人数。分别查看渠道内表现和渠道占比变化，再用上期占比重算本期成交率。
+
+**验收建议**　两部分贡献合计与总成交率变化一致，能指出需继续核实的数据及业务假设。遇到统计范围不一致、重复计算同一批人，或没有验证就把变化归因于某项操作，先暂停排查。
+
+[打开 MixLens 的使用说明](../products/mix-lens)　·　[下载单文件工具](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/mix-lens/mix-lens.html)
+
+## 03　销售周会 · Twenty
+
+[Elevate Consulting · 厂商案例](https://twenty.com/customers/elevate-consulting)　·　[GitHub 原项目](https://github.com/twentyhq/twenty)　·　[项目许可](https://github.com/twentyhq/twenty/blob/main/LICENSE)
+
+Elevate Consulting 在 Twenty 集中维护客户和商机资料。赢单后，团队用自建集成把商机资料带入项目启动流程。案例中的交付衔接依赖自建集成。下方用两期商机快照对账，是工作室独立编写的演练。
+
+**怎么试**　在 Deal Drift 中对照两次商机快照。按单号核实赢单、输单、延期及缺失记录，再把未确认项交给对应负责人。
+
+**验收建议**　期初金额加减各项变动等于期末金额，缺失记录均列入跟进清单。遇到两次快照口径不同、单号重复，或未经核实将消失记录直接计作输单，先暂停排查。
+
+[打开 Deal Drift 的使用说明](../products/deal-drift)　·　[下载单文件工具](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/deal-drift/deal-drift.html)
+
+## 04　制度问答 · Dify
 
 [Kakaku.com · 团队自述](https://tech-blog.tabelog.com/entry/advent-calendar-20241207)　·　[GitHub 原项目](https://github.com/langgenius/dify)　·　[项目许可](https://github.com/langgenius/dify/blob/main/LICENSE)
 
@@ -28,7 +67,7 @@
 
 [打开14 题验收包](policy-check)　·　[下载离线复核网页](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/policy-check/review.html)
 
-## 02　经营周报 · Metabase
+## 05　经营周报 · Metabase
 
 [Gojek · 厂商案例](https://www.metabase.com/case-studies/go-jek)　·　[GitHub 原项目](https://github.com/metabase/metabase)　·　[项目许可](https://github.com/metabase/metabase/blob/master/LICENSE.txt)
 
@@ -40,7 +79,7 @@
 
 [打开两条只读 SQL](queue-review)　·　[周报 SQL](queue-review/query.sql)　·　[积压明细 SQL](queue-review/backlog.sql)
 
-## 03　流程自动化 · n8n
+## 06　流程自动化 · n8n
 
 [Delivery Hero · 厂商案例](https://n8n.io/case-studies/delivery-hero/)　·　[GitHub 原项目](https://github.com/n8n-io/n8n)　·　[项目许可](https://github.com/n8n-io/n8n/blob/master/LICENSE.md)
 
@@ -52,7 +91,7 @@
 
 [打开手动工作流 JSON](request-review)　·　[下载工作流](https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/request-review/request-review.json)
 
-## 04　AI 日报质检 · Langfuse
+## 07　AI 日报质检 · Langfuse
 
 [LINE Ads · 团队自述](https://techblog.lycorp.co.jp/en/ai-agent-ad-report-automation)　·　[GitHub 原项目](https://github.com/langfuse/langfuse)　·　[项目许可](https://github.com/langfuse/langfuse/blob/main/LICENSE)
 
@@ -64,7 +103,7 @@
 
 [打开日报追查演练](report-review.md)
 
-## 05　客服协作 · Chatwoot
+## 08　客服协作 · Chatwoot
 
 [FairDee · 厂商案例](https://www.chatwoot.com/case-studies/fair-dee)　·　[GitHub 原项目](https://github.com/chatwoot/chatwoot)　·　[项目许可](https://github.com/chatwoot/chatwoot/blob/develop/LICENSE)
 
@@ -80,7 +119,8 @@ FairDee 接入 LINE，厂商案例记录了 180 多名客服的使用情况，�
 
 - 交互版的情景切换、作答、编辑和试点单导出使用 Node.js 内存 DOM 测试。在此目录运行 `node --test fieldbook.test.cjs`。
 - 制度问答用人工编写的样例，在本地交叉核对了网页和 Python 汇总。客服查询在 SQLite 内存数据库运行。IT 工作流测试了节点脚本和连接结构。两份桌面演练含虚构的业务记录与核对答案。
-- 尚未连接这五个第三方生产系统。演练文件由 Reach Studio 独立编写，未复用客户数据、专有配置或第三方软件发行包。各项目授权条件不同，部署、嵌入或商用前请查看拟用版本的许可。
+- ProofPress、MixLens 与 Deal Drift 在本地验证规则、导入或编辑、示例输出和交互逻辑。浏览器交互测试使用模拟环境，尚未实测浏览器排版和打印效果。
+- 尚未连接这八个第三方生产系统。演练文件由 Reach Studio 独立编写，未复用客户数据、专有配置或第三方软件发行包。各项目授权条件不同，部署、嵌入或商用前请查看拟用版本的许可。
 
 ## 一周后如何复盘
 

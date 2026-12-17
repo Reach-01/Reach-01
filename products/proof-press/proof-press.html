@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>ProofPress · 内容发布校对台</title>
+<style>
+:root{--ink:#112939;--quiet:#526771;--line:#dce3e3;--leaf:#066b56;--rose:#963a22;--paper:#f6f5ef;--pale:#e6f7ef;--warm:#fff0e4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{border:1px solid #c6d3d5;background:white;border-radius:7px;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.5;min-height:39px}
+button:is(:hover,:focus-visible):enabled{border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf)}button:disabled{opacity:.46;cursor:not-allowed}button.solid{background:var(--leaf);color:white;border-color:var(--leaf)}
+button.soft{background:#e2f3ec;color:#075d4d;border-color:#cae5d9}button.quiet{color:var(--quiet);border-color:transparent;background:transparent;padding-inline:7px}
+:focus-visible{outline:3px solid #3f9de0;outline-offset:3px}input,textarea,select{display:block;width:100%;min-width:0;border:1px solid #cbd6d7;background:white;border-radius:7px;padding:8px 10px;color:var(--ink);font-size:15px;line-height:1.45}
+textarea{resize:vertical;min-height:80px}select{height:41px}label{display:block;color:var(--quiet);font-size:13px;font-weight:550;margin:10px 0 0;min-width:0}
+label input,label textarea,label select{font-weight:400;margin-top:5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h1,h2,h3,p,ul{margin:0}h1{font-size:22px;letter-spacing:-.35px}h2{font-size:17px;line-height:1.45}h3{font-size:16px}
+a{color:var(--leaf)}small,.muted{font-size:13px;color:var(--quiet)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{justify-content:space-between}.wrap{width:min(1380px,94%);margin:auto}.pad{padding:19px 0}
+header{background:#0e2636;color:#fff}header small{color:#a8e4ce;letter-spacing:.7px}header button{background:transparent;border-color:#47606d;color:#f3f6f6;font-size:13px;min-height:36px;padding:7px 10px}
+header button:is(:hover,:focus-visible):enabled{background:#264756;border-color:#99efd2;box-shadow:none}header button:last-of-type{background:#a3f3d7;border-color:#a3f3d7;color:#0d352c}header button:last-of-type:hover{color:white}
+.logo{width:32px;flex:none}.brand{font-weight:700;font-size:21px;letter-spacing:-.6px}.tag{display:inline-block;max-width:100%;font-size:12px;font-weight:650;padding:3px 8px;border-radius:5px;overflow-wrap:anywhere}
+.bad{background:var(--warm);color:var(--rose)}.ok{background:var(--pale);color:#06654d}.wait{background:#eaf0f3;color:#395366}.overline{font-size:12px;color:var(--leaf);font-weight:700;letter-spacing:1.4px}
+.front{padding:21px 0 0}.front .muted{margin-top:3px}.publish{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.document{display:grid;grid-template-columns:minmax(0,1fr) 178px minmax(215px,.5fr);align-items:end;gap:18px;margin:9px 0 17px}
+#headline{font-size:20px;line-height:1.15;font-weight:650}#date,#headline{height:45px}.summary{padding-bottom:4px}.track{overflow:hidden;height:6px;border-radius:20px;background:#d8e0df;margin-top:9px}.track span{display:block;height:100%;background:var(--leaf);transition:width .15s}
+.board{display:grid;grid-template-columns:minmax(215px,.85fr) minmax(340px,1.58fr) minmax(310px,1.12fr);align-items:start;gap:15px}.board>*{min-width:0}.box{border:1px solid var(--line);background:white;border-radius:13px;padding:18px;box-shadow:0 2px 6px #30485304}
+.rail{padding:17px 12px}.rail>.row,.rail>.muted{padding-inline:5px}.rail>.muted{margin:10px 0}#list{max-height:550px;overflow:auto;display:grid;gap:7px;padding:3px}
+button.item{width:100%;min-width:0;font-weight:500;text-align:left;padding:11px 10px;border:1px solid #edf0ee;line-height:1.6}
+.item .meta{font-size:12px;margin:0 0 6px;color:#536b79;display:flex;justify-content:space-between;align-items:center;gap:4px}.item .excerpt{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.item[aria-pressed=true]{background:#f0fbf6;border-color:#54aa8e;box-shadow:inset 3px 0 #098466}.full{width:100%}.rail .full{margin-top:9px}
+#bodyText{font-size:18px;line-height:1.8;min-height:121px}.rule{border-top:1px solid var(--line);margin:16px 0}
+#diagnosis{border-radius:8px;padding:13px;margin:15px 0 10px;font-size:14px;overflow-wrap:anywhere}#diagnosis ul{padding-left:19px;margin-top:5px}
+#diagnosis li+li{margin-top:4px}.consent{display:flex;align-items:start;gap:8px;color:#264a58;font-size:14px;font-weight:500;margin-bottom:14px}
+.consent input{flex:none;width:17px;height:17px;accent-color:var(--leaf);margin-top:3px}
+.tiny{font-size:12px;min-height:30px;padding:5px 8px}.hint{margin-top:9px;overflow-wrap:anywhere}.tools{margin-top:13px}
+#linked{margin:11px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.sourceBox{background:#fbfdfc}.sourceBox .pair{gap:9px}.sourceBox label{margin-top:9px}.sourceBox .emph{background:#e7f5ef;border-radius:8px;padding:10px 11px;font-size:13px;color:#175b48;margin-top:12px;overflow-wrap:anywhere}
+#toast{margin:4px 0 10px;color:#07534a;background:#e1f5ed;border-radius:6px;padding:8px 11px;font-size:14px}
+#toast.warn{background:#ffeddf;color:var(--rose)}.help{margin:17px auto 0;font-size:14px;color:#425d65;overflow-wrap:anywhere}.help summary{cursor:pointer;font-weight:620}.help p{margin-top:10px}
+footer{padding:16px 0 29px;font-size:13px;color:var(--quiet)}dialog{color:inherit;background:#fff;border:1px solid #ccd6d3;border-radius:14px;max-width:min(870px,95vw);max-height:92vh;padding:21px;width:100%;box-shadow:0 24px 100px #10253566}
+dialog::backdrop{background:#0d24338c}.previewbar{position:sticky;z-index:1;top:-21px;background:white;border-bottom:1px solid #e5ecec;padding-block:10px;margin-bottom:12px}
+#bulkText{min-height:230px}dialog .row:last-child{margin-top:12px}
+@media(max-width:1120px){.board{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.rail{grid-column:span 2;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.rail>.muted{display:none}.rail .full{margin:0}.rail>.row{grid-row:1}#list{grid-column:span 2;display:flex;overflow:auto;grid-row:2}button.item{flex:0 0 221px}.rail>.full{grid-column:2;grid-row:1}.document{grid-template-columns:minmax(0,1fr) 172px}.summary{grid-column:span 2}.track{margin-top:4px}}
+@media(max-width:740px){.wrap{width:94%}.pad{padding:13px 0}.front{padding-top:14px}.board{grid-template-columns:minmax(0,1fr);gap:11px}.rail{grid-column:span 1}.rail .row{gap:4px}.rail .full{padding:5px 8px;font-size:13px}.document{grid-template-columns:minmax(0,1fr);gap:1px}.summary{grid-column:span 1;padding-top:13px}#headline{font-size:17px}.box{padding:14px}.rail{padding:11px}label input,label textarea,label select{font-size:16px}header .row{gap:6px}.pair{grid-template-columns:1fr}.unitline{grid-template-columns:1fr 1fr}.buttons{gap:6px}.publish button{font-size:14px}.front .row{gap:8px}.sourceBox .pair{gap:1px}.sourceBox .unitline{gap:9px}.editor .pair{gap:1px}.rail button.item{flex-basis:177px}.rail .row .tag{display:none}.previewbar{position:static}}
+</style>
+<style id="paperStyle">
+.paper{box-sizing:border-box;max-width:795px;margin:0 auto;background:#fcfbf7;color:#142c38;padding:clamp(22px,5vw,54px);font:17px/1.9 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;border-top:6px solid #02684f}
+.paper .stamp,.paper .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:600 13px/1.6 system-ui,sans-serif;color:#16624f;letter-spacing:.8px}
+.paper h1{font:700 clamp(29px,5vw,45px)/1.38 Georgia,"Songti SC",SimSun,serif;letter-spacing:-.5px;margin:23px 0 29px}
+.paper section{padding:19px 0;border-top:1px solid #d7dedb;break-inside:avoid}
+.paper .n{font:500 24px/1.4 Georgia,serif;color:#137760}.paper p{margin:8px 0 6px;font-size:18px;white-space:pre-wrap}
+.paper .context{font:400 14px/1.7 system-ui,sans-serif;color:#4e6874}.paper .bar{border-top:1px solid #d7dedb;padding-top:19px;margin-top:8px}
+@media print{@page{size:A4;margin:16mm}.paper{max-width:none;padding:0;background:white;border-top:none}.paper h1{font-size:26px}.paper p{font-size:14px}.paper section{padding:10px 0}.paper .context{font-size:12px}.paper .n{font-size:18px}}
+</style></head>
+<body>
+<header><div class="wrap pad row spread">
+<div class="row"><svg aria-hidden="true" viewBox="0 0 60 42" class="logo"><path fill="#8ef1d1" d="M0 0H56L42 14H0ZM0 21H26L12 35H0Z"/><path fill="#63aaff" d="M30 21H46L60 40H44Z"/></svg><div class="brand">ProofPress</div><small>Reach Studio</small></div>
+<div class="row"><button id="new">新建</button><button id="example">错误示例</button><button id="fixed">修正示例</button><button id="open">载入草稿</button><input type="file" accept=".json,application/json" id="file" hidden><button id="save">保存草稿 ↓</button></div>
+</div></header>
+<main class="wrap">
+<div class="front row spread">
+<div><div class="row"><h1>内容发布校对台</h1><span class="tag wait" id="origin"></span></div><p class="muted">每段只写一个指标。逐项核实来源和措辞后，再导出公开稿。</p></div>
+<div class="publish"><button id="preview">成稿预览</button><button id="txt">纯文本 ↓</button><button class="solid" id="html">发布版 HTML ↓</button></div></div>
+<div class="document">
+<label>公开标题 · 数字写在正文<input id="headline" maxlength="90" autocomplete="off"></label>
+<label>计划发布日期<input type="date" id="date"></label>
+<div class="summary"><div class="row spread"><b id="progress"></b><span class="muted" id="count"></span></div><div class="track"><span id="bar"></span></div></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<div class="board">
+<nav class="box rail" aria-label="段落"><div class="row spread"><h2>段落</h2><button class="tiny soft" id="add">＋ 新增</button></div>
+<p class="muted">按发布顺序逐段检查。</p>
+<div id="list"></div><button class="full" id="paste">粘贴多行初稿</button></nav>
+<section class="box editor">
+<div class="row spread"><h2 id="index">正文</h2><div class="row"><button id="prev" class="tiny">上一段</button><button id="next" class="tiny">下一段</button></div></div>
+<label>公开正文<textarea id="bodyText" maxlength="600" rows="3" placeholder="例如，资料的一次通过率为 89%。"></textarea></label>
+<div class="pair"><label>公开范围<input id="scope" maxlength="90" placeholder="例如，全部试用团队"></label>
+<label>公开统计期<input id="period" maxlength="70" placeholder="例如，2026 年 11 月"></label></div>
+<p id="linked" class="muted"></p>
+<div id="diagnosis" role="status"></div>
+<label class="consent"><input type="checkbox" id="ack"><span>我已核对原始材料、标题和本段的语义、样本及公开授权。</span></label>
+<button class="solid full" id="approve">确认本段并继续</button>
+<div class="row spread tools"><div class="row"><button class="tiny" id="up">上移</button><button class="tiny" id="down">下移</button></div><button class="quiet tiny" id="remove">删除本段</button></div>
+</section>
+<aside class="box sourceBox">
+<div class="row spread"><h2>事实清单</h2><button class="tiny soft" id="newFact">＋ 新来源</button></div>
+<label>选择查看的来源 · 切换不会改稿<select id="choose"></select></label>
+<div id="reference" class="emph"></div>
+<div class="row tools"><button id="bind" class="soft">绑定到本段</button><button id="copy">沿用范围和统计期</button></div>
+<label>来源编号<input id="id" maxlength="36" placeholder="F-01"></label>
+<div class="pair unitline"><label>数字<input id="amount" maxlength="22" inputmode="decimal" placeholder="89"></label><label>单位<select id="unit"></select></label></div>
+<label>材料适用范围<input id="sourceScope" maxlength="90"></label>
+<label>材料统计期<input id="sourcePeriod" maxlength="70"></label>
+<div class="pair"><label>可公开起日<input type="date" id="start"></label><label>可公开止日<input type="date" id="end"></label></div>
+<label>内部依据 · 只随草稿保存<textarea id="internal" maxlength="400" rows="2" placeholder="记录可追溯的材料名、页码、分母或内部核准号。"></textarea></label>
+<p class="muted hint">同一来源被修改后，相关段落都要重审。修改编号后要重新绑定。请勿填写敏感原件或密钥。</p>
+<button class="quiet tiny tools" id="deleteFact">移除这条来源</button>
+</aside>
+</div>
+<details class="help box"><summary>两分钟试用说明、规则和边界</summary>
+<p>打开错误示例。第一段应把 98% 改回 89%。第二段核实单位和样本范围。第三段需核对统计期和过期来源。第四段需要找到对应材料。点击「修正示例」可对照改法，四段都需要你亲自复核。</p>
+<p>新建时按行粘贴 AI 初稿。每段只使用一个非负阿拉伯数字和一个支持的单位，数字不能带千分位。关联一条事实，核对公开范围和统计期。来源的公开有效期按计划发布日期检查，含起止当天。实际发布前请更新日期。</p>
+<p>程序检查数字、单位、标签、有效期与绑定关系，不判断因果、限定词、中文数字、授权真伪或文稿中未注明的口径。每句和标题都要由人核对。草稿 JSON 包含内部依据，重新载入时清空确认。预览与下载仅含公开字段。浏览器无法替你审查这些字段里的敏感信息。</p>
+</details>
+</main>
+<footer class="wrap">Reach Studio　·　本地运行，不调用模型，不上传或自动发布。关闭或刷新前请保存草稿。</footer>
+<dialog id="look" aria-label="成稿预览"><div class="row spread previewbar"><b id="previewTitle"></b><button id="close">返回校对</button></div><div id="paper"></div></dialog>
+<dialog id="bulk" aria-label="粘贴多行初稿"><h2>按行拆成段落</h2><label>每个非空行对应一段。追加到现有文稿末尾，空白首段会被替换。<textarea id="bulkText" maxlength="61000" placeholder="把文章拆为每行一个指标，按原顺序粘贴。"></textarea></label><p class="muted" id="bulkNote"></p><div class="row"><button id="cancel">取消</button><button class="solid" id="append">追加到文稿</button></div></dialog>
+
+<script id="core">
+'use strict'
+const Press=(()=>{
+  const units=['%','个百分点','分钟','小时','秒','天','周','个月','份','条','家','件','人','人次','户','单','个','项','次','场','元','万元','万次','倍','页','款','组','个工作日','万条','万人','套','张']
+  const unitOrder=[...units].sort((a,b)=>b.length-a.length)
+  const idOK=id=>/^[\p{L}0-9][\p{L}0-9._-]{0,35}$/u.test(id)
+  const dateOK=d=>/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d
+  const valOK=s=>/^(0|[1-9][0-9]{0,14})(\.[0-9]{1,6})?$/.test(s)
+  const canon=s=>s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s
+  const clean=s=>s.trim()
+  const claim=()=>({text:'',scope:'',period:'',ref:''})
+  const fact=()=>({id:'',amount:'',unit:'%',scope:'',period:'',start:'',end:'',internal:''})
+  const blank=date=>({schema:'proofpress/1',sample:false,headline:'',date,claims:[claim()],facts:[fact()]})
+  function sample(correct=false){
+    const d=blank('2026-12-18'),scope='全部试用团队',period='2026 年 11 月'
+    d.sample=true;d.headline='资料入库前，我们多做了一次检查'
+    d.facts=[
+      ['89','%','内部资料 A · 入库校验底表。1,000 份中 890 份初检通过。'],
+      ['12','分钟','内部资料 B · 客服组人工计时统计，仅统计该组复核过的资料。'],
+      ['316','条','内部资料 C · 十月去重记录，旧口径已过公开期。'],
+      ['316','条','内部资料 D · 十一月去重报告。只统计疑似重复，不等于实际重复。'],
+      ['24','家','内部资料 E · 调研回收统计，按企业名称合并重复提交。']
+    ].map(([amount,unit,internal],i)=>({id:'F-0'+(i+1),amount,unit,internal,
+      scope:i===1?'客服试用团队':scope,period:i===2?'2026 年 10 月':period,
+      start:i===2?'2026-11-01':'2026-12-01',end:i===2?'2026-11-30':'2026-12-31'}))
+    d.claims=[
+      {scope,period,ref:'F-01',text:'纳入试用的资料中，'+(correct?'89':'98')+'% 通过了初次校验。'},
+      {scope:correct?'客服试用团队':scope,period,ref:'F-02',text:'每份资料的人工复核平均用时 12 '+(correct?'分钟':'秒')+'。'},
+      {scope,period,ref:correct?'F-04':'F-03',text:'平台自动标记了 316 条可能重复的记录。'},
+      {scope,period,ref:correct?'F-05':'',text:'试点结束时，已有 24 家企业提交了使用反馈。'}
+    ]
+    return d
+  }
+  function restore(text){
+    if(typeof text!=='string'||text.length>1200000)throw Error('草稿过大。')
+    let d
+    try{d=JSON.parse(text)}catch{throw Error('草稿不是有效 JSON。')}
+    const shape=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))
+    const field=(v,n)=>typeof v==='string'&&v.length<=n&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(v)
+    if(!shape(d,['schema','sample','headline','date','claims','facts'])||d.schema!=='proofpress/1'||typeof d.sample!=='boolean'||
+      !field(d.headline,90)||!field(d.date,10)||(d.date&&!dateOK(d.date))||
+      ![d.claims,d.facts].every(a=>Array.isArray(a)&&a.length>=1&&a.length<=100))throw Error('草稿版本或字段有误，请用本工具保存的 JSON。')
+    d.claims.forEach((c,i)=>{
+      if(!shape(c,Object.keys(claim()))||typeof c.text!=='string'||c.text.length>600||/[\u0000\r]/u.test(c.text)||!field(c.scope,90)||!field(c.period,70)||!field(c.ref,36))throw Error('第 '+(i+1)+' 段格式有误。')
+    })
+    d.facts.forEach((f,i)=>{
+      if(!shape(f,Object.keys(fact()))||!field(f.id,36)||!field(f.amount,22)||!units.includes(f.unit)||!field(f.scope,90)||!field(f.period,70)||
+        ![f.start,f.end].every(s=>typeof s==='string'&&(!s||dateOK(s)))||typeof f.internal!=='string'||f.internal.length>400||/[\0\r]/.test(f.internal))throw Error('第 '+(i+1)+' 条来源格式有误。')
+    })
+    return d
+  }
+  function check(d,c){
+    const out=[]
+    if(!clean(d.headline)||/\p{N}/u.test(d.headline))out.push('标题必填，数字请移到正文。')
+    if(!dateOK(d.date))out.push('请填写有效的计划发布日期。')
+    if(!clean(c.scope)||!clean(c.period))out.push('请补全公开范围和统计期。')
+    if(/[\r\n\t\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(c.text+c.scope+c.period+d.headline))out.push('一段只写一行，请去除换行和控制字符。')
+    const tokens=[...c.text.matchAll(/\d+(?:\.\d+)?/g)]
+    let value='',unit=''
+    if(tokens.length!==1||/\p{N}/u.test(c.text.replace(/[0-9]/g,'')))out.push('每段只填一个阿拉伯数字，不带千分位。')
+    else {
+      value=tokens[0][0]
+      const before=c.text.slice(0,tokens[0].index).trimEnd(),tail=c.text.slice(tokens[0].index+value.length).trimStart().replace(/^％/,'%')
+      if(!valOK(value)||/[.+＋－−\-负]/.test(before.slice(-1)))out.push('请填写非负常规数字，整数最多 15 位，小数最多 6 位。')
+      unit=unitOrder.find(u=>tail.startsWith(u))||''
+      if(!unit||/^[%％\/／]/.test(tail.slice(unit.length).trimStart()))out.push('数字后需紧跟清单中的单一单位。')
+    }
+    const matched=d.facts.filter(f=>f.id===c.ref)
+    if(!c.ref||!matched.length)out.push('这段没有可用来源。请在事实清单选择并绑定。')
+    else if(matched.length>1)out.push('来源编号重复，请先改为唯一编号。')
+    else {
+      const f=matched[0]
+      if(!idOK(f.id))out.push('来源编号须由文字、数字、点、横线或下划线组成，以文字或数字开头。')
+      if(!clean(f.internal))out.push('请记录内部依据，方便复核人找到原始材料。')
+      if(!valOK(f.amount))out.push('来源数字须填非负常规数字，整数最多 15 位，小数最多 6 位。')
+      else if(value&&canon(f.amount)!==canon(value))out.push('数字不一致。来源记录为 '+f.amount+f.unit+'。')
+      if(unit&&unit!==f.unit)out.push('单位不一致。来源单位为「'+f.unit+'」。')
+      if(!clean(f.scope)||clean(f.scope)!==clean(c.scope))out.push('适用范围不一致。请核对样本。')
+      if(!clean(f.period)||clean(f.period)!==clean(c.period))out.push('统计期不一致。请核对材料时间。')
+      if(!dateOK(f.start)||!dateOK(f.end)||f.start>f.end)out.push('请填写有效的可公开起止日。')
+      else if(dateOK(d.date)&&d.date<f.start)out.push('按计划发布日期，这条来源尚未生效。')
+      else if(dateOK(d.date)&&d.date>f.end)out.push('按计划发布日期，这条来源已过期。')
+    }
+    return out
+  }
+  const mark=(d,c)=>JSON.stringify([d.sample,d.headline,d.date,c,d.facts.filter(f=>f.id===c.ref)])
+  const status=(d,approvals)=>d.claims.map(c=>{
+    const issues=check(d,c)
+    return {issues,approved:!issues.length&&approvals.get(c)===mark(d,c)}
+  })
+  const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
+  function article(d){
+    const prefix=d.sample?'虚构演示　·　':''
+    const sections=d.claims.map((c,i)=>'<section><span class="n">'+String(i+1).padStart(2,'0')+'</span><p>'+safe(clean(c.text))+'</p><div class="context">'+safe(clean(c.scope))+'　/　'+safe(clean(c.period))+'</div></section>').join('')
+    return '<article class="paper"><div class="stamp"><span>'+prefix+'业务简报</span><time>'+safe(d.date)+'</time></div><h1>'+safe(clean(d.headline))+'</h1>'+sections+'<div class="bar"><span>'+prefix+'业务简报</span><span>END</span></div></article>'
+  }
+  function release(d,approvals,format,style){
+    restore(JSON.stringify(d))
+    if(!status(d,approvals).every(x=>x.approved))throw Error('请解决全部提示并逐段确认。')
+    if(format==='txt')return (d.sample?'【虚构演示】\n':'')+clean(d.headline)+'\n'+d.date+'\n\n'+d.claims.map(c=>clean(c.text)+'\n'+clean(c.scope)+'　/　'+clean(c.period)).join('\n\n')+'\n'
+    if(format!=='html')throw Error('不支持的格式。')
+    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; style-src \'unsafe-inline\'; form-action \'none\'"><title>'+safe(clean(d.headline))+'</title><style>body{margin:0;background:#fcfbf7}'+style+'</style></head><body>'+article(d)+'</body></html>'
+  }
+  return Object.freeze({units,idOK,blank,sample,restore,claim,fact,check,mark,status,article,release})
+})()
+</script>
+<script id="ui">
+'use strict'
+;(()=>{
+  const $=id=>document.getElementById(id)
+  const add=(tag,parent,txt,cls='')=>{const elem=document.createElement(tag);elem.textContent=txt;elem.className=cls;parent.appendChild(elem);return elem}
+  const sources={id:'id',amount:'amount',unit:'unit',sourceScope:'scope',sourcePeriod:'period',start:'start',end:'end',internal:'internal'}
+  const claims={bodyText:'text',scope:'scope',period:'period'}
+  const approvals=new Map()
+  let doc,ci=0,fi=0,dirty=false,revision=0
+  const here=()=>doc.claims[ci],src=()=>doc.facts[fi]
+  const message=(s='',warn=false)=>{$('toast').textContent=s;$('toast').className=warn?'warn':'';$('toast').hidden=!s}
+  const changed=()=>{dirty=true;revision++;message();$('ack').checked=false}
+  const canReplace=()=>!dirty||confirm('当前修改将被替换。若有需要请先取消，保存草稿后再继续。')
+  const factView=()=>{
+    $('choose').replaceChildren()
+    doc.facts.forEach((f,i)=>{const o=add('option',$('choose'),(f.id||'未编号')+' · '+(f.amount||'–')+f.unit+' · '+(f.period||'未填统计期'));o.value=String(i)})
+    $('choose').value=String(fi)
+    const f=src()
+    $('reference').textContent=[(f.amount||'–')+f.unit,f.scope||'待填适用范围',f.period||'待填统计期'].join('　/　')
+    $('copy').disabled=!f.id||here().ref!==f.id||doc.facts.filter(s=>s.id===f.id).length!==1
+    $('bind').disabled=!Press.idOK(f.id)||doc.facts.filter(s=>s.id===f.id).length!==1
+    $('deleteFact').disabled=doc.facts.length===1
+  }
+  function render(){
+    const all=Press.status(doc,approvals),n=all.length
+    const done=all.filter(x=>x.approved).length,stuck=all.filter(x=>x.issues.length).length
+    $('progress').textContent=done===n?'可导出公开稿':'已确认 '+done+' / '+n
+    $('count').textContent=stuck+' 段待核实'
+    $('bar').style.width=done*100/n+'%'
+    $('txt').disabled=$('html').disabled=done!==n
+    $('origin').textContent=doc.sample?'虚构示例':'自填文稿'
+    $('list').replaceChildren()
+    all.forEach((s,i)=>{
+      const b=add('button',$('list'),'','item')
+      b.setAttribute('aria-pressed',String(i===ci))
+      const m=add('span',b,String(i+1).padStart(2,'0'),'meta')
+      add('span',m,s.approved?'已确认':s.issues.length?s.issues.length+' 项待查':'待人审','tag '+(s.approved?'ok':s.issues.length?'bad':'wait'))
+      add('span',b,doc.claims[i].text||'新段落','excerpt')
+      b.onclick=()=>select(i)
+    })
+    $('index').textContent='正文　'+(ci+1)+' / '+n
+    $('prev').disabled=$('up').disabled=ci===0
+    $('next').disabled=$('down').disabled=ci===n-1
+    $('remove').disabled=n===1
+    $('add').disabled=n>=100
+    $('newFact').disabled=doc.facts.length>=100
+    $('linked').textContent=here().ref?'当前绑定　'+here().ref:'当前未绑定'
+    const s=all[ci],result=$('diagnosis')
+    result.replaceChildren()
+    result.className=s.issues.length?'bad':'ok'
+    add('b',result,s.issues.length?'需核实 '+s.issues.length+' 项':s.approved?'已完成人工确认':'格式与绑定检查通过，请人工核实')
+    if(s.issues.length){
+      const ul=add('ul',result,'')
+      s.issues.forEach(issue=>add('li',ul,issue))
+    }
+    $('ack').checked=s.approved||(!s.issues.length&&$('ack').checked)
+    $('ack').disabled=Boolean(s.issues.length)||s.approved
+    $('approve').disabled=Boolean(s.issues.length)||(!s.approved&&!$('ack').checked)
+    $('approve').textContent=s.approved?'撤销本段确认':done===n-1?'确认最后一段':'确认本段并继续'
+    factView()
+  }
+  function fillFact(){for(const [id,key] of Object.entries(sources))$(id).value=src()[key]}
+  function select(i){
+    ci=i
+    const ix=doc.facts.findIndex(f=>f.id&&f.id===here().ref)
+    if(ix>=0)fi=ix
+    $('ack').checked=false
+    for(const [id,key] of Object.entries(claims))$(id).value=here()[key]
+    fillFact();render()
+    const rail=$('list'),active=rail.children[ci]
+    if(active&&active.getBoundingClientRect){
+      const a=active.getBoundingClientRect(),r=rail.getBoundingClientRect()
+      rail.scrollTop+=a.top<r.top?a.top-r.top:Math.max(0,a.bottom-r.bottom)
+      rail.scrollLeft+=a.left<r.left?a.left-r.left:Math.max(0,a.right-r.right)
+    }
+  }
+  function load(d){
+    doc=d;revision++;fi=0;dirty=false;approvals.clear()
+    $('headline').value=d.headline;$('date').value=d.date
+    $('bulkText').value='';$('paper').replaceChildren()
+    message();select(0)
+  }
+  function insert(rows){
+    const takeFirst=doc.claims.length===1&&!Object.values(here()).some(Boolean)
+    const start=takeFirst?0:doc.claims.length
+    if(start+rows.length>100)return false
+    doc.claims.splice(start,takeFirst?1:0,...rows)
+    approvals.clear();changed();select(start)
+    return true
+  }
+  const shift=diff=>{
+    const ix=ci+diff
+    if(ix<0||ix>=doc.claims.length)return
+    ;[doc.claims[ix],doc.claims[ci]]=[here(),doc.claims[ix]]
+    approvals.clear();changed();select(ix)
+  }
+  for(const u of Press.units)add('option',$('unit'),u).value=u
+  for(const k of ['headline','date'])$(k).oninput=()=>{doc[k]=$(k).value;approvals.clear();changed();render()}
+  for(const [id,k] of Object.entries(claims))$(id).oninput=()=>{here()[k]=$(id).value;approvals.delete(here());changed();render()}
+  for(const [id,k] of Object.entries(sources))$(id).oninput=()=>{
+    const old=src().id
+    src()[k]=$(id).value
+    doc.claims.forEach(c=>{if(c.ref===old||c.ref===src().id)approvals.delete(c)})
+    changed();render()
+  }
+  $('choose').onchange=()=>{fi=Number($('choose').value);fillFact();factView()}
+  $('bind').onclick=()=>{
+    if($('bind').disabled)return
+    here().ref=src().id;approvals.delete(here());changed();render()
+  }
+  $('copy').onclick=()=>{
+    if($('copy').disabled)return
+    if((here().scope||here().period)&&!confirm('按绑定材料改写范围与统计期？请同时核对原句是否仍然成立。'))return
+    here().scope=src().scope;here().period=src().period
+    approvals.delete(here());changed();select(ci)
+  }
+  $('newFact').onclick=()=>{
+    if(doc.facts.length>=100)return
+    const fresh=Press.fact()
+    let n=doc.facts.length+1
+    while(doc.facts.some(f=>f.id==='F-'+String(n).padStart(2,'0')))n++
+    fresh.id='F-'+String(n).padStart(2,'0')
+    doc.facts.push(fresh);fi=doc.facts.length-1
+    changed();fillFact();render();$('id').focus()
+  }
+  $('deleteFact').onclick=()=>{
+    if(doc.facts.length<=1||!confirm('移除所选来源？绑定到该编号的段落需要重新核对。'))return
+    doc.claims.forEach(c=>{if(c.ref===src().id)approvals.delete(c)})
+    doc.facts.splice(fi,1);fi=Math.min(fi,doc.facts.length-1)
+    changed();fillFact();render()
+  }
+  $('ack').onchange=()=>render()
+  $('approve').onclick=()=>{
+    if(approvals.has(here())){
+      approvals.delete(here());changed();render();return
+    }
+    if(!$('ack').checked||Press.check(doc,here()).length)return
+    approvals.set(here(),Press.mark(doc,here()))
+    changed()
+    for(let t=1;t<doc.claims.length;t++){
+      const index=(ci+t)%doc.claims.length
+      if(!approvals.has(doc.claims[index])){select(index);return}
+    }
+    render();message('所有段落已确认。请预览完整上下文，再下载公开稿。')
+  }
+  $('prev').onclick=()=>{if(ci)select(ci-1)}
+  $('next').onclick=()=>{if(ci<doc.claims.length-1)select(ci+1)}
+  $('up').onclick=()=>shift(-1);$('down').onclick=()=>shift(1)
+  $('add').onclick=()=>{insert([Press.claim()]);$('bodyText').focus()}
+  $('remove').onclick=()=>{
+    if(doc.claims.length<=1||!confirm('删除这一段？调整文稿结构后需重新确认全文。'))return
+    doc.claims.splice(ci,1);approvals.clear();changed();select(Math.min(ci,doc.claims.length-1))
+  }
+  $('paste').onclick=()=>{$('bulkNote').textContent='每段最多 600 个字符，全稿最多 100 段。结构改变后需重审全文。';$('bulk').showModal()}
+  $('cancel').onclick=()=>$('bulk').close()
+  $('append').onclick=()=>{
+    const lines=$('bulkText').value.split(/\r\n?|\n/).map(x=>x.trim().replace(/\t/g,' ')).filter(Boolean)
+    if(!lines.length||lines.some(x=>x.length>600)){$('bulkNote').textContent='请填至少一行，每段最多 600 个字符。';return}
+    if(!insert(lines.map(text=>({...Press.claim(),text})))){$('bulkNote').textContent='追加后超过 100 段。';return}
+    $('bulkText').value='';$('bulk').close()
+  }
+  $('preview').onclick=()=>{
+    $('previewTitle').textContent=$('html').disabled?'内部预览 · 尚未放行':'公开稿预览'
+    $('paper').innerHTML=Press.article(doc)
+    $('look').showModal()
+  }
+  $('close').onclick=()=>$('look').close()
+  $('new').onclick=()=>{
+    const n=new Date(),date=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-')
+    if(canReplace())load(Press.blank(date))
+  }
+  $('example').onclick=()=>{if(canReplace())load(Press.sample())}
+  $('fixed').onclick=()=>{if(canReplace())load(Press.sample(true))}
+  function download(name,data,mime){
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}))
+    a.download=name;document.body.appendChild(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  $('save').onclick=()=>{
+    try{
+      const text=JSON.stringify(doc,null,2)
+      Press.restore(text)
+      download('ProofPress-Draft.json',text,'application/json')
+      message('已请求下载内部草稿，含依据和编号，切勿作为公开稿发送。载入时需要重审。')
+    }catch(e){message(e.message,true)}
+  }
+  $('open').onclick=()=>$('file').click()
+  let sequence=0
+  $('file').onchange=async()=>{
+    const f=$('file').files[0];$('file').value=''
+    if(!f)return
+    const current=++sequence,r=revision
+    try{
+      if(f.size>4000000)throw Error('请选择小于 4 MB 的草稿。')
+      const draft=Press.restore(await f.text())
+      if(current!==sequence)return
+      if(r!==revision){message('读取时文稿已变化，未覆盖，请重新选择。',true);return}
+      if(canReplace()){load(draft);message('已载入草稿，请按当前计划发布日期重审每一段。')}
+    }catch(e){if(current===sequence&&r===revision)message(e.message,true)}
+  }
+  for(const type of ['html','txt'])$(type).onclick=()=>{
+    try{
+      const text=Press.release(doc,approvals,type,$('paperStyle').textContent)
+      download('ProofPress-'+doc.date+'.'+type,text,type==='html'?'text/html':'text/plain')
+      message('已请求下载公开稿。请核对下载文件，确认后自行发布。')
+    }catch(e){message(e.message,true)}
+  }
+  load(Press.sample())
+})()
+</script></body></html>
