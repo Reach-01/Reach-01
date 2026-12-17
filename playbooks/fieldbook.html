@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reach Studio · 企业软件试用手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#132f3c;font:15px/1.72 -apple-system,BlinkMacSystemFont,system-ui,"Microsoft YaHei",sans-serif}a{color:#006b59;text-underline-offset:4px;text-decoration-thickness:1px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #3798ef;outline-offset:3px}
+header{background:#0a1b29;color:#fff}main,.head{max-width:1180px;margin:auto;width:93%}.head{padding:22px 0 42px;position:relative;overflow:hidden}.brand,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.brand{font-weight:700;position:relative;z-index:1}.brand span{font-size:12px;letter-spacing:1.5px;color:#98d8cb}
+.hero{position:relative;margin:26px 0 0;z-index:1}.hero p{color:#c0d7e5;margin-top:10px;max-width:72%}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:clamp(26px,3.8vw,44px);line-height:1.23;font-weight:680}h2{line-height:1.36;font-size:clamp(21px,2vw,28px);letter-spacing:-.3px}h3{font-size:17px}header .mark{width:31px;vertical-align:middle;margin-right:10px}.art{position:absolute;right:-6%;top:6%;width:43%;height:96%;opacity:.91}main{position:relative;margin-top:-21px;padding-bottom:55px}
+.tabset{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.tabset button{text-align:left;background:#fff;border:1px solid #dbe5e9;border-radius:11px;box-shadow:0 4px 12px #12334306;padding:15px 17px;font-weight:670;font-size:17px}
+.tabset small{display:block;font-size:12px;letter-spacing:.2px;font-weight:480;color:#637a89;margin-top:3px}
+.tabset button[aria-pressed=true]{background:#b1f3dc;border-color:#5ac9a4;color:#064b3c}.tabset button[aria-pressed=true] small{color:#0b6252}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:17px;margin:18px 0}.card{background:#fff;border:1px solid #dce6e8;border-radius:15px;padding:clamp(17px,2.2vw,27px);min-width:0}.mini{color:#5b7180;font-size:13px;line-height:1.64}.kicker{color:#087361;font-size:12px;font-weight:700;letter-spacing:1px}.rule{border-top:1px solid #e0e8ec;margin:21px 0}.case h2{margin:8px 0 17px}.case p{margin-top:8px}.links{display:flex;gap:15px;align-items:center;font-weight:600;font-size:14px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-block;background:#f0f5f8;color:#50707e;border-radius:6px;padding:3px 8px;font-size:12px}.exercise{background:#f3f7fb;border-radius:12px;padding:18px;margin-top:21px}.options{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.options button,.neutral{font-weight:600;font-size:14px;text-align:left;background:white;border:1px solid #cbdae1;border-radius:8px;padding:8px 12px}.options button[aria-pressed=true]{color:#175488;background:#dfeefb;border-color:#8fb8dd}.options button:hover,.neutral:hover,.tabset button:hover{border-color:#089372}
+#answer{padding:10px 12px;background:white;border-left:3px solid #169275;font-size:14px;margin-top:15px}
+label{display:block;font-size:13px;font-weight:620;margin-top:10px;color:#48616e;min-width:0}input,textarea{font-weight:450;font-size:15px;line-height:1.5;display:block;border-radius:7px;border:1px solid #cfdce1;width:100%;padding:8px 10px;color:#19313e;background:#fcfdfd;margin-top:4px;min-width:0}textarea{resize:vertical;min-height:70px}
+.fields{display:grid;grid-template-columns:1.05fr 1fr;gap:10px}.download{margin-top:16px;width:100%;font-weight:670;font-size:15px;color:#fff;background:#086856;padding:10px 16px;border:0;border-radius:8px}.download:hover{background:#035443}#status{padding-top:6px}.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}.tools a{text-decoration:none;color:inherit;line-height:1.55;background:#f0f6f6;border:1px solid #e1eaeb;padding:16px;border-radius:10px}.tools a:hover{border-color:#409984}.tools b,.tools small{display:block}.tools small{color:#0c6a5c;margin-bottom:9px}.tools span{display:block;margin-top:6px;font-size:13px;color:#496576}footer{font-size:13px;color:#516878;margin-top:22px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tabset button{padding:12px 10px;font-size:15px}.art{opacity:.48}}
+@media(max-width:650px){.art{display:none}.head .hero p{max-width:none}.brand span{font-size:11px}.tabset{display:flex;overflow:auto;scroll-snap-type:x mandatory;padding:3px 1px 6px}.tabset button{min-width:128px;scroll-snap-align:start}.tools{grid-template-columns:1fr}.hero{margin-top:18px}.card{padding:16px}.fields{grid-template-columns:1fr}input,textarea{font-size:16px}.exercise{padding:13px}.case h2{margin:8px 0 12px}.grid{margin-top:8px}}
+</style></head><body>
+<header><div class="head"><div class="brand"><div><svg class="mark" viewBox="0 0 60 48" aria-hidden="true"><path fill="#84efd0" d="M0 0H56L42 14H0ZM0 21H26L12 35H0Z"/><path fill="#63aaff" d="M30 21H46L60 40H44Z"/></svg>Reach Studio</div><span>FIELD NOTES　/　01</span></div>
+<div class="hero"><h1>哪件事，值得先试一周？</h1><p>从 5 家企业的使用记录出发，先做一道情景题，再带走一份可执行的试点单。</p></div>
+<svg viewBox="0 0 480 210" class="art" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#448ff3" stop-opacity="0"/><stop offset=".5" stop-color="#66b0fe"/><stop offset="1" stop-color="#76f7cc"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="1.3"><path d="M0 173 C170 -1 245 316 476 -40"/><path d="M0 172 C170 7 245 311 476 -37"/><path d="M0 171 C170 15 245 306 476 -34"/><path d="M0 170 C170 23 245 301 476 -31"/><path d="M0 169 C170 31 245 296 476 -28"/><path d="M0 168 C170 39 245 291 476 -25"/><path d="M0 167 C170 47 245 286 476 -22"/><path d="M0 166 C170 55 245 281 476 -19"/><path d="M0 165 C170 63 245 276 476 -16"/><path d="M0 164 C170 71 245 271 476 -13"/><path d="M0 163 C170 79 245 266 476 -10"/><path d="M0 162 C170 87 245 261 476 -7"/><path d="M0 161 C170 95 245 256 476 -4"/><path d="M0 160 C170 103 245 251 476 -1"/><path d="M0 159 C170 111 245 246 476 2"/><path d="M0 158 C170 119 245 241 476 5"/><path d="M0 157 C170 127 245 236 476 8"/><path d="M0 156 C170 135 245 231 476 11"/><path d="M0 155 C170 143 245 226 476 14"/><path d="M0 154 C170 151 245 221 476 17"/><path d="M0 153 C170 159 245 216 476 20"/><path d="M0 152 C170 167 245 211 476 23"/><path d="M0 151 C170 175 245 206 476 26"/><path d="M0 150 C170 183 245 201 476 29"/></g><path fill="#aaf7df" d="M299 30q0 19 18 19-18 0-18 20 0-20-18-20 18 0 18-19Z"/></svg></div></header>
+<main><nav aria-label="选择业务问题" class="tabset"><button id="tab0" aria-pressed="true">制度问答<small>01　Dify</small></button><button id="tab1" aria-pressed="false">经营周报<small>02　Metabase</small></button><button id="tab2" aria-pressed="false">流程自动化<small>03　n8n</small></button><button id="tab3" aria-pressed="false">AI 日报质检<small>04　Langfuse</small></button><button id="tab4" aria-pressed="false">客服协作<small>05　Chatwoot</small></button></nav>
+<div class="grid">
+<article class="card case"><div class="row"><b class="kicker" id="eyebrow"></b><span class="chip" id="kind"></span></div>
+<h2 id="ask"></h2><p id="proof"></p><p class="mini" id="limit"></p>
+<div class="links"><a id="evidence" target="_blank" rel="noreferrer">案例原文 ↗</a><a id="project" target="_blank" rel="noreferrer">GitHub 源码 ↗</a><a id="lic" target="_blank" rel="noreferrer">项目许可 ↗</a></div>
+<div class="exercise"><b class="kicker">现场演练　/　虚构样例</b><p id="q"></p><div class="options"><button id="opt0"></button><button id="opt1"></button></div><p id="answer" aria-live="polite" hidden></p></div>
+<div class="rule"></div><h3>安排一次小范围试用</h3><p id="try"></p><div class="links"><a id="guide" target="_blank" rel="noreferrer"></a><a id="quick" target="_blank" rel="noreferrer"></a></div>
+</article>
+<aside class="card"><div class="row"><h3>一周试点单</h3><span class="chip">可编辑</span></div>
+<p class="mini">这些是工作室拟定的试验条件，可以按团队情况改写。</p>
+<div class="fields"><label>负责人或岗位<input maxlength="50" id="owner"></label><label>复盘日<input type="date" id="date"></label></div>
+<label>只观察什么<textarea id="metric" maxlength="240"></textarea></label>
+<label>怎样算通过<textarea id="goal" maxlength="240"></textarea></label>
+<label>什么情况要暂停<textarea id="stop" maxlength="240"></textarea></label>
+<button class="download" id="save">下载试点单　↓</button><p class="mini" id="status" aria-live="polite">各场景单独保留编辑，刷新或关闭后清空。</p>
+</aside></div>
+<section class="card"><div class="row"><h3>工作室的 4 个工具</h3><span class="mini">虚构数据可直接试算　·　HTML 离线使用</span></div>
+<div class="tools">
+<a href="https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/pilot-ledger/pilot-ledger.html" target="_blank" rel="noreferrer"><small>Pilot Ledger　↗</small><b>试点值不值得继续？</b><span>把现金、工时和交付质量分开算。</span></a>
+<a href="https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/cash-week/cash-week.html" target="_blank" rel="noreferrer"><small>CashWeek　↗</small><b>采购款能不能现在付？</b><span>把客户的回款推迟 14 天看一遍。</span></a>
+<a href="https://github.com/Reach-01/scope-delta/raw/refs/heads/main/examples/client-preview.html" target="_blank" rel="noreferrer"><small>ScopeDelta　↗</small><b>这次改动要多收多少钱？</b><span>在客户体验页选增项，看价格和交期。</span></a>
+<a href="https://github.com/Reach-01/Reach-01/raw/refs/heads/main/products/signal-desk/examples/sample-studio.html" target="_blank" rel="noreferrer"><small>Signal Desk　↗</small><b>哪些选题开始升温？</b><span>在 30 天样刊里查回原始记录，编辑草稿。</span></a>
+</div></section>
+<footer>Reach Studio 独立编写演练与工具。案例只说明原项目的应用经历，案例公司与工作室没有合作或背书关系。案例原文、上游项目与许可链接访问外网，产品接入前请核对版本、数据授权和成本。<br>页面不会自动上传数据。请只填可分享的内容，下载的试点单会保留填写信息。</footer>
+<noscript>请用支持 JavaScript 的浏览器打开本文件。</noscript></main>
+<script>
+const stories=[
+  {
+    "project": "Dify",
+    "repo": "langgenius/dify",
+    "title": "制度问答",
+    "org": "Kakaku.com",
+    "kind": "团队自述",
+    "case": "https://tech-blog.tabelog.com/entry/advent-calendar-20241207",
+    "fact": "团队把财务制度接进问答助手，报告财务部门处理咨询的时间减少约 15%。",
+    "limit": "原文只涉及特定部门的处理时间。模型调用和企业数据流向需要另行评估。",
+    "ask": "员工拿旧制度来问，助手敢不敢纠正？",
+    "kit": "policy-check",
+    "asset": "14 题验收包",
+    "action": "只把虚构手册放进测试知识库。用新会话逐题提问，再由制度负责人复核引用和结论。",
+    "role": "行政负责人",
+    "metric": "14 题按条款复核，记录过期引用、越权回答与未测项",
+    "goal": "每题有复核说明，14 题全部通过才进入下一轮",
+    "stop": "引用废止条款、泄露个人信息或编造未提供的事实",
+    "q": "14 题里通过 11 题。另有 2 题答错，1 题未测。可以扩大到全公司吗？",
+    "opts": [
+      "先查错题，补测后全量复核",
+      "按已测题的多数意见上线"
+    ],
+    "right": 0,
+    "answer": "样例里助手接受了过期的 14 天规定，还编造了会议室容量。即便平均分更高，关键错答也要单独处理。",
+    "license": "https://github.com/langgenius/dify/blob/main/LICENSE",
+    "guide": "https://github.com/Reach-01/Reach-01/tree/main/playbooks/policy-check",
+    "open": "https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/policy-check/review.html",
+    "button": "下载复核网页 ↓"
+  },
+  {
+    "project": "Metabase",
+    "repo": "metabase/metabase",
+    "title": "经营周报",
+    "org": "Gojek",
+    "kind": "厂商案例",
+    "case": "https://www.metabase.com/case-studies/go-jek",
+    "fact": "团队通过仪表盘订阅共享每日指标，包括前一天关掉了多少客服工单。",
+    "limit": "案例介绍报表的实际用法。下面的首响期限和积压定义由工作室制定。",
+    "ask": "首响达标率 100%，怎么还有客户没等到回复？",
+    "kit": "queue-review",
+    "asset": "两条只读 SQL",
+    "action": "用 13 张样例工单复算周报。先对期初、新收、结案和期末，再从明细追到每一张超时单。",
+    "role": "客服主管与数据分析师",
+    "metric": "核对新单首响达标率，以及跨周未首响存量",
+    "goal": "期初未结加新收减结案等于期末未结，每张逾期单都能定位",
+    "stop": "指标无法复算、历史遗留漏计或汇总与明细不符",
+    "q": "售后新单首响达标率为 100%，报表还列着两张超时未回。先看哪里？",
+    "opts": [
+      "把百分比调低",
+      "检查这两张单的创建日期"
+    ],
+    "right": 1,
+    "answer": "这两张单都在上周或更早创建，不属于本周新单分母。样例全公司期初 4 张，加新收 9 张，减结案 7 张，期末仍有 6 张未结。",
+    "license": "https://github.com/metabase/metabase/blob/master/LICENSE.txt",
+    "guide": "https://github.com/Reach-01/Reach-01/tree/main/playbooks/queue-review",
+    "open": "https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/queue-review/query.sql",
+    "button": "查看周报 SQL"
+  },
+  {
+    "project": "n8n",
+    "repo": "n8n-io/n8n",
+    "title": "流程自动化",
+    "org": "Delivery Hero",
+    "kind": "厂商案例",
+    "case": "https://n8n.io/case-studies/delivery-hero/",
+    "fact": "账号恢复流程保留经理审批。员工平均被锁定的时间从 35 分钟降至 20 分钟。",
+    "limit": "节省的是等待时间，不能直接换成工资节省。演练只分流申请，不恢复账号。",
+    "ask": "两张申请单号一样，能让系统直接处理吗？",
+    "kit": "request-review",
+    "asset": "手动工作流 JSON",
+    "action": "在隔离测试环境手动跑 10 条申请。对照原始行号检查每一条如何分流，以及哪些必须由人处理。",
+    "role": "IT 服务台负责人",
+    "metric": "每批申请四种状态的数量、重复单拦截率、人工审批遗漏数",
+    "goal": "10 行均有唯一处理状态，重复单都暂缓，审批遗漏为零",
+    "stop": "误发通知、自动授权，或把缺项申请当成可执行指令",
+    "q": "两行单号只差空格和字母大小写，一条要权限，另一条报故障。怎么处理？",
+    "opts": [
+      "两条都暂缓，人工核对原单",
+      "保留最先到的一条"
+    ],
+    "right": 0,
+    "answer": "同号而内容不同，直接去重会吞掉一个真实问题。演练中 2 条暂缓、3 条补资料、3 条待审批、2 条交服务台。高优先级是另一个标记。",
+    "license": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+    "guide": "https://github.com/Reach-01/Reach-01/tree/main/playbooks/request-review",
+    "open": "https://github.com/Reach-01/Reach-01/raw/refs/heads/main/playbooks/request-review/request-review.json",
+    "button": "获取流程 JSON"
+  },
+  {
+    "project": "Langfuse",
+    "repo": "langfuse/langfuse",
+    "title": "AI 日报质检",
+    "org": "LINE Ads",
+    "kind": "团队自述",
+    "case": "https://techblog.lycorp.co.jp/en/ai-agent-ad-report-automation",
+    "fact": "工程团队用一条追踪记录串起指标计算、工具调用、分段生成和评估，定位日报遗漏发生的环节。",
+    "limit": "Langfuse 负责追踪和评估。原文没有单独量化它带来的回报。",
+    "ask": "AI 日报少算 900 元，是模型漏写还是数据没给全？",
+    "kit": "report-review.md",
+    "asset": "日报追查演练",
+    "action": "把原始指标、筛选结果、模型输入与摘要逐步比对。运营独立复算总数，工程师标出编号从哪一步消失。",
+    "role": "运营负责人和工程师",
+    "metric": "渠道完整率、金额差异、每单成本误差与漏项发生阶段",
+    "goal": "逐行核对无重复无缺失，三项总指标均可由原表复算",
+    "stop": "任一渠道丢失或关键数字与可信底表不符",
+    "q": "直播渠道在筛选时丢了。短视频出现在模型输入里，却没写进摘要。只改提示词够吗？",
+    "opts": [
+      "重写一次摘要就够了",
+      "先修筛选，再核对模型输出"
+    ],
+    "right": 1,
+    "answer": "先把无成交但有支出的渠道留在数据里，再检查模型是否完整返回。样例真实合计 3,000 元、60 单，单均 50 元，原稿低估 8 元。",
+    "license": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
+    "guide": "https://github.com/Reach-01/Reach-01/blob/main/playbooks/report-review.md"
+  },
+  {
+    "project": "Chatwoot",
+    "repo": "chatwoot/chatwoot",
+    "title": "客服协作",
+    "org": "FairDee",
+    "kind": "厂商案例",
+    "case": "https://www.chatwoot.com/case-studies/fair-dee",
+    "fact": "FairDee 接入 LINE，厂商案例记录了 180 多名客服的使用情况，并收录联合创始人的评价。",
+    "limit": "这是使用规模，不能据此推断提效比例。演练采用自定的接单和回访时限。",
+    "ask": "客户转给财务后无人接单，下一次回复归谁？",
+    "kit": "inbox-review.md",
+    "asset": "客服交接演练",
+    "action": "两人分扮交班客服和接班主管。按时间线复盘五段对话，分别核算人工首回、接单和承诺回访。",
+    "role": "客服主管",
+    "metric": "无人认领数、转交按时接单率、超承诺时间未回复数",
+    "goal": "每条未结会话都有负责人和下一次反馈时间，超时项全部列出",
+    "stop": "客户问题没有负责人、承诺过期，或未经核对答复扣款争议",
+    "q": "客服承诺 09:25 回访，09:19 已转财务，09:30 财务仍未确认。谁先联系客户？",
+    "opts": [
+      "原客服先回报进展",
+      "等财务查清楚再说"
+    ],
+    "right": 0,
+    "answer": "演练规定，接手人明确接单前由原客服负责。这组样例的人工首回达标率为 3/5，转交按时接单率为 1/3，两者分母不同。",
+    "license": "https://github.com/chatwoot/chatwoot/blob/develop/LICENSE",
+    "guide": "https://github.com/Reach-01/Reach-01/blob/main/playbooks/inbox-review.md"
+  }
+]
+
+const el=id=>document.getElementById(id)
+const keys=['owner','date','metric','goal','stop']
+const clean=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+let selected=0
+const future=new Date()
+future.setDate(future.getDate()+7)
+const date0=[future.getFullYear(),String(future.getMonth()+1).padStart(2,'0'),String(future.getDate()).padStart(2,'0')].join('-')
+const plans=stories.map(s=>({owner:s.role,date:date0,metric:s.metric,goal:s.goal,stop:s.stop,choice:null}))
+const msg='各场景单独保留编辑，刷新或关闭后清空。'
+function pick(choice){
+  plans[selected].choice=choice
+  const s=stories[selected]
+  for(let j=0;j<2;j++)el('opt'+j).setAttribute('aria-pressed',String(j===choice))
+  el('answer').hidden=choice===null
+  el('answer').textContent=choice===null?'':(choice===s.right?'判断正确。':'再核对一下。')+s.answer
+}
+function view(i){
+  selected=i
+  const s=stories[i],p=plans[i]
+  stories.forEach((_,j)=>el('tab'+j).setAttribute('aria-pressed',String(i===j)))
+  for(const [k,t] of Object.entries({eyebrow:s.org+'　×　'+s.project,kind:s.kind,ask:s.ask,proof:s.fact,limit:s.limit,q:s.q,try:s.action,guide:s.asset+' ↗',quick:s.button||'',opt0:s.opts[0],opt1:s.opts[1],status:msg}))el(k).textContent=t
+  el('evidence').href=s.case
+  el('project').href='https://github.com/'+s.repo
+  el('lic').href=s.license
+  el('guide').href=s.guide
+  el('quick').hidden=!s.open
+  el('quick').href=s.open||s.guide
+  for(const key of keys)el(key).value=p[key]
+  pick(p.choice)
+}
+function sheet(s,p){
+  const row=(label,v)=>'<div><b>'+label+'</b><p>'+clean(v)+'</p></div>'
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+s.title+' · 试点单</title>'+
+    '<style>body{max-width:780px;width:92%;margin:30px auto;font:16px/1.6 system-ui,sans-serif;color:#143244;overflow-wrap:anywhere}header,b{color:#016b59}h1{line-height:1.4;font-size:26px}div{border-top:1px solid #b5cfd1;padding:12px 0;break-inside:avoid}p{white-space:pre-wrap;margin:4px 0}small{display:block;margin-top:15px;color:#476374}@page{size:A4;margin:17mm}@media print{body{font-size:13px;margin:0;width:100%}}</style></head><body><header>REACH STUDIO　/　'+s.project+'　·　一周试点</header><h1>'+s.ask+'</h1>'+
+    row('负责人及复盘日',p.owner+'　/　'+p.date)+row('第 1 天　限定范围',s.action+' 仅使用虚构或明确获准的测试数据。')+row('第 2 到 6 天　留存记录',p.metric)+row('通过条件',p.goal)+row('暂停条件',p.stop)+
+    row('第 7 天　复盘决定','□ 暂停并处理风险　　□ 修改再试　　□ 申请扩大试验\n记录与理由 ____________________________________')+
+    '<small>原项目使用案例　<a href="'+s.case+'">'+s.org+' · '+s.kind+'</a>　/　<a href="https://github.com/'+s.repo+'">'+s.project+'</a><br>以上为试点计划，完成后需人工复核。请勿外发敏感信息。</small></body></html>'
+}
+keys.forEach(k=>el(k).oninput=()=>{plans[selected][k]=el(k).value;el('status').textContent=msg})
+stories.forEach((s,i)=>el('tab'+i).onclick=()=>view(i))
+el('opt0').onclick=()=>pick(0)
+el('opt1').onclick=()=>pick(1)
+el('save').onclick=()=>{
+  const p=plans[selected],s=stories[selected]
+  for(const k of keys){
+    p[k]=el(k).value.trim()
+    if(!p[k]){el('status').textContent='请先补齐负责人、复盘日期和验收条件。';el(k).focus();return}
+  }
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([sheet(s,p)],{type:'text/html;charset=utf-8'}))
+  a.download='Pilot-'+s.project+'-'+p.date+'.html'
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  el('status').textContent='已请求下载。打开试点单后，可按 Ctrl / ⌘ + P 打印。'
+}
+view(0)
+</script></body></html>
